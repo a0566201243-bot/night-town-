@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>iPhone 17 — Night Town</title>
+<style>
+  :root {
+    --bg: #05060a;
+    --card: rgba(255,255,255,0.08);
+    --border: rgba(255,255,255,0.14);
+    --accent: #0a84ff;
+    --green: #30d158;
+    --red: #ff453a;
+    --text: #f5f7fb;
+    --muted: #9aa3b2;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 0%, #162238, var(--bg) 65%);
+    color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+  .screen {
+    position: fixed; inset: 0; display: none; flex-direction: column;
+    padding: 24px 20px 28px; gap: 18px;
+  }
+  .screen.active { display: flex; }
+  .island {
+    align-self: center; width: 126px; height: 34px; border-radius: 999px;
+    background: #000; border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 12px; color: #dce6f5; z-index: 20;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .status-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--muted); padding: 0 6px;
+  }
+  .glass {
+    background: var(--card); border: 1px solid var(--border);
+    backdrop-filter: blur(18px); border-radius: 24px; padding: 18px;
+  }
+  h1, h2, p { margin: 0; }
+  .muted { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .btn {
+    border: 0; border-radius: 16px; padding: 14px 18px; font-size: 15px; font-weight: 600;
+    cursor: pointer; color: #fff; background: var(--accent);
+  }
+  .btn.secondary { background: rgba(255,255,255,0.12); }
+  .btn.green { background: var(--green); color: #05160a; }
+  .btn.red { background: var(--red); }
+  .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lang-opt {
+    padding: 16px; border-radius: 18px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.05); color: var(--text); font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  .lang-opt.selected { border-color: var(--accent); background: rgba(10,132,255,0.22); }
+  .clock { text-align: center; margin-top: 12px; }
+  .clock .time { font-size: 64px; font-weight: 700; letter-spacing: -2px; }
+  .clock .date { color: var(--muted); font-size: 15px; }
+  .apps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: auto; margin-bottom: 12px;
+  }
+  .app {
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    background: none; border: 0; color: var(--text); cursor: pointer; font-size: 12px;
+  }
+  .icon {
+    width: 60px; height: 60px; border-radius: 16px; display: grid; place-items: center;
+    font-size: 24px; font-weight: 800; box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  }
+  .x-bg { background: #000; border: 1px solid rgba(255,255,255,0.2); }
+  .sc-bg { background: #fffc00; color: #000; }
+  .tt-bg { background: linear-gradient(135deg, #00f2ea, #ff0050); }
+  .ph-bg { background: var(--green); color: #041509; }
+  .dock {
+    display: flex; justify-content: space-around; padding: 12px;
+    border-radius: 28px; background: rgba(255,255,255,0.1); border: 1px solid var(--border);
+  }
+  .feed { display: flex; flex-direction: column; gap: 12px; overflow: auto; flex: 1; }
+  .post { padding: 14px; border-radius: 18px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); }
+  .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .call-box {
+    margin: auto 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .avatar {
+    width: 108px; height: 108px; border-radius: 50%;
+    background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+    display: grid; place-items: center; font-size: 40px; font-weight: 700;
+  }
+  .call-actions { display: flex; gap: 28px; margin-top: 12px; }
+  .round {
+    width: 68px; height: 68px; border-radius: 50%; border: 0; font-size: 24px; cursor: pointer; color: #fff;
+  }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 300px; }
+  .key {
+    height: 58px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.12);
+    color: #fff; font-size: 22px; font-weight: 600; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<section id="boot" class="screen active">
+  <div class="island"><span class="dot"></span><span>iPhone 17</span></div>
+  <div class="glass" style="margin-top:auto; margin-bottom:auto; display:flex; flex-direction:column; gap:18px;">
+    <h1 id="bootTitle">مرحباً بك في iPhone 17</h1>
+    <p id="bootSub" class="muted">إعداد أول مرة لنسخة Night Town على متصفح PS5. اختر اللغة للمتابعة.</p>
+    <div class="lang-grid">
+      <button class="lang-opt selected" data-lang="ar" onclick="setLang('ar')">العربية</button>
+      <button class="lang-opt" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+    <button id="bootBtn" class="btn" onclick="finishBoot()">متابعة</button>
+  </div>
+</section>
+
+<section id="lock" class="screen">
+  <div class="status-row"><span>Night Town</span><span id="lockNet">5G • 100%</span></div>
+  <div class="island" id="islandLock"><span class="dot"></span><span>iPhone 17</span></div>
+  <div class="clock">
+    <div class="time" id="clockTime">01:49</div>
+    <div class="date" id="clockDate">السبت، 26 ديسمبر</div>
+  </div>
+  <div class="glass" style="margin-top:auto; display:flex; flex-direction:column; gap:12px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong id="incomingLabel">مكالمة واردة — الإدارة</strong>
+      <span class="muted">Night Town</span>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn green" style="flex:1" onclick="answerCall('الإدارة')">رد</button>
+      <button class="btn red" style="flex:1" onclick="stopTone()">رفض</button>
+    </div>
+  </div>
+  <button class="btn secondary" onclick="show('home')">فتح الشاشة الرئيسية</button>
+</section>
+
+<section id="home" class="screen">
+  <div class="status-row"><span id="homeCarrier">Night Town</span><span id="homeClock">01:49</span></div>
+  <div class="island" id="islandHome"><span class="dot"></span><span>iPhone 17</span></div>
+  <div class="apps">
+    <button class="app" onclick="openApp('x')"><span class="icon x-bg">𝕏</span><span>X</span></button>
+    <button class="app" onclick="openApp('snap')"><span class="icon sc-bg">👻</span><span>Snapchat</span></button>
+    <button class="app" onclick="openApp('tiktok')"><span class="icon tt-bg">♪</span><span>TikTok</span></button>
+    <button class="app" onclick="show('phone')"><span class="icon ph-bg">📞</span><span>Phone</span></button>
+  </div>
+  <div class="dock">
+    <button class="app" onclick="show('lock')"><span class="icon" style="background:#2c2c2e;width:52px;height:52px;">🔒</span></button>
+    <button class="app" onclick="triggerIncoming('العمليات')"><span class="icon" style="background:#ff9f0a;width:52px;height:52px;color:#000;">🔔</span></button>
+    <button class="app" onclick="show('phone')"><span class="icon ph-bg" style="width:52px;height:52px;">📞</span></button>
+  </div>
+</section>
+
+<section id="appView" class="screen">
+  <div class="topbar">
+    <button class="btn secondary" onclick="show('home')">← الرئيسية</button>
+    <strong id="appTitle">X</strong>
+    <button class="btn secondary" onclick="addPost()">+ منشور</button>
+  </div>
+  <div class="feed" id="feed"></div>
+</section>
+
+<section id="phone" class="screen">
+  <div class="topbar">
+    <button class="btn secondary" onclick="show('home')">← الرئيسية</button>
+    <strong>Phone</strong>
+    <button class="btn secondary" onclick="triggerIncoming('القيادة')">وارد</button>
+  </div>
+  <div class="call-box">
+    <div id="dialDisplay" style="font-size:28px; letter-spacing:2px; min-height:36px;">911</div>
+    <div class="keypad" id="keypad"></div>
+    <div style="display:flex; gap:18px;">
+      <button class="round" style="background:var(--green); color:#041509;" onclick="startOutgoing()">📞</button>
+      <button class="round" style="background:rgba(255,255,255,0.16);" onclick="backspace()">⌫</button>
+    </div>
+  </div>
+</section>
+
+<section id="call" class="screen">
+  <div class="call-box">
+    <div class="avatar" id="callAvatar">NT</div>
+    <h2 id="callName">Night Town</h2>
+    <p class="muted" id="callStatus">جاري الاتصال...</p>
+    <div class="call-actions">
+      <button class="round" style="background:rgba(255,255,255,0.18);" onclick="toggleMute()" id="muteBtn">🎙️</button>
+      <button class="round" style="background:var(--red);" onclick="endCall()">✕</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  let lang = 'ar', currentApp = 'x', audioCtx = null, ringTimer = null, callTimer = null, muted = false;
+  const posts = {
+    x: [
+      { u: '@NightTown_RP', t: 'افتتاح سيرفر ¹¹Night Town على PS5 — التزموا بالقوانين.' },
+      { u: '@Dispatch_NT', t: 'تنبيه: فتح الخريطة أثناء السيناريو يعرضك للمخالفة.' }
+    ],
+    snap: [
+      { u: 'Night Town Story', t: 'لقطات من جولة الليلة في المدينة 📸' }
+    ],
+    tiktok: [
+      { u: '@nt.clips', t: 'أقوى مطاردة اليوم — 60FPS 🔥' }
+    ]
+  };
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('selected', b.dataset.lang === l));
+    document.getElementById('bootTitle').textContent = l === 'ar' ? 'مرحباً بك في iPhone 17' : 'Welcome to iPhone 17';
+    document.getElementById('bootSub').textContent = l === 'ar'
+      ? 'إعداد أول مرة لنسخة Night Town على متصفح PS5. اختر اللغة للمتابعة.'
+      : 'First-time setup for Night Town on PS5 browser. Choose a language to continue.';
+    document.getElementById('bootBtn').textContent = l === 'ar' ? 'متابعة' : 'Continue';
+  }
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  }
+
+  function finishBoot() {
+    playBeep(660, 0.12);
+    show('lock');
+  }
+
+  function openApp(app) {
+    currentApp = app;
+    const names = { x: 'X', snap: 'Snapchat', tiktok: 'TikTok' };
+    document.getElementById('appTitle').textContent = names[app];
+    renderFeed();
+    show('appView');
+  }
+
+  function renderFeed() {
+    const el = document.getElementById('feed');
+    el.innerHTML = (posts[currentApp] || []).map(p =>
+      `<div class="post"><strong>${p.u}</strong><p class="muted" style="margin-top:6px">${p.t}</p></div>`
+    ).join('');
+  }
+
+  function addPost() {
+    posts[currentApp].unshift({
+      u: '@NightTown_User',
+      t: lang === 'ar' ? 'تحديث سريع من جهاز PS5 📱' : 'Quick update from PS5 📱'
+    });
+    renderFeed();
+  }
+
+  function buildKeypad() {
+    const keys = ['1','2','3','4','5','6','7','8','9','*','0','#'];
+    const el = document.getElementById('keypad');
+    el.innerHTML = keys.map(k => `<button class="key" onclick="pressKey('${k}')">${k}</button>`).join('');
+  }
+
+  function pressKey(k) {
+    playBeep(520, 0.06);
+    const d = document.getElementById('dialDisplay');
+    if (d.textContent.length < 14) d.textContent += k;
+  }
+
+  function backspace() {
+    const d = document.getElementById('dialDisplay');
+    d.textContent = d.textContent.slice(0, -1);
+  }
+
+  function ensureAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playBeep(freq, dur) {
+    try {
+      ensureAudio();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.frequency.value = freq;
+      g.gain.value = 0.06;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function startRing() {
+    stopTone();
+    ringTimer = setInterval(() => { playBeep(880, 0.14); setTimeout(() => playBeep(660, 0.14), 180); }, 1100);
+  }
+
+  function stopTone() {
+    if (ringTimer) { clearInterval(ringTimer); ringTimer = null; }
+  }
+
+  function triggerIncoming(caller) {
+    document.getElementById('incomingLabel').textContent = (lang === 'ar' ? 'مكالمة واردة — ' : 'Incoming — ') + caller;
+    document.getElementById('islandLock').innerHTML = `<span class="dot" style="background:var(--accent)"></span><span>${caller}</span>`;
+    show('lock');
+    startRing();
+  }
+
+  function answerCall(caller) {
+    stopTone();
+    muted = false;
+    document.getElementById('callName').textContent = caller;
+    document.getElementById('callAvatar').textContent = caller.slice(0, 2);
+    document.getElementById('callStatus').textContent = lang === 'ar' ? 'متصل الآن' : 'Connected';
+    show('call');
+    let sec = 0;
+    clearInterval(callTimer);
+    callTimer = setInterval(() => {
+      sec++;
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      document.getElementById('callStatus').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+
+  function startOutgoing() {
+    const num = document.getElementById('dialDisplay').textContent || '911';
+    document.getElementById('callName').textContent = num;
+    document.getElementById('callAvatar').textContent = 'NT';
+    document.getElementById('callStatus').textContent = lang === 'ar' ? 'جاري الاتصال...' : 'Calling...';
+    show('call');
+    playBeep(440, 0.35);
+    setTimeout(() => answerCall(num), 1600);
+  }
+
+  function toggleMute() {
+    muted = !muted;
+    document.getElementById('muteBtn').style.background = muted ? 'var(--accent)' : 'rgba(255,255,255,0.18)';
+  }
+
+  function endCall() {
+    stopTone();
+    clearInterval(callTimer);
+    show('home');
+  }
+
+  function tickClock() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('clockTime').textContent = `${hh}:${mm}`;
+    document.getElementById('homeClock').textContent = `${hh}:${mm}`;
+  }
+
+  buildKeypad();
+  tickClock();
+  setInterval(tickClock, 15000);
+</script>
+</body>
+</html>
