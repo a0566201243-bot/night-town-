@@ -6,8 +6,8 @@
   <title>¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP — iPhone 18 Pro Max</title>
   <style>
     :root {
-      --glass: rgba(16, 14, 34, 0.72);
-      --glass-2: rgba(32, 28, 62, 0.88);
+      --glass: rgba(16, 14, 34, 0.74);
+      --glass-2: rgba(32, 28, 62, 0.9);
       --text: #ffffff;
       --muted: rgba(255,255,255,.72);
       --accent: #0a84ff;
@@ -46,12 +46,12 @@
     }
     .cam { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3b82f6, #090d16 70%); }
     .banner {
-      position: absolute; top: 58px; left: 14px; right: 14px; z-index: 40;
-      background: rgba(18, 16, 36, 0.96); border: 1px solid rgba(255,255,255,.28);
+      position: absolute; top: 58px; left: 14px; right: 14px; z-index: 45;
+      background: rgba(18, 16, 36, 0.97); border: 1px solid rgba(255,255,255,.3);
       backdrop-filter: blur(22px); border-radius: 22px; padding: 11px 14px;
-      box-shadow: 0 16px 40px rgba(0,0,0,.75); transition: transform .25s ease, opacity .25s ease;
+      box-shadow: 0 16px 40px rgba(0,0,0,.78); transition: transform .25s ease, opacity .25s ease;
     }
-    .banner.alert { border-color: var(--danger); background: rgba(74, 12, 24, 0.97); }
+    .banner.alert { border-color: var(--danger); background: rgba(74, 12, 24, 0.98); }
     .banner.hide { opacity: 0; transform: translateY(-24px); pointer-events: none; }
     .lock-screen {
       position: absolute; inset: 0; z-index: 25; backdrop-filter: blur(18px);
@@ -76,7 +76,7 @@
     .card { background: var(--glass); border: 1px solid var(--border); border-radius: 28px; padding: 15px; backdrop-filter: blur(20px); }
     .title { font-size: 17px; font-weight: 800; }
     .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 9px 0 5px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
     input, select, button {
       width: 100%; border-radius: 15px; border: 1px solid var(--border);
       background: var(--glass-2); color: var(--text); padding: 10px 12px; font-size: 13px; font-family: inherit;
@@ -85,10 +85,11 @@
     button { cursor: pointer; font-weight: 700; background: var(--accent); border: none; }
     button.ghost { background: var(--glass-2); border: 1px solid var(--border); }
     button.danger { background: rgba(255,59,48,.26); border: 1px solid rgba(255,59,48,.65); color: #ffd4d1; }
-    button.sm { padding: 7px 11px; font-size: 12px; width: auto; }
+    button.sm { padding: 6px 10px; font-size: 11px; width: auto; }
     .row { display: flex; gap: 8px; align-items: center; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .tabs button { padding: 8px 4px; font-size: 12px; }
 
-    /* شبكة أيقونات iOS الواقعية */
     .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 10px; margin-top: 6px; }
     .app-btn { position: relative; background: transparent; border: none; padding: 2px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; }
     .app-icon {
@@ -101,39 +102,30 @@
     .app-badge {
       position: absolute; top: -6px; left: -4px; min-width: 20px; height: 20px; padding: 0 5px;
       border-radius: 999px; background: var(--danger); color: #fff; font-size: 11px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.55);
+      display: flex; align-items: center; justify-content: center;
     }
     .app-locked { opacity: .45; }
     .search-pill {
-      margin: auto 0 4px; align-self: center; width: 118px; padding: 7px 14px; border-radius: 999px;
+      margin: auto 0 4px; align-self: center; width: 128px; padding: 7px 14px; border-radius: 999px;
       background: rgba(255,255,255,.22); backdrop-filter: blur(14px); font-size: 12px; text-align: center; cursor: pointer;
     }
 
-    /* TikTok واقعي */
-    .tt-shell { background: #090a0e; border-radius: 28px; padding: 12px; border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 10px; min-height: 820px; }
-    .tt-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 14px; }
-    .tt-video-wrap { position: relative; border-radius: 22px; overflow: hidden; min-height: 560px; background: #050507; display: flex; flex-direction: column; justify-content: flex-end; }
-    .tt-video-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .tt-hud { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; padding: 64px 14px 14px; background: linear-gradient(transparent, rgba(0,0,0,.92)); }
-    .tt-rail { display: flex; flex-direction: column; gap: 11px; align-items: center; }
-    .tt-act { width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
-    .stories { display: flex; gap: 12px; overflow-x: auto; padding: 6px 2px; }
-    .story { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; min-width: 68px; }
-    .story-ring { width: 62px; height: 62px; border-radius: 999px; padding: 2.5px; background: linear-gradient(135deg,#fffc00,#a855f7); display: flex; align-items: center; justify-content: center; }
-    .story-core { width: 100%; height: 100%; border-radius: 999px; background: #19152e; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #c084fc; }
-    .prof-head { display: flex; align-items: center; gap: 12px; }
-    .prof-ava { width: 76px; height: 76px; border-radius: 999px; background: #18142b; border: 2px solid #9333ea; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; color: #c084fc; }
-    .stats { display: flex; gap: 18px; margin-top: 8px; font-size: 13px; }
-    .vid-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 10px; }
-    .vid-cell { aspect-ratio: 3/4; background: #151722; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 6px; font-size: 11px; font-weight: 800; }
-    .tt-dock { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: rgba(24,25,34,.94); border-radius: 26px; padding: 8px 6px; margin-top: auto; border: 1px solid rgba(255,255,255,.12); }
-    .tt-dock button { background: transparent; font-size: 10px; padding: 6px 2px; border-radius: 14px; }
-
-    .list-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px; border-radius: 15px; background: var(--glass-2); border: 1px solid var(--border); font-size: 13px; }
-    .chat-box { height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: rgba(0,0,0,.45); border-radius: 16px; border: 1px solid var(--border); }
+    .list-item { display: flex; flex-direction: column; gap: 6px; padding: 11px; border-radius: 16px; background: var(--glass-2); border: 1px solid var(--border); font-size: 13px; }
+    .list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .chat-box { height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: rgba(0,0,0,.45); border-radius: 16px; border: 1px solid var(--border); }
     .msg { max-width: 84%; padding: 9px 12px; border-radius: 16px; background: var(--glass-2); font-size: 13px; }
     .msg.me { align-self: flex-start; background: #0a84ff; }
     .msg.alert-msg { align-self: stretch; max-width: 100%; background: rgba(255,59,48,.24); border: 1px solid rgba(255,59,48,.65); }
+
+    .tt-shell { background: #090a0e; border-radius: 28px; padding: 12px; border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 10px; min-height: 780px; }
+    .tt-video-wrap { position: relative; border-radius: 22px; overflow: hidden; min-height: 460px; background: #050507; display: flex; flex-direction: column; justify-content: flex-end; }
+    .tt-video-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .tt-hud { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; padding: 56px 14px 14px; background: linear-gradient(transparent, rgba(0,0,0,.92)); }
+    .prof-head { display: flex; align-items: center; gap: 12px; }
+    .prof-ava { width: 72px; height: 72px; border-radius: 999px; background: #18142b; border: 2px solid #9333ea; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; color: #c084fc; }
+    .vid-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 10px; }
+    .vid-cell { aspect-ratio: 3/4; background: #151722; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 5px; font-size: 10px; }
+    .reply-box { display: flex; flex-direction: column; gap: 4px; padding-right: 10px; border-right: 2px solid rgba(255,255,255,.22); }
     .dock {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
       padding: 12px 28px; margin: 2px 14px 6px; border-radius: 36px;
@@ -201,62 +193,69 @@
 
       <section id="app-store" class="card hidden">
         <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <div class="title">App Store</div>
+          <div class="title">App Store — مواصفات التطبيقات</div>
           <button class="sm ghost" data-open="home">رجوع</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;" id="store-list"></div>
       </section>
 
+      <section id="app-chat" class="card hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+          <div class="title">الرسائل</div>
+          <button class="sm ghost" data-open="home">رجوع</button>
+        </div>
+        <div class="tabs">
+          <button id="tab-global" onclick="setChatTab('global')">عامة</button>
+          <button class="ghost" id="tab-dm" onclick="setChatTab('dm')">خاصة</button>
+          <button class="ghost" id="tab-group" onclick="setChatTab('group')">قروبات</button>
+        </div>
+        <div id="dm-bar" class="row hidden" style="margin-bottom:8px;">
+          <input id="dm-peer" placeholder="رقم 050 للخاص" />
+          <button class="sm" onclick="loadChat()">فتح</button>
+        </div>
+        <div id="group-bar" class="hidden" style="margin-bottom:8px;">
+          <div class="row" style="margin-bottom:6px;">
+            <input id="grp-name" placeholder="اسم القروب الجديد" />
+            <input id="grp-members" placeholder="أرقام 050 مفصولة بفاصلة" />
+            <button class="sm" onclick="createGroup()">إنشاء</button>
+          </div>
+          <select id="grp-select" onchange="loadChat()"></select>
+        </div>
+        <div id="chat-box" class="chat-box"></div>
+        <form id="chat-form" class="row" style="margin-top:8px;">
+          <input id="chat-input" placeholder="اكتب رسالة..." required />
+          <button type="submit" style="width:80px;">إرسال</button>
+        </form>
+      </section>
+
       <section id="app-tiktok" class="tt-shell hidden">
-        <div class="tt-top">
-          <div class="row" style="gap:10px;">
-            <span id="tt-tab-fyp" style="cursor:pointer;border-bottom:2px solid #fff;padding-bottom:2px;">لك</span>
-            <span id="tt-tab-inbox" style="cursor:pointer;opacity:.7;">صندوق الوارد</span>
-            <span id="tt-tab-profile" style="cursor:pointer;opacity:.7;">الملف</span>
+        <div class="row" style="justify-content:space-between;">
+          <div class="row" style="gap:8px;">
+            <button class="sm" onclick="setTTTab('feed')">المقاطع</button>
+            <button class="sm ghost" onclick="setTTTab('profile')">الملف التعريفي</button>
           </div>
           <button class="sm ghost" data-open="home">رجوع</button>
         </div>
-        <div id="tt-view-fyp">
-          <div class="sub" style="margin-bottom:8px;">الرياض • المجتمع • أتابعه • لك • LIVE</div>
+        <div id="tt-view-feed">
+          <form id="tt-form" class="row" style="margin-bottom:8px;">
+            <input id="tt-cap" placeholder="وصف المقطع..." required />
+            <input id="tt-vid" placeholder="رابط MP4" required />
+            <button type="submit" style="width:72px;background:#fe2c55;">رفع</button>
+          </form>
           <div id="tt-feed" style="display:flex;flex-direction:column;gap:10px;"></div>
-        </div>
-        <div id="tt-view-inbox" class="hidden">
-          <div class="stories" id="tt-stories"></div>
-          <div id="tt-inbox-list" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
         </div>
         <div id="tt-view-profile" class="hidden">
           <div class="prof-head">
             <div class="prof-ava">F</div>
-            <div>
-              <div class="title" id="tt-prof-name">NTRP¹</div>
-              <div class="sub" id="tt-prof-handle">@ntrp</div>
-              <div class="stats"><span><b id="tt-f-cnt">0</b> متابع</span><span><b id="tt-l-cnt">0</b> إعجاب</span></div>
+            <div style="flex:1;">
+              <input id="tt-edit-name" placeholder="اسم الملف التعريفي" style="margin-bottom:6px;" />
+              <input id="tt-edit-bio" placeholder="البايو / الوصف" />
+              <button class="sm" style="margin-top:6px;background:#fe2c55;" onclick="saveTTProfile()">حفظ الملف</button>
             </div>
           </div>
-          <form id="tt-form" class="row" style="margin-top:10px;">
-            <input id="tt-cap" placeholder="وصف المقطع..." required />
-            <input id="tt-vid" placeholder="رابط MP4 اختياري" />
-            <button type="submit" style="width:72px;background:#fe2c55;">نشر</button>
-          </form>
+          <div class="sub" style="margin-top:8px;" id="tt-prof-summary">0 مقطع</div>
           <div class="vid-grid" id="tt-grid"></div>
         </div>
-        <div class="tt-dock">
-          <button onclick="setTTTab('fyp')">🏠 الرئيسية</button>
-          <button onclick="setTTTab('fyp')">👥 الأصدقاء</button>
-          <button onclick="setTTTab('profile')" style="background:#fff;color:#000;font-weight:900;">+</button>
-          <button onclick="setTTTab('inbox')">📥 الوارد</button>
-          <button onclick="setTTTab('profile')">👤 الملف</button>
-        </div>
-      </section>
-
-      <section id="app-snap" class="card hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <div class="title" style="color:#fffc00;">Snapchat</div>
-          <button class="sm ghost" data-open="home">رجوع</button>
-        </div>
-        <div class="stories" id="snap-stories"></div>
-        <div id="snap-box" class="chat-box" style="margin:8px 0;"></div>
-        <form id="snap-form" class="row"><input id="snap-msg" placeholder="أرسل سناب..." required /><button type="submit" style="width:80px;background:#fffc00;color:#000;">إرسال</button></form>
       </section>
 
       <section id="app-x" class="card hidden">
@@ -264,56 +263,51 @@
           <div class="title">𝕏 / X</div>
           <button class="sm ghost" data-open="home">رجوع</button>
         </div>
-        <form id="x-form" class="row" style="margin-bottom:8px;"><input id="x-msg" placeholder="وش في بالك؟" required /><button type="submit" style="width:76px;background:#111827;border:1px solid #4b5563;">نشر</button></form>
+        <div class="list-item" style="margin-bottom:8px;">
+          <div class="list-head">
+            <div><b id="x-prof-name">حسابي</b><div class="sub" id="x-prof-stats">0 متابع • 0 متابَع</div></div>
+            <input id="x-edit-bio" placeholder="بايو X..." style="width:150px;padding:6px 8px;font-size:12px;" />
+            <button class="sm ghost" onclick="saveXProfile()">حفظ</button>
+          </div>
+        </div>
+        <form id="x-form" class="row" style="margin-bottom:8px;">
+          <input id="x-msg" placeholder="وش في بالك؟" required />
+          <button type="submit" style="width:76px;background:#111827;border:1px solid #4b5563;">نشر</button>
+        </form>
         <div id="x-list" style="display:flex;flex-direction:column;gap:8px;"></div>
       </section>
 
+      <section id="app-snap" class="card hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title" style="color:#fffc00;">Snapchat</div><button class="sm ghost" data-open="home">رجوع</button></div>
+        <div id="snap-box" class="chat-box" style="margin-bottom:8px;"></div>
+        <form id="snap-form" class="row"><input id="snap-msg" placeholder="أرسل سناب..." required /><button type="submit" style="width:80px;background:#fffc00;color:#000;">إرسال</button></form>
+      </section>
+
       <section id="app-haraj" class="card hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <div class="title" style="color:#60a5fa;">حراج</div>
-          <button class="sm ghost" data-open="home">رجوع</button>
-        </div>
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title" style="color:#60a5fa;">حراج</div><button class="sm ghost" data-open="home">رجوع</button></div>
         <form id="haraj-form" class="row" style="margin-bottom:8px;"><input id="haraj-title" placeholder="إعلان..." required /><input id="haraj-price" placeholder="السعر" style="width:92px;" /><button type="submit" style="width:76px;">نشر</button></form>
         <div id="haraj-list" style="display:flex;flex-direction:column;gap:8px;"></div>
       </section>
 
       <section id="app-absher" class="card hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <div class="title" style="color:#34d399;">أبشر</div>
-          <button class="sm ghost" data-open="home">رجوع</button>
-        </div>
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title" style="color:#34d399;">أبشر</div><button class="sm ghost" data-open="home">رجوع</button></div>
         <div class="sub" id="absher-meta"></div>
         <label>تغيير الاسم</label><input id="absher-name" />
         <button id="absher-save" style="margin-top:10px;background:#059669;">حفظ الاسم</button>
       </section>
 
       <section id="app-robbery" class="card hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <div class="title" style="color:#f87171;">تطبيق السرقة</div>
-          <button class="sm ghost" data-open="home">رجوع</button>
-        </div>
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title" style="color:#f87171;">تطبيق السرقة</div><button class="sm ghost" data-open="home">رجوع</button></div>
+        <div class="sub" id="rob-lock-status" style="margin-bottom:8px;color:#fca5a5;">متاح للسرقة</div>
         <div style="display:flex;flex-direction:column;gap:8px;" id="robbery-list"></div>
       </section>
 
       <section id="app-settings" class="card hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <div class="title">الإعدادات</div>
-          <button class="sm ghost" data-open="home">رجوع</button>
-        </div>
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title">الإعدادات</div><button class="sm ghost" data-open="home">رجوع</button></div>
         <label>اللغة</label><select id="set-lang"><option value="ar">العربية (RTL)</option><option value="en">English (LTR)</option></select>
         <label>الإضاءة</label><input id="brightness-range" type="range" min="0.35" max="1.15" step="0.05" value="1" />
         <label>رمز القفل</label><input id="set-pin" maxlength="4" />
-        <label>الصوت</label><select id="set-sound"><option value="on">مفعل</option><option value="off">مكتوم</option></select>
         <div class="row" style="margin-top:12px;"><button id="save-settings">حفظ</button><button class="danger" id="logout-btn">خروج</button></div>
-      </section>
-
-      <section id="app-chat" class="card hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <div class="title">الرسائل</div>
-          <input id="dm-peer" placeholder="رقم 050 خاص" style="width:155px;padding:6px 10px;font-size:12px;" />
-        </div>
-        <div id="chat-box" class="chat-box"></div>
-        <form id="chat-form" class="row" style="margin-top:8px;"><input id="chat-input" placeholder="اكتب رسالة..." required /><button type="submit" style="width:80px;">إرسال</button></form>
       </section>
 
       <section id="app-bank" class="card hidden">
@@ -322,12 +316,6 @@
         <input id="tx-to" placeholder="رقم المستلم 050" style="margin-bottom:7px;" />
         <input id="tx-amt" type="number" placeholder="المبلغ" style="margin-bottom:8px;" />
         <button id="tx-send">تحويل</button>
-      </section>
-
-      <section id="app-thamanya" class="card hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title">ثمانية</div><button class="sm ghost" data-open="home">رجوع</button></div>
-        <div class="list-item"><b>بودكاست فنجان — Night Town RP</b><span class="sub">LIVE</span></div>
-        <div class="list-item" style="margin-top:8px;"><b>إذاعة الثمانية RP</b><span class="sub">HD</span></div>
       </section>
     </div>
 
@@ -340,14 +328,14 @@
 
   <script>
     const DB = "https://night-ef791-default-rtdb.firebaseio.com";
-    const S_KEY = "ntrp_v11_user", PIN_KEY = "ntrp_v11_pin", INST_KEY = "ntrp_v11_inst", BR_KEY = "ntrp_v11_br", LANG_KEY = "ntrp_v11_lang", SND_KEY = "ntrp_v11_snd";
-    const $ = (id) => document.getElementById(id);
-    const esc = (s) => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const norm = (r) => { const d = String(r||"").replace(/\D/g,""); return !d ? "" : d.startsWith("050") ? d : "050"+d.slice(-7); };
+    const ROB_COOLDOWN_MS = 4 * 60 * 1000;
+    const S_KEY = "ntrp_v12_user", PIN_KEY = "ntrp_v12_pin", INST_KEY = "ntrp_v12_inst", BR_KEY = "ntrp_v12_br", LANG_KEY = "ntrp_v12_lang";
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const norm = r => { const d = String(r||"").replace(/\D/g,""); return !d ? "" : d.startsWith("050") ? d : "050"+d.slice(-7); };
 
     const SVG = {
       x: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M18.2 2h3.3l-7.2 8.2L22.8 22h-6.6l-5.2-6.8L5.1 22H1.8l7.7-8.8L1.4 2h6.8l4.7 6.2L18.2 2z"/></svg>`,
-      thamanya: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4L4 20h4.2l3.8-8.1L15.8 20H20L12 4z"/></svg>`,
       tiktok: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M16.6 3h2.9a5.2 5.2 0 004.5 4.4v2.9a8.1 8.1 0 01-4.5-1.4v6.7a6.6 6.6 0 11-6.6-6.6c.4 0 .8 0 1.2.1v3a3.7 3.7 0 102.5 3.5V3z"/></svg>`,
       snap: `<svg viewBox="0 0 24 24" fill="#000"><path d="M12 2c2.8 0 4.6 2 4.6 4.7 0 1-.2 1.8-.3 2.3.5.2 1.2.1 1.7-.2.4-.2.9-.1 1.1.3.2.4.1.9-.3 1.1-.7.4-1.5.6-2.1.6.2 1.8 1.1 3.3 2.7 4.1.4.2.5.7.3 1.1-.2.4-.7.5-1.1.4-1.1-.4-2.1-.3-2.9.2-.6.4-1.1 1.2-1.8 1.6-.9.5-2 .5-3 .5s-2.1 0-3-.5c-.7-.4-1.2-1.2-1.8-1.6-.8-.5-1.8-.6-2.9-.2-.4.1-.9 0-1.1-.4-.2-.4-.1-.9.3-1.1 1.6-.8 2.5-2.3 2.7-4.1-.6 0-1.4-.2-2.1-.6-.4-.2-.5-.7-.3-1.1.2-.4.7-.5 1.1-.3.5.3 1.2.4 1.7.2-.1-.5-.3-1.3-.3-2.3C7.4 4 9.2 2 12 2z"/></svg>`,
       haraj: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 6h16v4H4V6zm0 6h10v6H4v-6zm12 0h4v6h-4v-6z"/></svg>`,
@@ -358,31 +346,37 @@
     };
 
     const APPS = [
-      { id:"x", name:"X", bg:"#000", badge:9, installed:true },
-      { id:"thamanya", name:"ثمانية", bg:"#111", installed:false },
-      { id:"tiktok", name:"TikTok", bg:"linear-gradient(145deg,#fe2c55,#111827)", installed:true },
-      { id:"snap", name:"Snapchat", bg:"#fffc00", badge:57, installed:false },
-      { id:"haraj", name:"حراج", bg:"#1d6fd8", installed:false },
-      { id:"bank", name:"alinma pay", bg:"linear-gradient(145deg,#7c3aed,#10b981)", installed:true },
-      { id:"absher", name:"أبشر", bg:"#fff", installed:false },
-      { id:"robbery", name:"السرقة", bg:"#dc2626", badge:5, installed:false },
-      { id:"settings", name:"الإعدادات", bg:"#475569", installed:true }
+      { id:"x", name:"X", spec:"تغريدات، متابعون، إعجابات، ردود، وملف تعريفي", bg:"#000", badge:9, installed:true },
+      { id:"tiktok", name:"TikTok", spec:"مقاطع أعضاء السيرفر فقط، حذف المقاطع، وتعديل الملف", bg:"linear-gradient(145deg,#fe2c55,#111827)", installed:true },
+      { id:"snap", name:"Snapchat", spec:"ستوريات ومحادثات سحابية فورية", bg:"#fffc00", badge:57, installed:false },
+      { id:"haraj", name:"حراج", spec:"إعلانات بيع وشراء بالأسعار", bg:"#1d6fd8", installed:false },
+      { id:"bank", name:"alinma pay", spec:"رصيد مستقل وتحويل فوري برقم 050", bg:"linear-gradient(145deg,#7c3aed,#10b981)", installed:true },
+      { id:"absher", name:"أبشر", spec:"تحديث الاسم الرسمي للهوية مباشرة", bg:"#fff", installed:false },
+      { id:"robbery", name:"السرقة", spec:"5 بلاغات مع قفل 4 دقائق بعد كل سرقة", bg:"#dc2626", badge:5, installed:false },
+      { id:"settings", name:"الإعدادات", spec:"اللغة، السطوع، رمز القفل، والخروج", bg:"#475569", installed:true }
     ];
 
     const ROBBERIES = ["سرقة بقالة جنوب","سرقة بقالة شمال","سرقة محل أسلحة عامة","سرقة محل ملابس جنوب","سرقة بنك مركزي"];
-    let me = null, pinBuf = "", lastAlertTs = 0, bannerTimer = null;
+    let me = null, pinBuf = "", chatTab = "global", lastAlertTs = 0, lastTweetTs = 0, lastMsgTs = 0, robUntil = 0, bannerTimer = null;
 
-    function beep(){
-      if(localStorage.getItem(SND_KEY)==="off")return;
-      try{const c=new(window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start();o.stop(c.currentTime+.12);}catch{}
+    function notify(app, text, isAlert = false){
+      $("banner-app").textContent = app; $("banner-text").textContent = text;
+      $("banner").classList.toggle("alert", isAlert); $("banner").classList.remove("hide");
+      clearTimeout(bannerTimer); bannerTimer = setTimeout(()=>$("banner").classList.add("hide"), 4500);
     }
-    function notify(app,text,isAlert=false){
-      $("banner-app").textContent=app;$("banner-text").textContent=text;
-      $("banner").classList.toggle("alert",isAlert);$("banner").classList.remove("hide");
-      beep();clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>$("banner").classList.add("hide"),4500);
+    function tick(){
+      const t = new Date().toLocaleTimeString("ar-SA",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit"});
+      $("clock").textContent = t; $("lock-clock").textContent = t;
+      const rem = Math.max(0, robUntil - Date.now());
+      if(rem > 0){
+        const m = String(Math.floor(rem/60000)).padStart(2,"0");
+        const s = String(Math.floor((rem%60000)/1000)).padStart(2,"0");
+        $("rob-lock-status").textContent = `🔒 مغلق — باقي ${m}:${s} قبل السماح بأي سرقة جديدة`;
+      } else {
+        $("rob-lock-status").textContent = "متاح للسرقة";
+      }
     }
-    function tick(){ const t=new Date().toLocaleTimeString("ar-SA",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit"}); $("clock").textContent=t;$("lock-clock").textContent=t; }
-    setInterval(tick,1000);tick();
+    setInterval(tick, 1000); tick();
 
     function applyLang(){ const l=localStorage.getItem(LANG_KEY)||"ar"; document.documentElement.lang=l; document.documentElement.dir=l==="en"?"ltr":"rtl"; $("set-lang").value=l; }
     function applyBrightness(){ const b=Number(localStorage.getItem(BR_KEY)||1); document.documentElement.style.setProperty("--brightness",b); $("brightness-range").value=b; }
@@ -392,10 +386,10 @@
     function renderDots(){ [...$("pin-dots").children].forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length)); }
     const getPin=()=>localStorage.getItem(PIN_KEY)||"0000";
     document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{
-      if(pinBuf.length>=4)return;pinBuf+=b.dataset.pin;renderDots();
-      if(pinBuf.length===4){if(pinBuf===getPin()){$("lock-screen").classList.add("hidden");pinBuf="";renderDots();}else{pinBuf="";renderDots();notify("القفل","رمز غلط");}}
+      if(pinBuf.length>=4)return; pinBuf+=b.dataset.pin; renderDots();
+      if(pinBuf.length===4){ if(pinBuf===getPin()){$("lock-screen").classList.add("hidden");pinBuf="";renderDots();}else{pinBuf="";renderDots();notify("القفل","رمز غلط");} }
     });
-    $("pin-clear").onclick=()=>{pinBuf="";renderDots();};$("pin-back").onclick=()=>{pinBuf=pinBuf.slice(0,-1);renderDots();};
+    $("pin-clear").onclick=()=>{pinBuf="";renderDots();}; $("pin-back").onclick=()=>{pinBuf=pinBuf.slice(0,-1);renderDots();};
     $("lock-now").onclick=()=>{pinBuf="";renderDots();$("pin-box").classList.add("hidden");$("arrow-unlock").classList.remove("hidden");$("lock-screen").classList.remove("hidden");};
     $("home-bar").onclick=()=>openApp(me?"home":"auth");
 
@@ -415,25 +409,23 @@
       const inst=getInst();
       $("store-list").innerHTML=APPS.map(a=>{
         const on=inst.has(a.id);
-        return `<div class="list-item"><b>${a.name}</b><button class="sm ${on?"ghost":""}" onclick="toggleApp('${a.id}')">${on?"مثبت":"تثبيت"}</button></div>`;
+        return `<div class="list-item"><div class="list-head"><b>${a.name}</b><button class="sm ${on?"ghost":""}" onclick="toggleApp('${a.id}')">${on?"مثبت":"تثبيت"}</button></div><div class="sub">${esc(a.spec)}</div></div>`;
       }).join("");
     }
     window.toggleApp=id=>{const s=getInst();s.has(id)?s.delete(id):s.add(id);saveInst(s);};
 
-    window.setTTTab=tab=>{["fyp","inbox","profile"].forEach(t=>$("tt-view-"+t).classList.toggle("hidden",t!==tab));loadTT();};
-
     function openApp(name){
       if(!me&&name!=="auth")name="auth";
-      ["auth","home","store","tiktok","snap","x","haraj","absher","robbery","settings","chat","bank","thamanya"].forEach(k=>$("app-"+k).classList.toggle("hidden",k!==name));
+      ["auth","home","store","chat","tiktok","x","snap","haraj","absher","robbery","settings","bank"].forEach(k=>$("app-"+k).classList.toggle("hidden",k!==name));
       if(name==="store")renderStore();
-      if(name==="tiktok")setTTTab("fyp");
-      if(name==="snap")loadSnap();
+      if(name==="chat"){setChatTab(chatTab);}
+      if(name==="tiktok"){setTTTab("feed");}
       if(name==="x")loadX();
+      if(name==="snap")loadSnap();
       if(name==="haraj")loadHaraj();
       if(name==="absher"&&me){$("absher-name").value=me.name;$("absher-meta").textContent=`${me.role} • ${me.phone}`;}
-      if(name==="robbery"){$("robbery-list").innerHTML=ROBBERIES.map(r=>`<div class="list-item"><b>${r}</b><button class="sm danger" onclick="sendAlert('${r}')">بلاغ</button></div>`).join("");}
-      if(name==="settings"){$("set-pin").value=getPin();$("set-sound").value=localStorage.getItem(SND_KEY)||"on";applyLang();}
-      if(name==="chat")loadChat();
+      if(name==="robbery")renderRobbery();
+      if(name==="settings"){$("set-pin").value=getPin();applyLang();}
       renderMe();
     }
 
@@ -444,54 +436,148 @@
     $("auth-submit").onclick=async()=>{
       const phone=norm($("auth-phone").value),name=($("auth-name").value||"").trim(),role=$("auth-role").value;
       if(!phone||!name)return notify("الهوية","أكمل الاسم ورقم 050");
-      const ex=await getUser(phone);me=ex?{...ex,name,role}:{phone,name,role,balance:5000};
+      const ex=await getUser(phone);
+      me=ex?{...ex,name,role}:{phone,name,role,balance:5000,following:{},followers:{},bio:""};
       await putUser(me);localStorage.setItem(S_KEY,phone);openApp("home");
     };
 
-    window.sendAlert=async place=>{if(!me)return;await fetch(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place,by:me.name,phone:me.phone,ts:Date.now()})});notify("الشرطة وجميع الجوالات",`${place} — ${me.name}`,true);};
-    $("absher-save").onclick=async()=>{if(!me)return;const n=($("absher-name").value||"").trim();if(!n)return;me.name=n;await putUser(me);renderMe();notify("أبشر","تم تحديث الاسم");};
-    $("save-settings").onclick=()=>{localStorage.setItem(LANG_KEY,$("set-lang").value);localStorage.setItem(SND_KEY,$("set-sound").value);const p=($("set-pin").value||"").replace(/\D/g,"");if(p.length===4)localStorage.setItem(PIN_KEY,p);applyLang();notify("الإعدادات","تم الحفظ");};
-    $("logout-btn").onclick=()=>{localStorage.removeItem(S_KEY);me=null;openApp("auth");};
-
-    const chatUrl=()=>{const peer=norm($("dm-peer").value);return(peer&&me)?`${DB}/ntrp_dm/${[me.phone,peer].sort().join("_")}.json`:`${DB}/ntrp_rooms/global.json`;};
-    async function loadChat(){
-      const[r,ar]=await Promise.all([fetch(chatUrl()),fetch(`${DB}/ntrp_alerts.json`)]);
-      const msgs=r.ok?Object.values((await r.json())||{}).map(x=>({...x,t:"m"})):[];
-      const alerts=ar.ok?Object.values((await ar.json())||{}).map(x=>({...x,t:"a",text:`🚨 ${x.place} (${x.by})`})):[];
-      $("chat-box").innerHTML=[...msgs,...alerts].sort((a,b)=>a.ts-b.ts).map(m=>`<div class="msg ${m.t==="a"?"alert-msg":(me&&m.phone===me.phone?"me":"")}"><div class="sub">${esc(m.name||m.by||"")}</div>${esc(m.text)}</div>`).join("");
+    // الرسائل: عام + خاص + قروبات
+    window.setChatTab = async tab => {
+      chatTab = tab;
+      ["global","dm","group"].forEach(t=>$("tab-"+t).classList.toggle("ghost",t!==tab));
+      $("dm-bar").classList.toggle("hidden",tab!=="dm");
+      $("group-bar").classList.toggle("hidden",tab!=="group");
+      if(tab==="group") await loadGroups();
+      loadChat();
+    };
+    async function loadGroups(){
+      const r=await fetch(`${DB}/ntrp_groups.json`); const d=r.ok?await r.json():null;
+      const entries=d?Object.entries(d):[];
+      $("grp-select").innerHTML = entries.map(([id,g])=>`<option value="${esc(id)}">${esc(g.name)}</option>`).join("") || `<option value="">لا يوجد قروب</option>`;
     }
-    $("chat-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const t=$("chat-input").value.trim();if(!t)return;$("chat-input").value="";await fetch(chatUrl(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text:t,ts:Date.now()})});loadChat();};
+    window.createGroup = async () => {
+      if(!me)return;
+      const name=($("grp-name").value||"").trim();
+      const members=($("grp-members").value||"").split(",").map(norm).filter(Boolean);
+      if(!name)return;
+      const id="grp_"+Date.now();
+      await fetch(`${DB}/ntrp_groups/${id}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,owner:me.phone,members:[me.phone,...members]})});
+      $("grp-name").value="";$("grp-members").value="";
+      await loadGroups(); $("grp-select").value=id; loadChat();
+    };
+    function getChatEndpoint(){
+      if(chatTab==="dm"){const p=norm($("dm-peer").value);return p?`${DB}/ntrp_dm/${[me.phone,p].sort().join("_")}.json`:null;}
+      if(chatTab==="group"){const g=$("grp-select").value;return g?`${DB}/ntrp_group_msgs/${g}.json`:null;}
+      return `${DB}/ntrp_rooms/global.json`;
+    }
+    async function loadChat(){
+      const ep=getChatEndpoint(); if(!ep){$("chat-box").innerHTML="";return;}
+      const [r,ar]=await Promise.all([fetch(ep),chatTab==="global"?fetch(`${DB}/ntrp_alerts.json`):Promise.resolve(null)]);
+      const msgs=r.ok?Object.values((await r.json())||{}).map(x=>({...x,t:"m"})):[];
+      const alerts=(ar&&ar.ok)?Object.values((await ar.json())||{}).map(x=>({...x,t:"a",text:`🚨 ${x.place} (${x.by})`})):[];
+      const all=[...msgs,...alerts].sort((a,b)=>a.ts-b.ts);
+      const latest=msgs[msgs.length-1];
+      if(latest&&latest.ts>lastMsgTs&&me&&latest.phone!==me.phone){lastMsgTs=latest.ts;notify("الرسائل",`${latest.name}: ${latest.text}`);}
+      $("chat-box").innerHTML=all.map(m=>`<div class="msg ${m.t==="a"?"alert-msg":(me&&m.phone===me.phone?"me":"")}"><div class="sub">${esc(m.name||m.by||"")}</div>${esc(m.text)}</div>`).join("");
+    }
+    $("chat-form").onsubmit=async e=>{
+      e.preventDefault(); if(!me)return; const ep=getChatEndpoint(); if(!ep)return notify("الرسائل","اختر رقماً أو قروباً");
+      const text=$("chat-input").value.trim(); if(!text)return; $("chat-input").value="";
+      await fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text,ts:Date.now()})});
+      loadChat();
+    };
 
-    $("tx-send").onclick=async()=>{if(!me)return;const to=norm($("tx-to").value),amt=Number($("tx-amt").value||0);if(!to||amt<=0||me.balance<amt)return;const tgt=await getUser(to);if(!tgt)return notify("alinma pay","الرقم غير مسجل");me.balance-=amt;tgt.balance=Number(tgt.balance||0)+amt;await Promise.all([putUser(me),putUser(tgt)]);renderMe();notify("alinma pay",`تم تحويل $${amt}`);};
+    // السرقة مع قفل 4 دقائق
+    function renderRobbery(){
+      const locked = Date.now() < robUntil;
+      $("robbery-list").innerHTML = ROBBERIES.map(r=>`<div class="list-item"><div class="list-head"><b>${r}</b><button class="sm danger" ${locked?"disabled":""} onclick="sendAlert('${r}')">${locked?"مغلق":"بلاغ"}</button></div></div>`).join("");
+    }
+    window.sendAlert = async place => {
+      if(!me)return;
+      if(Date.now() < robUntil)return notify("السرقة","السرقة مغلقة لمدة 4 دقائق",true);
+      const ts=Date.now();
+      await Promise.all([
+        fetch(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place,by:me.name,phone:me.phone,ts})}),
+        fetch(`${DB}/ntrp_rob_lock.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({until:ts+ROB_COOLDOWN_MS,by:me.name,place})})
+      ]);
+      robUntil=ts+ROB_COOLDOWN_MS;
+      renderRobbery();
+      notify("الشرطة وجميع الجوالات",`${place} — ${me.name}`,true);
+    };
 
-    async function loadSnap(){const r=await fetch(`${DB}/ntrp_snap_feed.json`);const d=r.ok?Object.values((await r.json())||{}):[];$("snap-stories").innerHTML=(d.length?d.slice(-5):[{name:"NTRP¹"}]).map(x=>`<div class="story"><div class="story-ring"><div class="story-core">👻</div></div><span>${esc(x.name)}</span></div>`).join("");$("snap-box").innerHTML=d.map(m=>`<div class="msg ${me&&m.phone===me.phone?"me":""}">${esc(m.name)}: ${esc(m.text)}</div>`).join("");}
-    $("snap-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const t=$("snap-msg").value.trim();if(!t)return;$("snap-msg").value="";await fetch(`${DB}/ntrp_snap_feed.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text:t,ts:Date.now()})});loadSnap();};
-
-    async function loadX(){const r=await fetch(`${DB}/ntrp_social/x.json`);const d=r.ok?Object.values((await r.json())||{}).reverse():[];$("x-list").innerHTML=d.map(p=>`<div class="list-item"><div><b>@${esc(p.name)}</b><div class="sub">${esc(p.text)}</div></div></div>`).join("");}
-    $("x-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const t=$("x-msg").value.trim();if(!t)return;$("x-msg").value="";await fetch(`${DB}/ntrp_social/x.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text:t,ts:Date.now()})});loadX();};
-
-    async function loadHaraj(){const r=await fetch(`${DB}/ntrp_haraj.json`);const d=r.ok?Object.values((await r.json())||{}).reverse():[];$("haraj-list").innerHTML=d.map(p=>`<div class="list-item"><div><b>${esc(p.title)}</b><div class="sub">${esc(p.by)}</div></div><b style="color:#30d158;">${esc(p.price||"سوم")}</b></div>`).join("");}
-    $("haraj-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const title=$("haraj-title").value.trim(),price=$("haraj-price").value.trim();if(!title)return;$("haraj-title").value="";$("haraj-price").value="";await fetch(`${DB}/ntrp_haraj.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,price,by:me.name,ts:Date.now()})});loadHaraj();};
-
+    // TikTok بدون مقاطع جاهزة
+    window.setTTTab=tab=>{$("tt-view-feed").classList.toggle("hidden",tab!=="feed");$("tt-view-profile").classList.toggle("hidden",tab!=="profile");loadTT();};
+    window.saveTTProfile=async()=>{if(!me)return;me.ttName=($("tt-edit-name").value||me.name).trim();me.ttBio=($("tt-edit-bio").value||"").trim();await putUser(me);notify("TikTok","تم حفظ الملف التعريفي");};
     async function loadTT(){
-      const r=await fetch(`${DB}/ntrp_tiktok.json`);const entries=r.ok?Object.entries((await r.json())||{}).reverse():[];
-      let totalLikes=0;entries.forEach(([,p])=>totalLikes+=Number(p.likes||0));
-      $("tt-prof-name").textContent=me?`${me.name} • NTRP¹`:"NTRP¹";$("tt-prof-handle").textContent=me?`@${me.phone}`:"@ntrp";$("tt-l-cnt").textContent=totalLikes;
-      $("tt-feed").innerHTML=entries.map(([k,p])=>`<div class="tt-video-wrap">${p.video?`<video src="${esc(p.video)}" controls playsinline loop></video>`:""}<div class="tt-hud"><div><b>@${esc(p.name)}</b><div class="sub">${esc(p.caption)}</div></div><div class="tt-rail"><button class="tt-act" onclick="ttLike('${k}',${Number(p.likes||0)})">♥ ${Number(p.likes||0)}</button><div class="tt-act">💬</div><div class="tt-act">↗</div></div></div></div>`).join("")||`<div class="sub">لا توجد مقاطع</div>`;
-      const names=entries.slice(0,6).map(([,p])=>p.name);
-      $("tt-stories").innerHTML=(names.length?names:["NTRP¹","العيال","الشرطة"]).map(n=>`<div class="story"><div class="story-ring"><div class="story-core">F</div></div><span>${esc(n)}</span></div>`).join("");
-      $("tt-inbox-list").innerHTML=entries.slice(0,8).map(([,p])=>`<div class="list-item"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.caption)}</div></div><span class="app-badge" style="position:static;">1</span></div>`).join("");
-      $("tt-grid").innerHTML=entries.map(([,p])=>`<div class="vid-cell">${p.video?`<video src="${esc(p.video)}" muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>`:""}<span style="position:relative;z-index:2;">▶ ${Number(p.likes||0)}</span></div>`).join("");
+      const r=await fetch(`${DB}/ntrp_tiktok.json`); const entries=r.ok?Object.entries((await r.json())||{}).reverse():[];
+      if(me){$("tt-edit-name").value=me.ttName||me.name;$("tt-edit-bio").value=me.ttBio||"";}
+      const mine=entries.filter(([,p])=>me&&p.phone===me.phone);
+      $("tt-prof-summary").textContent=`${mine.length} مقطع — ${esc(me?.ttBio||"")}`;
+      $("tt-feed").innerHTML=entries.map(([k,p])=>`<div class="tt-video-wrap"><video src="${esc(p.video)}" controls playsinline loop></video><div class="tt-hud"><div><b>@${esc(p.name)}</b><div class="sub">${esc(p.caption)}</div></div><div class="row"><button class="sm" onclick="ttLike('${k}',${Number(p.likes||0)})">♥ ${Number(p.likes||0)}</button>${me&&p.phone===me.phone?`<button class="sm danger" onclick="ttDel('${k}')">حذف</button>`:""}</div></div></div>`).join("")||`<div class="sub">لا توجد مقاطع بعد — ارفع أول مقطع من أعضاء السيرفر</div>`;
+      $("tt-grid").innerHTML=mine.map(([k,p])=>`<div class="vid-cell"><video src="${esc(p.video)}" muted></video><button class="sm danger" style="position:relative;z-index:2;" onclick="ttDel('${k}')">حذف</button></div>`).join("");
     }
     window.ttLike=async(k,l)=>{await fetch(`${DB}/ntrp_tiktok/${k}/likes.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(l+1)});loadTT();};
-    $("tt-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const cap=$("tt-cap").value.trim(),vid=$("tt-vid").value.trim();if(!cap)return;$("tt-cap").value="";$("tt-vid").value="";await fetch(`${DB}/ntrp_tiktok.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,caption:cap,video:vid,likes:0,ts:Date.now()})});loadTT();};
+    window.ttDel=async k=>{await fetch(`${DB}/ntrp_tiktok/${k}.json`,{method:"DELETE"});loadTT();};
+    $("tt-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const cap=$("tt-cap").value.trim(),vid=$("tt-vid").value.trim();if(!cap||!vid)return;$("tt-cap").value="";$("tt-vid").value="";await fetch(`${DB}/ntrp_tiktok.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.ttName||me.name,phone:me.phone,caption:cap,video:vid,likes:0,ts:Date.now()})});loadTT();};
+
+    // X متابعين + إعجابات + ردود + ملف تعريفي
+    window.saveXProfile=async()=>{if(!me)return;me.bio=($("x-edit-bio").value||"").trim();await putUser(me);notify("X","تم حفظ البايو");loadX();};
+    async function loadX(){
+      const r=await fetch(`${DB}/ntrp_social/x.json`); const entries=r.ok?Object.entries((await r.json())||{}).reverse():[];
+      const following=me?.following||{}; const followers=me?.followers||{};
+      $("x-prof-name").textContent=`${me?.name||""} — ${me?.bio||""}`;
+      $("x-prof-stats").textContent=`${Object.keys(followers).length} متابع • ${Object.keys(following).length} متابَع`;
+      const latest=entries[0]?.[1];
+      if(latest&&latest.ts>lastTweetTs&&me&&latest.phone!==me.phone){lastTweetTs=latest.ts;notify("X",`تغريدة من ${latest.name}: ${latest.text}`);}
+      $("x-list").innerHTML=entries.map(([k,p])=>{
+        const reps=p.replies?Object.values(p.replies):[];
+        const isF=!!following[p.phone];
+        return `<div class="list-item">
+          <div class="list-head"><b>@${esc(p.name)}</b>${me&&p.phone!==me.phone?`<button class="sm ${isF?"ghost":""}" onclick="xFollow('${esc(p.phone)}')">${isF?"متابَع":"متابعة"}</button>`:""}</div>
+          <div>${esc(p.text)}</div>
+          <div class="row">
+            <button class="sm ghost" onclick="xLike('${k}',${Number(p.likes||0)})">♥ ${Number(p.likes||0)}</button>
+            <input id="rep-${k}" placeholder="رد..." style="padding:5px 8px;font-size:11px;" />
+            <button class="sm" onclick="xReply('${k}')">رد</button>
+          </div>
+          ${reps.length?`<div class="reply-box">${reps.map(x=>`<div class="sub"><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`).join("")}</div>`:""}
+        </div>`;
+      }).join("");
+    }
+    window.xLike=async(k,l)=>{await fetch(`${DB}/ntrp_social/x/${k}/likes.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(l+1)});loadX();};
+    window.xFollow=async target=>{
+      if(!me||!target)return;
+      me.following=me.following||{};
+      if(me.following[target]){delete me.following[target];await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"DELETE"});}
+      else{me.following[target]=true;await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:"true"});}
+      await putUser(me); loadX();
+    };
+    window.xReply=async k=>{const inp=$("rep-"+k);const text=(inp?.value||"").trim();if(!text||!me)return;inp.value="";await fetch(`${DB}/ntrp_social/x/${k}/replies.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,text,ts:Date.now()})});loadX();};
+    $("x-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const text=$("x-msg").value.trim();if(!text)return;$("x-msg").value="";await fetch(`${DB}/ntrp_social/x.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text,likes:0,ts:Date.now()})});loadX();};
+
+    $("absher-save").onclick=async()=>{if(!me)return;const n=($("absher-name").value||"").trim();if(!n)return;me.name=n;await putUser(me);renderMe();notify("أبشر","تم تحديث الاسم");};
+    $("save-settings").onclick=()=>{localStorage.setItem(LANG_KEY,$("set-lang").value);const p=($("set-pin").value||"").replace(/\D/g,"");if(p.length===4)localStorage.setItem(PIN_KEY,p);applyLang();notify("الإعدادات","تم الحفظ");};
+    $("logout-btn").onclick=()=>{localStorage.removeItem(S_KEY);me=null;openApp("auth");};
+    $("tx-send").onclick=async()=>{if(!me)return;const to=norm($("tx-to").value),amt=Number($("tx-amt").value||0);if(!to||amt<=0||me.balance<amt)return;const tgt=await getUser(to);if(!tgt)return notify("alinma pay","الرقم غير مسجل");me.balance-=amt;tgt.balance=Number(tgt.balance||0)+amt;await Promise.all([putUser(me),putUser(tgt)]);renderMe();notify("alinma pay",`تم تحويل $${amt}`);};
+    async function loadSnap(){const r=await fetch(`${DB}/ntrp_snap_feed.json`);const d=r.ok?Object.values((await r.json())||{}):[];$("snap-box").innerHTML=d.map(m=>`<div class="msg ${me&&m.phone===me.phone?"me":""}">${esc(m.name)}: ${esc(m.text)}</div>`).join("");}
+    $("snap-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const t=$("snap-msg").value.trim();if(!t)return;$("snap-msg").value="";await fetch(`${DB}/ntrp_snap_feed.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text:t,ts:Date.now()})});notify("Snapchat",t);loadSnap();};
+    async function loadHaraj(){const r=await fetch(`${DB}/ntrp_haraj.json`);const d=r.ok?Object.values((await r.json())||{}).reverse():[];$("haraj-list").innerHTML=d.map(p=>`<div class="list-item"><div class="list-head"><b>${esc(p.title)}</b><b style="color:#30d158;">${esc(p.price||"سوم")}</b></div><div class="sub">${esc(p.by)}</div></div>`).join("");}
+    $("haraj-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const title=$("haraj-title").value.trim(),price=$("haraj-price").value.trim();if(!title)return;$("haraj-title").value="";$("haraj-price").value="";await fetch(`${DB}/ntrp_haraj.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,price,by:me.name,ts:Date.now()})});loadHaraj();};
 
     setInterval(async()=>{
       if(!me)return;
-      getUser(me.phone).then(u=>{if(u){me=u;renderMe();}}).catch(()=>{});
-      const ar=await fetch(`${DB}/ntrp_alerts.json`).then(r=>r.ok?r.json():null).catch(()=>null);
+      const [u,ar,rl,xr]=await Promise.all([
+        getUser(me.phone).catch(()=>null),
+        fetch(`${DB}/ntrp_alerts.json`).then(r=>r.ok?r.json():null).catch(()=>null),
+        fetch(`${DB}/ntrp_rob_lock.json`).then(r=>r.ok?r.json():null).catch(()=>null),
+        fetch(`${DB}/ntrp_social/x.json`).then(r=>r.ok?r.json():null).catch(()=>null)
+      ]);
+      if(u){me=u;renderMe();}
+      if(rl?.until)robUntil=Number(rl.until)||0;
       if(ar){const latest=Object.values(ar).sort((a,b)=>a.ts-b.ts).pop();if(latest&&latest.ts>lastAlertTs){lastAlertTs=latest.ts;notify("السرقة",`${me.role==="عسكري"?"[شرطة] ":""}${latest.place} — ${latest.by}`,true);}}
+      if(xr){const latest=Object.values(xr).sort((a,b)=>a.ts-b.ts).pop();if(latest&&latest.ts>lastTweetTs&&latest.phone!==me.phone){lastTweetTs=latest.ts;notify("X",`${latest.name}: ${latest.text}`);}}
       if(!$("app-chat").classList.contains("hidden"))loadChat();
+      if(!$("app-robbery").classList.contains("hidden"))renderRobbery();
     },3500);
 
     (async function init(){
