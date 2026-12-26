@@ -7,448 +7,439 @@
   <style>
     :root {
       --bg: #07080d;
-      --card: #121520;
-      --card-2: #191e2e;
+      --card: rgba(20, 24, 38, 0.88);
+      --card-2: rgba(31, 37, 58, 0.92);
       --text: #f5f7ff;
       --muted: #9aa3bd;
       --accent: #7c5cff;
       --accent-2: #22d3ee;
       --ok: #22c55e;
       --danger: #ef4444;
-      --border: rgba(255,255,255,.12);
+      --border: rgba(255,255,255,.13);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       min-height: 100dvh;
-      background: radial-gradient(circle at top, #1d1538 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #1f1640 0%, var(--bg) 62%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 12px;
+      padding: 10px;
     }
     .phone {
       width: 100%;
-      max-width: 410px;
-      height: min(840px, 95dvh);
-      background: linear-gradient(180deg, #101322 0%, #090b12 100%);
+      max-width: 412px;
+      height: min(850px, 96dvh);
+      background: linear-gradient(180deg, #111526 0%, #090b13 100%);
       border: 2px solid rgba(255,255,255,.18);
       border-radius: 44px;
-      box-shadow: 0 24px 80px rgba(0,0,0,.75);
+      box-shadow: 0 24px 80px rgba(0,0,0,.78);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      position: relative;
     }
     .island {
-      width: 124px;
-      height: 28px;
-      background: #000;
-      border-radius: 999px;
-      margin: 10px auto 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      font-size: 10px;
-      color: #a3e635;
-      flex-shrink: 0;
+      width: 124px; height: 28px; background: #000; border-radius: 999px;
+      margin: 10px auto 4px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; font-size: 10px; color: #a3e635; flex-shrink: 0;
     }
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 18px 10px;
-      font-size: 12px;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 16px 10px; font-size: 12px; color: var(--muted);
+      border-bottom: 1px solid var(--border); flex-shrink: 0;
     }
-    .screens {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-    }
-    h1, h2, h3, p { margin: 0; }
-    .title { font-size: 18px; font-weight: 800; }
-    .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 6px; }
-    input, select, button {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      padding: 11px 13px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-    button {
-      cursor: pointer;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--accent), #5b3df5);
-      border: none;
-    }
-    button.ghost {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-    }
-    .row { display: flex; gap: 8px; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      background: rgba(124,92,255,.18);
-      border: 1px solid rgba(124,92,255,.4);
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; background: rgba(124,92,255,.18);
+      border: 1px solid rgba(124,92,255,.4); color: var(--text);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
+    .screens { flex: 1; overflow-y: auto; padding: 13px; display: flex; flex-direction: column; gap: 11px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 13px; }
+    .title { font-size: 17px; font-weight: 800; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 9px 0 5px; }
+    input, select, button {
+      width: 100%; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); padding: 10px 12px;
+      font-size: 13px; font-family: inherit;
+    }
+    button { cursor: pointer; font-weight: 700; background: linear-gradient(135deg, var(--accent), #5b3df5); border: none; }
+    button.ghost { background: var(--card-2); border: 1px solid var(--border); }
+    button.sm { padding: 7px 10px; font-size: 12px; width: auto; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .app-btn {
+      background: transparent; border: none; padding: 4px 2px; display: flex;
+      flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
+    }
+    .app-icon {
+      width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center;
+      justify-content: center; font-size: 22px; font-weight: 900; color: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,.35);
     }
     .chat-box {
-      flex: 1;
-      min-height: 290px;
-      max-height: 440px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 10px;
-      background: #0b0e18;
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      padding: 10px; background: #0b0e18; border: 1px solid var(--border); border-radius: 16px;
     }
-    .msg {
-      max-width: 82%;
-      padding: 9px 12px;
-      border-radius: 16px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
+    .msg { max-width: 84%; padding: 8px 11px; border-radius: 15px; background: var(--card-2); font-size: 13px; }
+    .msg.me { align-self: flex-start; background: linear-gradient(135deg, #6d4aff, #4338ca); }
+    .meta { font-size: 10px; opacity: .75; margin-bottom: 3px; display: flex; justify-content: space-between; gap: 8px; }
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--border);
       font-size: 13px;
-      line-height: 1.45;
-      word-break: break-word;
     }
-    .msg.me {
-      align-self: flex-start;
-      background: linear-gradient(135deg, #6d4aff, #4338ca);
-      border: none;
+    .dock {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      padding: 9px 12px 17px; background: rgba(9,11,18,.96); border-top: 1px solid var(--border); flex-shrink: 0;
     }
-    .msg-meta {
-      font-size: 10px;
-      color: rgba(255,255,255,.72);
-      margin-bottom: 3px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 10px 14px 18px;
-      background: rgba(10,12,20,.95);
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    .nav button { padding: 9px 6px; font-size: 12px; }
-    .status-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--ok); display: inline-block;
-    }
+    .dock button { padding: 8px 4px; font-size: 11px; }
     .hidden { display: none !important; }
-    .avatar-preview {
-      width: 58px; height: 58px; border-radius: 18px;
-      object-fit: cover; border: 1px solid var(--border);
-      background: var(--card-2);
-    }
+    .balance-big { font-size: 26px; font-weight: 900; color: #34d399; margin-top: 6px; }
   </style>
 </head>
 <body>
   <div class="phone">
-    <div class="island">
-      <span>●</span>
-      <span id="island-status">NTRP</span>
-    </div>
+    <div class="island"><span>●</span><span>NTRP</span></div>
     <div class="topbar">
       <span id="clock">--:--</span>
-      <span class="badge"><span class="status-dot" id="sync-dot"></span> <span id="sync-text">سحابة</span></span>
+      <span id="user-pill" style="color:#fff;font-weight:700;">هوية</span>
+      <span class="badge"><span class="dot" id="sync-dot"></span><span id="sync-text">سحابة</span></span>
     </div>
 
     <div class="screens">
-      <!-- شاشة الهوية -->
-      <section id="screen-id" class="card">
-        <div class="title">¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP</div>
-        <div class="sub">إنشاء الهوية السريعة للبدء في الجوال</div>
-
-        <div class="row" style="align-items:center; margin-top:12px;">
-          <img id="avatar-img" class="avatar-preview" alt="Avatar" />
-          <div style="flex:1;">
-            <label style="margin:0 0 6px;">صورة الهوية (اختياري)</label>
-            <input type="file" id="avatar-file" accept="image/*" style="padding:7px;" />
+      <!-- الرئيسية (التطبيقات) -->
+      <section id="app-home" class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <div>
+            <div class="title">¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP</div>
+            <div class="sub" id="home-sub">الرصيد: $5,000 • اختر تطبيقاً</div>
           </div>
+          <button class="sm ghost" data-open="id">الهوية</button>
         </div>
+        <div class="grid-apps">
+          <button class="app-btn" data-open="chat"><span class="app-icon" style="background:linear-gradient(135deg,#22c55e,#15803d)">💬</span>الرسائل</button>
+          <button class="app-btn" data-open="bank"><span class="app-icon" style="background:linear-gradient(135deg,#0ea5e9,#1d4ed8)">🏦</span>البنك</button>
+          <button class="app-btn" data-open="bag"><span class="app-icon" style="background:linear-gradient(135deg,#f59e0b,#b45309)">🎒</span>الحقيبة</button>
+          <button class="app-btn" data-open="store"><span class="app-icon" style="background:linear-gradient(135deg,#a855f7,#6d28d9)">🛍️</span>المتجر</button>
+          <button class="app-btn" data-open="social" data-feed="x"><span class="app-icon" style="background:#111827;border:1px solid #374151">𝕏</span>X</button>
+          <button class="app-btn" data-open="social" data-feed="tiktok"><span class="app-icon" style="background:linear-gradient(135deg,#ec4899,#06b6d4)">♪</span>TikTok</button>
+          <button class="app-btn" data-open="social" data-feed="snap"><span class="app-icon" style="background:#eab308;color:#111">👻</span>Snap</button>
+          <button class="app-btn" data-open="cloud"><span class="app-icon" style="background:linear-gradient(135deg,#6366f1,#312e81)">☁️</span>السحابة</button>
+        </div>
+      </section>
 
-        <label>الاسم في الرول بلاي</label>
-        <input id="rp-name" placeholder="مثال: فهد العتيبي" />
-
+      <!-- الهوية -->
+      <section id="app-id" class="card hidden">
+        <div class="title">الهوية الشخصية</div>
+        <label>الاسم</label><input id="id-name" placeholder="مثال: بطران خالد" />
         <label>الدور</label>
-        <select id="rp-role">
+        <select id="id-role">
           <option value="مواطن">مواطن</option>
           <option value="عسكري">عسكري</option>
           <option value="إجرامي">إجرامي</option>
         </select>
-
-        <label>رقم الجوال (050)</label>
-        <input id="rp-phone" placeholder="0501234567" />
-
-        <div class="row" style="margin-top:14px;">
-          <button id="save-id-btn">حفظ ودخول</button>
+        <label>الرقم (050)</label><input id="id-phone" placeholder="05055746555" />
+        <div class="row" style="margin-top:12px;">
+          <button id="save-id">حفظ والعودة</button>
+          <button class="ghost" data-open="home">رجوع</button>
         </div>
       </section>
 
-      <!-- شاشة الرسائل المباشرة -->
-      <section id="screen-chat" class="card hidden" style="display:flex; flex-direction:column; flex:1;">
-        <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <div>
-            <div class="title" style="font-size:15px;">الغرفة العامة — Night Town</div>
-            <div class="sub" id="me-summary">الرصيد: $5,000</div>
-          </div>
-          <select id="room-select" style="width:128px; padding:7px 9px; font-size:12px;">
+      <!-- الرسائل -->
+      <section id="app-chat" class="card hidden">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <div class="title" style="font-size:15px;">الرسائل المباشرة</div>
+          <select id="room-select" style="width:120px;padding:6px 8px;font-size:12px;">
             <option value="global">العامة</option>
             <option value="police">العسكر</option>
             <option value="gangs">الإجرام</option>
           </select>
         </div>
-
         <div id="chat-box" class="chat-box"></div>
-
-        <form id="chat-form" class="row" style="margin-top:10px;">
-          <input id="chat-input" placeholder="اكتب رسالتك لأخوياك..." autocomplete="off" required />
-          <button type="submit" style="width:86px;">إرسال</button>
+        <form id="chat-form" class="row" style="margin-top:9px;">
+          <input id="chat-input" placeholder="اكتب رسالتك..." required />
+          <button type="submit" style="width:82px;">إرسال</button>
         </form>
       </section>
 
-      <!-- شاشة الإعدادات -->
-      <section id="screen-settings" class="card hidden">
-        <div class="title">الإعدادات والسحابة</div>
-        <div class="sub">رابط قاعدة البيانات مضبوط على مشروعك</div>
+      <!-- البنك -->
+      <section id="app-bank" class="card hidden">
+        <div class="title">بنك Night Town</div>
+        <div class="balance-big" id="bank-balance">$5,000</div>
+        <label>رقم المستلم (050)</label><input id="tx-phone" placeholder="0501234567" />
+        <label>المبلغ ($)</label><input id="tx-amount" type="number" min="1" placeholder="500" />
+        <div class="row" style="margin-top:10px;">
+          <button id="send-tx">تحويل سحابي</button>
+          <button class="ghost" data-open="home">الرئيسية</button>
+        </div>
+        <div id="tx-log" style="margin-top:10px;display:flex;flex-direction:column;gap:6px;"></div>
+      </section>
 
+      <!-- الحقيبة -->
+      <section id="app-bag" class="card hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+          <div class="title">الحقيبة (المخزون)</div>
+          <button class="sm ghost" data-open="store">المتجر</button>
+        </div>
+        <div id="bag-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </section>
+
+      <!-- المتجر -->
+      <section id="app-store" class="card hidden">
+        <div class="title" style="margin-bottom:8px;">متجر Night Town</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="list-item"><span>SNS (مسكن ألم) — $250</span><button class="sm buy-btn" data-item="SNS" data-price="250">شراء</button></div>
+          <div class="list-item"><span>وجبة سريعة — $150</span><button class="sm buy-btn" data-item="وجبة سريعة" data-price="150">شراء</button></div>
+          <div class="list-item"><span>درع خفيف — $900</span><button class="sm buy-btn" data-item="درع خفيف" data-price="900">شراء</button></div>
+        </div>
+      </section>
+
+      <!-- السوشيال (X / TikTok / Snap) -->
+      <section id="app-social" class="card hidden">
+        <div class="title" id="social-title">X</div>
+        <form id="social-form" class="row" style="margin:9px 0;">
+          <input id="social-input" placeholder="انشر منشور أو ستوري..." required />
+          <button type="submit" style="width:76px;">نشر</button>
+        </form>
+        <div id="social-feed" style="display:flex;flex-direction:column;gap:7px;max-height:340px;overflow-y:auto;"></div>
+      </section>
+
+      <!-- السحابة -->
+      <section id="app-cloud" class="card hidden">
+        <div class="title">إعدادات السحابة</div>
         <label>Firebase Realtime Database URL</label>
         <input id="db-url" value="https://night-ef791-default-rtdb.firebaseio.com" />
-
-        <div class="row" style="margin-top:12px;">
-          <button id="save-db-btn">حفظ الرابط وإعادة الاتصال</button>
-          <button id="reset-id-btn" class="ghost">تغيير الهوية</button>
+        <div class="row" style="margin-top:10px;">
+          <button id="save-db">حفظ وإعادة ربط</button>
+          <button class="ghost" data-open="home">الرئيسية</button>
         </div>
       </section>
     </div>
 
-    <nav class="nav">
-      <button class="ghost" data-tab="chat">الرسائل</button>
-      <button class="ghost" data-tab="id">الهوية</button>
-      <button class="ghost" data-tab="settings">السحابة</button>
+    <nav class="dock">
+      <button class="ghost" data-open="home">الرئيسية</button>
+      <button class="ghost" data-open="chat">الرسائل</button>
+      <button class="ghost" data-open="bank">البنك</button>
+      <button class="ghost" data-open="bag">الحقيبة</button>
     </nav>
   </div>
 
   <script>
     const DEFAULT_DB = "https://night-ef791-default-rtdb.firebaseio.com";
-    const STORAGE_KEY = "ntrp_identity_v1";
-    const DB_KEY = "ntrp_db_url_v1";
+    const ID_KEY = "ntrp_id_v2";
+    const DB_KEY = "ntrp_db_v2";
+    const STATE_KEY = "ntrp_state_v2";
 
-    let pollTimer = null;
+    let currentApp = "home";
     let currentRoom = "global";
+    let currentFeed = "x";
+    let timer = null;
 
     const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    function getDb() { return (localStorage.getItem(DB_KEY) || DEFAULT_DB).replace(/\/+$/, ""); }
+    function getId() {
+      try { return JSON.parse(localStorage.getItem(ID_KEY) || "null"); } catch { return null; }
+    }
+    function getState() {
+      try { return JSON.parse(localStorage.getItem(STATE_KEY) || "null") || { balance: 5000, bag: ["هاتف iPhone 18"] }; }
+      catch { return { balance: 5000, bag: ["هاتف iPhone 18"] }; }
+    }
+    function saveState(st) { localStorage.setItem(STATE_KEY, JSON.stringify(st)); renderWallet(); }
 
     function updateClock() {
-      const now = new Date();
-      $("clock").textContent = now.toLocaleTimeString("ar-SA", {
-        timeZone: "Asia/Riyadh",
-        hour: "2-digit",
-        minute: "2-digit"
+      $("clock").textContent = new Date().toLocaleTimeString("ar-SA", { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" });
+    }
+    setInterval(updateClock, 1000); updateClock();
+
+    function openApp(app, feed) {
+      currentApp = app;
+      if (feed) currentFeed = feed;
+      ["home","id","chat","bank","bag","store","social","cloud"].forEach((k) => {
+        $("app-" + k).classList.toggle("hidden", k !== app);
       });
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    function getDbUrl() {
-      return (localStorage.getItem(DB_KEY) || DEFAULT_DB).replace(/\/+$/, "");
-    }
-
-    function getIdentity() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      } catch {
-        return null;
+      if (app === "social") {
+        $("social-title").textContent = currentFeed === "x" ? "X — Night Town" : currentFeed === "tiktok" ? "TikTok — Night Town" : "Snapchat — Night Town";
+        loadFeed();
       }
+      if (app === "bank") loadTx();
+      if (app === "chat") loadChat();
+      renderWallet();
     }
 
-    function switchTab(tab) {
-      $("screen-id").classList.toggle("hidden", tab !== "id");
-      $("screen-chat").classList.toggle("hidden", tab !== "chat");
-      $("screen-settings").classList.toggle("hidden", tab !== "settings");
-      if (tab === "chat") startPolling();
+    document.querySelectorAll("[data-open]").forEach((el) => {
+      el.addEventListener("click", () => openApp(el.dataset.open, el.dataset.feed));
+    });
+
+    function ensureId() {
+      let id = getId();
+      if (!id) {
+        id = { name: "بطران خالد", role: "مواطن", phone: "05055746555" };
+        localStorage.setItem(ID_KEY, JSON.stringify(id));
+      }
+      $("id-name").value = id.name;
+      $("id-role").value = id.role;
+      $("id-phone").value = id.phone;
+      $("user-pill").textContent = `${id.name} • ${id.role}`;
+      return id;
     }
 
-    document.querySelectorAll(".nav button").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    // ضغط صورة الهوية
-    $("avatar-file").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const size = 128;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, size, size);
-          const compressed = canvas.toDataURL("image/jpeg", 0.72);
-          $("avatar-img").src = compressed;
-          $("avatar-img").dataset.src = compressed;
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    $("save-id-btn").addEventListener("click", () => {
-      const name = $("rp-name").value.trim() || "مواطن Night";
-      const role = $("rp-role").value;
-      const rawPhone = $("rp-phone").value.replace(/\D/g, "");
-      const phone = rawPhone.startsWith("050") ? rawPhone : ("050" + (rawPhone || Math.floor(1000000 + Math.random() * 8999999)));
-      const identity = {
-        name,
-        role,
-        phone,
-        balance: 5000,
-        avatar: $("avatar-img").dataset.src || ""
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(identity));
-      renderIdentity();
-      switchTab("chat");
-    });
-
-    function renderIdentity() {
-      const id = getIdentity();
-      if (!id) return;
-      $("rp-name").value = id.name || "";
-      $("rp-role").value = id.role || "مواطن";
-      $("rp-phone").value = id.phone || "";
-      if (id.avatar) $("avatar-img").src = id.avatar;
-      $("me-summary").textContent = `${id.name} (${id.role}) • ${id.phone} • $${id.balance ?? 5000}`;
+    function renderWallet() {
+      const id = ensureId();
+      const st = getState();
+      $("home-sub").textContent = `الرصيد: $${st.balance} • ${id.phone}`;
+      $("bank-balance").textContent = `$${st.balance}`;
+      $("bag-list").innerHTML = st.bag.map((item, i) => `
+        <div class="list-item"><span>${esc(item)}</span><button class="sm ghost" onclick="useItem(${i})">استخدام</button></div>
+      `).join("") || `<div class="sub">الحقيبة فارغة</div>`;
     }
 
-    $("save-db-btn").addEventListener("click", () => {
-      const url = ($("db-url").value || DEFAULT_DB).trim().replace(/\/+$/, "");
-      localStorage.setItem(DB_KEY, url);
-      startPolling();
-      alert("تم حفظ رابط قاعدة البيانات");
+    window.useItem = (i) => {
+      const st = getState();
+      const removed = st.bag.splice(i, 1)[0];
+      saveState(st);
+      alert("تم استخدام: " + removed);
+    };
+
+    $("save-id").addEventListener("click", () => {
+      const raw = ($("id-phone").value || "").replace(/\D/g, "");
+      const phone = raw.startsWith("050") ? raw : "05055746555";
+      localStorage.setItem(ID_KEY, JSON.stringify({
+        name: ($("id-name").value || "مواطن").trim(),
+        role: $("id-role").value,
+        phone
+      }));
+      renderWallet();
+      openApp("home");
     });
 
-    $("reset-id-btn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      switchTab("id");
+    document.querySelectorAll(".buy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const price = Number(btn.dataset.price);
+        const st = getState();
+        if (st.balance < price) return alert("الرصيد غير كافٍ");
+        st.balance -= price;
+        st.bag.push(btn.dataset.item);
+        saveState(st);
+        openApp("bag");
+      });
     });
 
-    $("room-select").addEventListener("change", (e) => {
-      currentRoom = e.target.value;
-      fetchMessages();
-    });
+    async function sendTx() {
+      const to = ($("tx-phone").value || "").trim();
+      const amt = Number($("tx-amount").value || 0);
+      if (!to || amt <= 0) return;
+      const st = getState();
+      if (st.balance < amt) return alert("الرصيد غير كافٍ");
+      const me = ensureId();
+      st.balance -= amt;
+      saveState(st);
+      await fetch(`${getDb()}/ntrp_tx.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ from: me.phone, to, amt, ts: Date.now() })
+      });
+      $("tx-amount").value = "";
+      loadTx();
+    }
+    $("send-tx").addEventListener("click", sendTx);
 
-    async function fetchMessages() {
-      const dbUrl = getDbUrl();
-      const endpoint = `${dbUrl}/ntrp_rooms/${currentRoom}.json`;
+    async function loadTx() {
       try {
-        const res = await fetch(endpoint);
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        const res = await fetch(`${getDb()}/ntrp_tx.json`);
         const data = await res.json();
-        $("sync-dot").style.background = "#22c55e";
-        $("sync-text").textContent = "متصل";
+        const rows = data ? Object.values(data).reverse().slice(0, 8) : [];
+        $("tx-log").innerHTML = rows.map((r) => `<div class="list-item"><span>${esc(r.from)} → ${esc(r.to)}</span><b>$${r.amt}</b></div>`).join("");
+      } catch {}
+    }
 
-        const me = getIdentity();
-        const items = data ? Object.values(data).sort((a, b) => (a.ts || 0) - (b.ts || 0)) : [];
-        $("chat-box").innerHTML = items.map((m) => {
-          const isMe = me && m.phone === me.phone;
-          const time = m.ts ? new Date(m.ts).toLocaleTimeString("ar-SA", { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" }) : "";
-          return `
-            <div class="msg ${isMe ? "me" : ""}">
-              <div class="msg-meta">
-                <span>${escapeHtml(m.name || "مجهول")} • ${escapeHtml(m.role || "")}</span>
-                <span>${time}</span>
-              </div>
-              <div>${escapeHtml(m.text || "")}</div>
-            </div>
-          `;
-        }).join("") || `<div class="sub" style="text-align:center; margin-top:30px;">لا توجد رسائل بعد — ابدأ أول رسالة</div>`;
+    async function loadChat() {
+      try {
+        const res = await fetch(`${getDb()}/ntrp_rooms/${currentRoom}.json`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        setCloudStatus(true);
+        const me = ensureId();
+        const msgs = data ? Object.values(data).sort((a, b) => (a.ts || 0) - (b.ts || 0)) : [];
+        $("chat-box").innerHTML = msgs.map((m) => `
+          <div class="msg ${m.phone === me.phone ? "me" : ""}">
+            <div class="meta"><span>${esc(m.name)} • ${esc(m.role)}</span><span>${m.ts ? new Date(m.ts).toLocaleTimeString("ar-SA",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit"}) : ""}</span></div>
+            <div>${esc(m.text)}</div>
+          </div>
+        `).join("") || `<div class="sub" style="text-align:center;margin-top:24px;">لا توجد رسائل</div>`;
         $("chat-box").scrollTop = $("chat-box").scrollHeight;
-      } catch {
-        $("sync-dot").style.background = "#ef4444";
-        $("sync-text").textContent = "تحقق من الرابط";
-      }
+      } catch { setCloudStatus(false); }
     }
 
-    function startPolling() {
-      clearInterval(pollTimer);
-      fetchMessages();
-      pollTimer = setInterval(fetchMessages, 2500);
-    }
+    $("room-select").addEventListener("change", (e) => { currentRoom = e.target.value; loadChat(); });
 
     $("chat-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const text = $("chat-input").value.trim();
       if (!text) return;
-      let me = getIdentity();
-      if (!me) {
-        me = { name: "مواطن Night", role: "مواطن", phone: "0500000000", balance: 5000 };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(me));
-        renderIdentity();
-      }
-      const payload = {
-        name: me.name,
-        role: me.role,
-        phone: me.phone,
-        text,
-        ts: Date.now()
-      };
+      const me = ensureId();
       $("chat-input").value = "";
-      await fetch(`${getDbUrl()}/ntrp_rooms/${currentRoom}.json`, {
+      await fetch(`${getDb()}/ntrp_rooms/${currentRoom}.json`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ name: me.name, role: me.role, phone: me.phone, text, ts: Date.now() })
       });
-      fetchMessages();
+      loadChat();
     });
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (s) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[s]));
+    async function loadFeed() {
+      try {
+        const res = await fetch(`${getDb()}/ntrp_social/${currentFeed}.json`);
+        const data = await res.json();
+        const posts = data ? Object.values(data).reverse() : [];
+        $("social-feed").innerHTML = posts.map((p) => `<div class="card" style="padding:10px;"><div class="meta"><b>${esc(p.name)}</b><span>${esc(p.role)}</span></div><div>${esc(p.text)}</div></div>`).join("") || `<div class="sub">لا توجد منشورات بعد</div>`;
+      } catch {}
     }
 
-    // تهيئة أولية
-    $("db-url").value = getDbUrl();
-    renderIdentity();
-    if (getIdentity()) {
-      switchTab("chat");
-    } else {
-      switchTab("id");
+    $("social-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = $("social-input").value.trim();
+      if (!text) return;
+      const me = ensureId();
+      $("social-input").value = "";
+      await fetch(`${getDb()}/ntrp_social/${currentFeed}.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: me.name, role: me.role, text, ts: Date.now() })
+      });
+      loadFeed();
+    });
+
+    $("save-db").addEventListener("click", () => {
+      localStorage.setItem(DB_KEY, ($("db-url").value || DEFAULT_DB).trim().replace(/\/+$/, ""));
+      syncLoop();
+      openApp("home");
+    });
+
+    function setCloudStatus(ok) {
+      $("sync-dot").style.background = ok ? "#22c55e" : "#ef4444";
+      $("sync-text").textContent = ok ? "متصل" : "مفصول";
     }
+
+    function syncLoop() {
+      clearInterval(timer);
+      loadChat();
+      timer = setInterval(() => {
+        if (currentApp === "chat") loadChat();
+        if (currentApp === "social") loadFeed();
+        if (currentApp === "bank") loadTx();
+      }, 3000);
+    }
+
+    $("db-url").value = getDb();
+    renderWallet();
+    syncLoop();
   </script>
 </body>
 </html>
