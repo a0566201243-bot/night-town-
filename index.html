@@ -37,15 +37,15 @@
     .status-ios { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px 10px; font-size: 13px; font-weight: 700; position: relative; z-index: 6; }
     .island { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 134px; height: 34px; background: #000; border-radius: 999px; display: flex; align-items: center; justify-content: flex-end; padding: 0 11px; z-index: 7; }
     .cam { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3b82f6, #090d16 70%); }
-    /* إشعارات متكدسة وثابتة مع زر حذف */
-    .notif-stack { position: absolute; top: 56px; left: 12px; right: 12px; z-index: 65; display: flex; flex-direction: column; gap: 7px; max-height: 270px; overflow-y: auto; pointer-events: none; }
-    .notif-card { pointer-events: auto; background: rgba(24, 22, 42, 0.94); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.26); border-radius: 20px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; box-shadow: 0 14px 32px rgba(0,0,0,.72); }
-    .notif-card.alert { border-color: rgba(255,59,48,.85); background: rgba(78, 14, 26, 0.96); }
-    .notif-del { width: auto; padding: 4px 9px; font-size: 11px; border-radius: 11px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.22); }
-    .lock-screen { position: absolute; inset: 0; z-index: 30; background: var(--wp); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 265px 22px 38px; text-align: center; }
-    .lock-screen::before { content: ""; position: absolute; inset: 0; background: rgba(7, 5, 18, 0.45); z-index: 0; }
+    /* بانر إشعار واحد يختفي تلقائياً بعد 5 ثواني */
+    .banner { position: absolute; top: 58px; left: 14px; right: 14px; z-index: 65; background: rgba(18, 16, 36, 0.97); border: 1px solid rgba(255,255,255,.32); border-radius: 22px; padding: 11px 14px; box-shadow: 0 16px 40px rgba(0,0,0,.85); transition: transform .22s ease, opacity .22s ease; }
+    .banner.alert { border-color: var(--danger); background: rgba(74, 12, 24, 0.98); }
+    .banner.hide { opacity: 0; transform: translateY(-24px); pointer-events: none; }
+    .banner-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #c4b5fd; font-weight: 800; }
+    .lock-screen { position: absolute; inset: 0; z-index: 30; background: var(--wp); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 104px 22px 38px; text-align: center; }
+    .lock-screen::before { content: ""; position: absolute; inset: 0; background: rgba(7, 5, 18, 0.44); z-index: 0; }
     .lock-screen > * { position: relative; z-index: 1; }
-    .lock-clock { font-size: 72px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+    .lock-clock { font-size: 74px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
     .arrow-unlock { width: 68px; height: 68px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.18); color: #fff; font-size: 28px; cursor: pointer; }
     .pin-box { width: 100%; max-width: 280px; }
     .pin-dots { display: flex; gap: 14px; justify-content: center; margin: 12px 0; }
@@ -70,7 +70,8 @@
     .tabs button { padding: 8px 4px; font-size: 12px; }
     .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 10px; margin-top: 6px; }
     .app-btn { position: relative; background: transparent; border: none; padding: 2px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; }
-    .app-icon { position: relative; width: 64px; height: 64px; border-radius: 17px; display: flex; align-items: center; justify-content: center; font-size: 24px; border: 1px solid rgba(255,255,255,.26); box-shadow: 0 12px 24px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.35); }
+    .app-icon { position: relative; width: 64px; height: 64px; border-radius: 17px; display: flex; align-items: center; justify-content: center; font-size: 25px; overflow: hidden; border: 1px solid rgba(255,255,255,.34); box-shadow: 0 12px 24px rgba(0,0,0,.58), inset 0 2px 3px rgba(255,255,255,.42), inset 0 -4px 8px rgba(0,0,0,.38); }
+    .app-icon::after { content: ""; position: absolute; inset: 0; background: linear-gradient(165deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.04) 45%, transparent 60%); pointer-events: none; }
     .app-locked { opacity: .45; }
     .search-pill { margin: auto 0 4px; align-self: center; width: 128px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.22); backdrop-filter: blur(14px); font-size: 12px; text-align: center; cursor: pointer; }
     .list-item { display: flex; flex-direction: column; gap: 6px; padding: 11px; border-radius: 16px; background: var(--glass-2); border: 1px solid var(--border); font-size: 13px; }
@@ -92,7 +93,7 @@
     .wp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
     .wp-tile { height: 74px; border-radius: 18px; border: 1px solid rgba(255,255,255,.32); display: flex; align-items: flex-end; padding: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .dock { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 12px 28px; margin: 2px 14px 6px; border-radius: 36px; background: rgba(38, 34, 68, 0.64); backdrop-filter: blur(26px); border: 1px solid rgba(255,255,255,.22); z-index: 4; }
-    .dock button { height: 58px; border-radius: 19px; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg,#4ade80,#16a34a); font-size: 24px; }
+    .dock button { height: 58px; border-radius: 19px; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: inset 0 2px 3px rgba(255,255,255,.45), 0 8px 18px rgba(0,0,0,.45); }
     .home-bar { width: 140px; height: 5px; background: rgba(255,255,255,.9); border-radius: 999px; margin: 4px auto 8px; cursor: pointer; z-index: 5; }
     .hidden { display: none !important; }
   </style>
@@ -102,7 +103,10 @@
     <div class="island"><span class="cam"></span></div>
     <div class="status-ios"><span id="clock">--:--</span><span id="sim-status" style="font-size:11px;color:#30d158;">● شريحة مفعلة</span></div>
 
-    <div id="notif-stack" class="notif-stack"></div>
+    <div id="banner" class="banner hide">
+      <div class="banner-top"><span id="banner-app">الرسائل</span><span id="banner-time">--:--</span></div>
+      <div style="font-size:13px;font-weight:700;margin-top:3px;" id="banner-text">رسالة جديدة</div>
+    </div>
 
     <div id="lock-screen" class="lock-screen hidden">
       <div>
@@ -335,8 +339,8 @@
     </div>
 
     <nav class="dock">
-      <button onclick="openApp('chat')">📞</button>
-      <button onclick="openApp('chat')">💬</button>
+      <button onclick="openApp('chat')" style="background:linear-gradient(160deg,#4ade80,#15803d);">📞</button>
+      <button onclick="openApp('chat')" style="background:linear-gradient(160deg,#86efac,#16a34a);">💬</button>
     </nav>
     <div class="home-bar" id="home-bar"></div>
   </div>
@@ -344,24 +348,25 @@
   <script>
     const DB = "https://night-ef791-default-rtdb.firebaseio.com";
     const ROB_MS = 4 * 60 * 1000;
-    const S_KEY="ntrp_v18_u", PIN_KEY="ntrp_v18_p", INST_KEY="ntrp_v18_i", BR_KEY="ntrp_v18_b", LANG_KEY="ntrp_v18_l", WP_KEY="ntrp_v18_wp", SIM_KEY="ntrp_v18_sim", SND_KEY="ntrp_v18_snd";
+    const S_KEY="ntrp_v19_u", PIN_KEY="ntrp_v19_p", INST_KEY="ntrp_v19_i", BR_KEY="ntrp_v19_b", LANG_KEY="ntrp_v19_l", WP_KEY="ntrp_v19_wp", SIM_KEY="ntrp_v19_sim", SND_KEY="ntrp_v19_snd";
     const $ = id => document.getElementById(id);
     const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const norm = r => { const d = String(r||"").replace(/\D/g,""); return !d ? "" : d.startsWith("050") ? d : "050"+d.slice(-7); };
     const nowTime = () => new Date().toLocaleTimeString("ar-SA",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit"});
 
     const APPS = [
-      { id:"x", name:"X", icon:"𝕏", bg:"#000", installed:true },
-      { id:"tiktok", name:"TikTok", icon:"♪", bg:"linear-gradient(145deg,#fe2c55,#111827)", installed:true },
-      { id:"rpstore", name:"متجر | RP", icon:"🛒", bg:"linear-gradient(145deg,#9333ea,#4f46e5)", installed:true },
-      { id:"bag", name:"الحقيبة", icon:"🎒", bg:"linear-gradient(145deg,#d97706,#78350f)", installed:true },
-      { id:"garage", name:"سياراتي", icon:"🚗", bg:"linear-gradient(145deg,#0ea5e9,#1e3a8a)", installed:true },
-      { id:"haraj", name:"حراج", icon:"ح", bg:"#1d6fd8", installed:false },
-      { id:"bank", name:"alinma pay", icon:"🏦", bg:"linear-gradient(145deg,#7c3aed,#10b981)", installed:true },
-      { id:"absher", name:"أبشر", icon:"🏛️", bg:"#fff", color:"#0f766e", installed:false },
-      { id:"robbery", name:"السرقة", icon:"🚨", bg:"#dc2626", installed:false },
-      { id:"settings", name:"الإعدادات", icon:"⚙️", bg:"#475569", installed:true }
+      { id:"x", name:"X", icon:"𝕏", bg:"linear-gradient(160deg,#27272a,#09090b)" },
+      { id:"tiktok", name:"TikTok", icon:"♪", bg:"linear-gradient(155deg,#ff0050,#18181b 55%,#00f2ea)" },
+      { id:"rpstore", name:"متجر | RP", icon:"🛍️", bg:"linear-gradient(160deg,#a855f7,#4338ca)" },
+      { id:"bag", name:"الحقيبة", icon:"🧳", bg:"linear-gradient(160deg,#f59e0b,#78350f)" },
+      { id:"garage", name:"سياراتي", icon:"🏎️", bg:"linear-gradient(160deg,#38bdf8,#1d4ed8)" },
+      { id:"haraj", name:"حراج", icon:"🏷️", bg:"linear-gradient(160deg,#3b82f6,#1e40af)" },
+      { id:"bank", name:"alinma pay", icon:"💳", bg:"linear-gradient(160deg,#10b981,#065f46)" },
+      { id:"absher", name:"أبشر", icon:"🛡️", bg:"linear-gradient(160deg,#f8fafc,#cbd5e1)", color:"#047857" },
+      { id:"robbery", name:"السرقة", icon:"🚨", bg:"linear-gradient(160deg,#ef4444,#7f1d1d)" },
+      { id:"settings", name:"الإعدادات", icon:"⚙️", bg:"linear-gradient(160deg,#94a3b8,#334155)" }
     ];
+    const DEFAULT_INSTALLED = ["x","tiktok","rpstore","bag","garage","bank","settings"];
     const RP_ITEMS = [
       { id:"m11", name:"سلاح M11", price:0, locked:true, type:"weapon" },
       { id:"sns", name:"سلاح SNS", price:0, locked:false, type:"weapon" },
@@ -372,9 +377,8 @@
     ];
     const ROBBERIES = ["سرقة بقالة جنوب","سرقة بقالة شمال","سرقة محل أسلحة عامة","سرقة محل ملابس جنوب","سرقة بنك مركزي"];
 
-    let me=null, pinBuf="", chatTab="global", xTab="feed", peerPhone="", dmPeer="", robUntil=0, lastIdle=Date.now(), audioCtx=null;
+    let me=null, pinBuf="", chatTab="global", xTab="feed", peerPhone="", dmPeer="", robUntil=0, lastIdle=Date.now(), bannerTimer=null, audioCtx=null;
     let seenAlertTs=0, seenTweetTs=0, seenGlobalTs=0, seenTxTs=0, seenHarajTs=0, seenTTTs=0, seededNotifs=false;
-    let notifs = [];
 
     const simOn = () => (localStorage.getItem(SIM_KEY) || "on") === "on";
     function updateSimBadge(){
@@ -408,18 +412,16 @@
       } catch {}
     };
 
-    function renderNotifs(){
-      $("notif-stack").innerHTML = notifs.map(n=>`<div class="notif-card ${n.alert?"alert":""}"><div style="flex:1;"><div style="font-size:11px;color:#c4b5fd;font-weight:800;">${esc(n.app)} • ${esc(n.time)}</div><div style="font-size:13px;font-weight:700;margin-top:2px;">${esc(n.text)}</div></div><button class="notif-del" onclick="dismissNotif('${n.id}')">حذف</button></div>`).join("");
-    }
-    window.dismissNotif = id => { notifs = notifs.filter(x=>x.id!==id); renderNotifs(); };
-
     function notify(app,text,isAlert=false){
       if(!simOn()) return;
-      const id = "n_"+Date.now()+"_"+Math.random().toString(36).slice(2,6);
-      notifs.unshift({ id, app, text, time:nowTime(), alert:isAlert });
-      if(notifs.length > 8) notifs = notifs.slice(0,8);
-      renderNotifs();
+      $("banner-app").textContent = app;
+      $("banner-time").textContent = nowTime();
+      $("banner-text").textContent = text;
+      $("banner").classList.toggle("alert", isAlert);
+      $("banner").classList.remove("hide");
       playAlertSound();
+      clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(()=>$("banner").classList.add("hide"), 5000);
     }
 
     const getPin = () => localStorage.getItem(PIN_KEY) || "";
@@ -458,7 +460,7 @@
     $("lock-now").onclick=()=>lockPhone();
     $("home-bar").onclick=()=>openApp(me?"home":"auth");
 
-    function getInst(){try{return new Set(JSON.parse(localStorage.getItem(INST_KEY)||"null")||APPS.filter(a=>a.installed).map(a=>a.id));}catch{return new Set(["x","tiktok","rpstore","bag","garage","bank","settings"]);}}
+    function getInst(){try{return new Set(JSON.parse(localStorage.getItem(INST_KEY)||"null")||DEFAULT_INSTALLED);}catch{return new Set(DEFAULT_INSTALLED);}}
     function saveInst(s){localStorage.setItem(INST_KEY,JSON.stringify([...s]));renderHome();renderStore();}
     function renderHome(){const inst=getInst();$("home-grid").innerHTML=APPS.map(a=>{const on=inst.has(a.id);return `<button class="app-btn ${on?"":"app-locked"}" onclick="${on?`openApp('${a.id}')`:`openApp('store')`}"><span class="app-icon" style="background:${a.bg};color:${a.color||"#fff"}">${a.icon}</span>${a.name}</button>`;}).join("");}
     function renderStore(){const inst=getInst();$("store-list").innerHTML=APPS.map(a=>{const on=inst.has(a.id);return `<div class="list-item"><div class="list-head"><b>${a.name}</b><button class="sm ${on?"ghost":""}" onclick="toggleApp('${a.id}')">${on?"مثبت":"تثبيت"}</button></div></div>`;}).join("");}
@@ -556,7 +558,6 @@
     window.ttDel=async k=>{await fetch(`${DB}/ntrp_tiktok/${k}.json`,{method:"DELETE"});loadTT();};
     $("tt-form").onsubmit=async e=>{e.preventDefault();if(!me||!simOn())return;const cap=$("tt-cap").value.trim(),vid=$("tt-vid").value.trim();if(!cap||!vid)return;$("tt-cap").value="";$("tt-vid").value="";await fetch(`${DB}/ntrp_tiktok.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.ttName||me.name,phone:me.phone,caption:cap,video:vid,likes:0,ts:Date.now()})});loadTT();};
 
-    // X: ملف الآخرين + ملفي + متابعة
     window.setXTab=tab=>{xTab=tab;$("x-edit-box").classList.toggle("hidden",tab!=="profile");loadX();};
     window.closePeerProfile=()=>{peerPhone="";$("x-peer-card").classList.add("hidden");};
     window.openPeerProfile=async phone=>{
@@ -667,7 +668,7 @@
 
       if(!$("app-robbery").classList.contains("hidden"))renderRobbery();
       if(!$("app-chat").classList.contains("hidden")&&!$("chat-box").classList.contains("hidden"))loadChat();
-    },900);
+    },1200);
 
     (async function init(){
       updateSimBadge();applyWp();applyLang();applyBrightness();renderHome();
