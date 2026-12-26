@@ -87,17 +87,29 @@
     .wa-shell { background: #0b141a; border-radius: 28px; padding: 14px; border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 10px; }
     .wa-search { background: #1f2c34; border-radius: 999px; padding: 9px 14px; font-size: 13px; color: #94a3b8; border: none; }
     .wa-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11px; text-align: center; }
-    .tt-shell { background: #090a0e; border-radius: 28px; padding: 12px; border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 10px; min-height: 780px; }
+    /* TikTok مطابق للصور */
+    .tt-shell { background: #0c0c0e; border-radius: 28px; padding: 12px; border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 10px; min-height: 780px; }
+    .tt-banner-bg { border-radius: 20px; padding: 14px; background: radial-gradient(circle at 30% 30%, rgba(147,51,234,.55), rgba(15,15,24,.95)); border: 1px solid rgba(192,132,252,.35); background-size: cover; background-position: center; }
+    .tt-prof-ava { position: relative; width: 78px; height: 78px; border-radius: 999px; background: radial-gradient(circle at 40% 35%, #7e22ce, #1b0d33); border: 2.5px solid #a855f7; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; color: #e9d5ff; overflow: hidden; flex-shrink: 0; }
+    .tt-prof-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .tt-stats { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; }
+    .tt-stats b { display: block; font-size: 14px; }
+    .tt-tabs-row { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 6px; font-size: 14px; text-align: center; }
+    .tt-tabs-row span { cursor: pointer; opacity: .65; padding: 4px; }
+    .tt-tabs-row span.on { opacity: 1; border-bottom: 2px solid #fff; font-weight: 800; }
     .tt-stories { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
-    .tt-story { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; min-width: 62px; }
-    .tt-ring { width: 56px; height: 56px; border-radius: 999px; padding: 2px; background: linear-gradient(45deg,#22d3ee,#a855f7,#fe2c55); }
-    .tt-video-wrap { position: relative; border-radius: 22px; overflow: hidden; min-height: 410px; background: #050507; display: flex; flex-direction: column; justify-content: flex-end; }
-    .tt-video-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .tt-hud { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; padding: 56px 14px 14px; background: linear-gradient(transparent, rgba(0,0,0,.92)); }
-    .prof-ava { width: 76px; height: 76px; border-radius: 999px; background: #18142b; border: 2px solid #9333ea; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #c084fc; overflow: hidden; }
-    .prof-ava img { width: 100%; height: 100%; object-fit: cover; }
-    .vid-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 10px; }
-    .vid-cell { aspect-ratio: 3/4; background: #151722; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 5px; font-size: 10px; }
+    .tt-story { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; min-width: 64px; }
+    .tt-ring { width: 58px; height: 58px; border-radius: 999px; padding: 2px; background: linear-gradient(45deg,#22d3ee,#a855f7,#fe2c55); }
+    .tt-card { position: relative; border-radius: 20px; overflow: hidden; background: #14151c; border: 1px solid rgba(255,255,255,.12); }
+    .tt-card video { width: 100%; max-height: 360px; object-fit: cover; display: block; background: #050508; }
+    .tt-fallback { padding: 42px 16px; text-align: center; background: linear-gradient(160deg,#2e1065,#09090b); font-size: 12px; color: #e9d5ff; }
+    .tt-hud { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: rgba(12,12,16,.94); }
+    .vid-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; }
+    .vid-cell { aspect-ratio: 3/4; background: #161722; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 5px; font-size: 10px; border-radius: 8px; }
+    .tt-bottom-nav { margin-top: auto; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; text-align: center; font-size: 10px; padding: 10px 6px; border-top: 1px solid rgba(255,255,255,.12); background: #121217; border-radius: 20px; }
+    .tt-plus { width: 42px; height: 28px; border-radius: 9px; background: #fff; color: #000; font-size: 18px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; border-left: 3px solid #00f2ea; border-right: 3px solid #fe2c55; }
+    .inbox-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px; border-radius: 14px; background: rgba(255,255,255,.04); }
+    .badge-red { background: #fe2c55; color: #fff; border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 800; }
     .reply-box { display: flex; flex-direction: column; gap: 4px; padding-right: 10px; border-right: 2px solid rgba(255,255,255,.22); }
     .wp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
     .wp-tile { height: 74px; border-radius: 18px; border: 1px solid rgba(255,255,255,.32); display: flex; align-items: flex-end; padding: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
@@ -191,7 +203,7 @@
         <div style="display:flex;flex-direction:column;gap:8px;" id="garage-list"></div>
       </section>
 
-      <!-- واتساب (بديل تطبيق الرسائل) -->
+      <!-- واتساب -->
       <section id="app-chat" class="wa-shell hidden">
         <div class="row" style="justify-content:space-between;">
           <div class="title" style="color:#25d366;">واتساب</div>
@@ -202,7 +214,7 @@
         </div>
         <div id="wa-profile-card" class="list-item hidden">
           <div class="row">
-            <div class="prof-ava" id="wa-prof-ava">W</div>
+            <div class="ava" id="wa-prof-ava">W</div>
             <div style="flex:1;">
               <b id="wa-prof-name">حسابي</b>
               <div class="sub" id="wa-prof-phone">050</div>
@@ -247,17 +259,63 @@
         </div>
       </section>
 
-      <!-- TikTok -->
+      <!-- TikTok مطابق للصور -->
       <section id="app-tiktok" class="tt-shell hidden">
         <div class="row" style="justify-content:space-between;">
-          <div class="row" style="gap:8px;">
-            <button class="sm" onclick="setTTTab('feed')">المقاطع</button>
-            <button class="sm ghost" onclick="setTTTab('profile')">الملف التعريفي</button>
+          <div class="row" style="gap:6px;width:auto;">
+            <button class="sm" id="tt-btn-profile" onclick="setTTTab('profile')">الملف الشخصي</button>
+            <button class="sm ghost" id="tt-btn-feed" onclick="setTTTab('feed')">المقاطع</button>
+            <button class="sm ghost" id="tt-btn-inbox" onclick="setTTTab('inbox')">صندوق الوارد</button>
           </div>
           <button class="sm ghost" data-open="home">رجوع</button>
         </div>
-        <div class="tt-stories" id="tt-stories"></div>
-        <div id="tt-view-feed">
+
+        <div id="tt-view-profile">
+          <div class="tt-banner-bg" id="tt-banner-bg">
+            <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+              <button class="sm ghost" onclick="toggleTTEdit()">✎ تعديل الملف</button>
+              <button class="sm ghost" onclick="triggerTTBg()">تغيير الخلفية</button>
+            </div>
+            <div class="row" style="gap:12px;">
+              <div class="tt-prof-ava" id="tt-prof-ava" onclick="triggerTTAvatar()" style="cursor:pointer;">F</div>
+              <div style="flex:1;">
+                <b id="tt-prof-title" style="font-size:18px;">NTRP¹</b>
+                <div class="sub" id="tt-prof-handle">@3_11ms</div>
+                <div class="tt-stats">
+                  <div><b id="tt-stat-following">12</b>أتابعه</div>
+                  <div><b id="tt-stat-followers">643</b>متابعين</div>
+                  <div><b id="tt-stat-likes">452</b>إعجاب</div>
+                </div>
+              </div>
+            </div>
+            <div class="sub" id="tt-prof-bio" style="margin-top:8px;">للتقديم والاستفسار توجه خاص — 🔥 .</div>
+          </div>
+
+          <div id="tt-edit-panel" class="list-item hidden" style="margin-top:8px;">
+            <div class="title" style="font-size:14px;">تعديل الملف الشخصي</div>
+            <label>الاسم</label><input id="tt-edit-name" placeholder="NTRP¹" />
+            <label>اسم المستخدم</label><input id="tt-edit-handle" placeholder="@3_11ms" />
+            <label>السيرة الذاتية</label><input id="tt-edit-bio" placeholder="للتقديم والاستفسار توجه خاص — 🔥 ." />
+            <label>تغيير الصورة (ملف أو رابط)</label>
+            <input id="tt-photo-url" placeholder="https://..." style="margin-bottom:6px;" />
+            <input type="file" accept="image/*" id="tt-photo-file" style="padding:5px;font-size:11px;" />
+            <label>تغيير الخلفية (ملف أو رابط)</label>
+            <input id="tt-bg-url" placeholder="https://..." style="margin-bottom:6px;" />
+            <input type="file" accept="image/*" id="tt-bg-file" style="padding:5px;font-size:11px;" />
+            <button class="sm" style="margin-top:8px;background:#fe2c55;" onclick="saveTTProfile()">حفظ التعديلات</button>
+          </div>
+
+          <div class="tt-tabs-row" style="margin-top:10px;">
+            <span class="on">⋮</span>
+            <span>🔒</span>
+            <span>↻</span>
+            <span>🔖</span>
+            <span>♥</span>
+          </div>
+          <div class="vid-grid" id="tt-grid"></div>
+        </div>
+
+        <div id="tt-view-feed" class="hidden">
           <form id="tt-form" class="row" style="margin-bottom:8px;">
             <input id="tt-cap" placeholder="وصف المقطع..." required />
             <input id="tt-vid" placeholder="رابط MP4" required />
@@ -265,26 +323,23 @@
           </form>
           <div id="tt-feed" style="display:flex;flex-direction:column;gap:10px;"></div>
         </div>
-        <div id="tt-view-profile" class="hidden">
-          <div class="row" style="gap:12px;">
-            <div class="prof-ava" id="tt-prof-ava">F</div>
-            <div style="flex:1;">
-              <b id="tt-prof-title">NTRP¹</b>
-              <div class="sub" id="tt-prof-stats">0 أتابعه • 0 متابعين • 0 إعجاب</div>
-              <input id="tt-edit-name" placeholder="اسم الملف التعريفي" style="margin-top:6px;margin-bottom:6px;" />
-              <input id="tt-edit-bio" placeholder="البايو" style="margin-bottom:6px;" />
-              <input id="tt-photo-url" placeholder="رابط صورة تيك توك..." style="margin-bottom:6px;" />
-              <div class="row">
-                <input type="file" accept="image/*" id="tt-photo-file" style="padding:5px;font-size:11px;" />
-                <button class="sm" style="background:#fe2c55;" onclick="saveTTProfile()">حفظ الملف</button>
-              </div>
-            </div>
-          </div>
-          <div class="vid-grid" id="tt-grid"></div>
+
+        <div id="tt-view-inbox" class="hidden">
+          <div class="title" style="margin-bottom:6px;">صندوق الوارد</div>
+          <div class="tt-stories" id="tt-stories"></div>
+          <div id="tt-inbox-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div class="tt-bottom-nav">
+          <span onclick="setTTTab('feed')" style="cursor:pointer;">🏠<br/>الرئيسية</span>
+          <span onclick="setTTTab('inbox')" style="cursor:pointer;">👥<br/>الأصدقاء</span>
+          <span onclick="setTTTab('feed')" style="cursor:pointer;"><span class="tt-plus">+</span></span>
+          <span onclick="setTTTab('inbox')" style="cursor:pointer;">💬<br/>الوارد <span class="badge-red">52</span></span>
+          <span onclick="setTTTab('profile')" style="cursor:pointer;">👤<br/>الملف</span>
         </div>
       </section>
 
-      <!-- X (حذف تلقائي بعد 15 ساعة) -->
+      <!-- X -->
       <section id="app-x" class="card hidden">
         <div class="row" style="justify-content:space-between;margin-bottom:8px;">
           <div class="title">𝕏 / X</div>
@@ -353,7 +408,6 @@
         <div style="display:flex;flex-direction:column;gap:8px;" id="robbery-list"></div>
       </section>
 
-      <!-- إعدادات الآيفون -->
       <section id="app-settings" class="card hidden">
         <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title">Settings</div><button class="sm ghost" data-open="home">رجوع</button></div>
         <div class="list-item" style="margin-bottom:8px;">
@@ -422,7 +476,7 @@
     const DB = "https://night-ef791-default-rtdb.firebaseio.com";
     const ROB_MS = 4 * 60 * 1000;
     const X_TTL_MS = 15 * 60 * 60 * 1000;
-    const S_KEY="ntrp_v20_u", PIN_KEY="ntrp_v20_p", INST_KEY="ntrp_v20_i", BR_KEY="ntrp_v20_b", LANG_KEY="ntrp_v20_l", WP_KEY="ntrp_v20_wp", SIM_KEY="ntrp_v20_sim", SND_KEY="ntrp_v20_snd", NSTYLE_KEY="ntrp_v20_ns";
+    const S_KEY="ntrp_v21_u", PIN_KEY="ntrp_v21_p", INST_KEY="ntrp_v21_i", BR_KEY="ntrp_v21_b", LANG_KEY="ntrp_v21_l", WP_KEY="ntrp_v21_wp", SIM_KEY="ntrp_v21_sim", SND_KEY="ntrp_v21_snd", NSTYLE_KEY="ntrp_v21_ns";
     const $ = id => document.getElementById(id);
     const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const norm = r => { const d = String(r||"").replace(/\D/g,""); return !d ? "" : d.startsWith("050") ? d : "050"+d.slice(-7); };
@@ -451,7 +505,7 @@
     ];
     const ROBBERIES = ["سرقة بقالة جنوب","سرقة بقالة شمال","سرقة محل أسلحة عامة","سرقة محل ملابس جنوب","سرقة بنك مركزي"];
 
-    let me=null, pinBuf="", chatTab="global", xTab="feed", peerPhone="", dmPeer="", robUntil=0, lastIdle=Date.now(), bannerTimer=null, audioCtx=null;
+    let me=null, pinBuf="", chatTab="global", xTab="feed", ttTab="profile", peerPhone="", dmPeer="", robUntil=0, lastIdle=Date.now(), bannerTimer=null, audioCtx=null;
     let seenAlertTs=0, seenTweetTs=0, seenGlobalTs=0, seenTxTs=0, seenHarajTs=0, seenTTTs=0, seededNotifs=false;
 
     const simOn = () => (localStorage.getItem(SIM_KEY) || "on") === "on";
@@ -500,15 +554,11 @@
       bannerTimer = setTimeout(()=>$("banner").classList.add("hide"), 5000);
     }
 
-    window.setNotifStyle = v => {
-      localStorage.setItem(NSTYLE_KEY, v);
-      $("set-notif-style").textContent = v;
-      notify("Settings", `Notifications: ${v}`);
-    };
+    window.setNotifStyle = v => { localStorage.setItem(NSTYLE_KEY, v); $("set-notif-style").textContent = v; notify("Settings", `Notifications: ${v}`); };
 
     function setAva(el, url, fallback){
       if(!el) return;
-      el.innerHTML = url ? `<img src="${esc(url)}" alt="" />` : esc((fallback||"U").slice(0,2));
+      el.innerHTML = url ? `<img src="${esc(url)}" alt="" onerror="this.remove()" />` : esc((fallback||"F").slice(0,2));
     }
 
     function readFileAsDataUrl(input, cb){
@@ -536,7 +586,6 @@
     }
     setInterval(tick,1000);tick();
 
-    // رسالة تلقائية كل 3 دقائق في واتساب (باقة نايت تاون)
     setInterval(()=>{
       if(!me || !simOn()) return;
       const time = nowTime();
@@ -582,7 +631,7 @@
       if(name==="bag")renderBag();
       if(name==="garage")renderGarage();
       if(name==="chat"){renderWaProfile();setChatTab(chatTab);}
-      if(name==="tiktok"){renderTTStories();setTTTab("feed");}
+      if(name==="tiktok"){setTTTab(ttTab);}
       if(name==="x"){setXTab(xTab);loadX();}
       if(name==="haraj")loadHaraj();
       if(name==="robbery")renderRobbery();
@@ -600,7 +649,7 @@
       const phone=norm($("auth-phone").value),name=($("auth-name").value||"").trim(),role=$("auth-role").value;
       if(!phone||!name)return notify("Identity","Complete name & 050");
       const ex=await getUser(phone);
-      me=ex?{...ex,name,role}:{phone,name,role,balance:5000,bag:{},cars:{},following:{},followers:{},dmContacts:{},txHistory:[],waDataAlerts:[]};
+      me=ex?{...ex,name,role}:{phone,name,role,balance:5000,bag:{},cars:{},following:{},followers:{},dmContacts:{},txHistory:[],waDataAlerts:[],ttName:"NTRP¹",ttHandle:"@3_11ms",ttBio:"للتقديم والاستفسار توجه خاص — 🔥 ."};
       await putUser(me);localStorage.setItem(S_KEY,phone);
       $("pin-setup-form").classList.add("hidden");
       openApp("pin-setup");
@@ -677,42 +726,112 @@
     function renderGarage(){const entries=Object.entries(me?.cars||{});$("garage-list").innerHTML=entries.map(([,c])=>`<div class="list-item"><div class="list-head"><b>${esc(c.name)}</b><span class="sub">${esc(c.status)}</span></div></div>`).join("")||`<div class="sub">لا توجد سيارات</div>`;}
 
     // TikTok
-    function renderTTStories(){
-      const items = [
-        { n:"قصتك", u:me?.ttAvatar||"" },
-        { n:"NTRP¹", u:"" },
-        { n:"AlSharif", u:"" },
-        { n:"MR. CAPITAL", u:"" }
-      ];
-      $("tt-stories").innerHTML = items.map(s=>`<div class="tt-story"><div class="tt-ring"><div class="ava" style="width:100%;height:100%;border:2px solid #090a0e;">${s.u?`<img src="${esc(s.u)}" alt=""/>`:esc(s.n.slice(0,2))}</div></div><span>${esc(s.n)}</span></div>`).join("");
-    }
-    window.setTTTab=tab=>{$("tt-view-feed").classList.toggle("hidden",tab!=="feed");$("tt-view-profile").classList.toggle("hidden",tab!=="profile");loadTT();};
-    window.saveTTProfile=()=>readFileAsDataUrl($("tt-photo-file"),async fileUrl=>{
-      if(!me)return;
-      me.ttName=($("tt-edit-name").value||me.name).trim();
-      me.ttBio=($("tt-edit-bio").value||"").trim();
-      const url=fileUrl||($("tt-photo-url").value||"").trim();
-      if(url) me.ttAvatar=url;
-      await putUser(me);renderTTStories();loadTT();notify("TikTok","تم حفظ الملف التعريفي");
+    window.setTTTab=tab=>{
+      ttTab=tab;
+      $("tt-view-profile").classList.toggle("hidden",tab!=="profile");
+      $("tt-view-feed").classList.toggle("hidden",tab!=="feed");
+      $("tt-view-inbox").classList.toggle("hidden",tab!=="inbox");
+      $("tt-btn-profile").classList.toggle("ghost",tab!=="profile");
+      $("tt-btn-feed").classList.toggle("ghost",tab!=="feed");
+      $("tt-btn-inbox").classList.toggle("ghost",tab!=="inbox");
+      if(tab==="inbox")renderTTInbox();
+      loadTT();
+    };
+    window.toggleTTEdit=()=>{$("tt-edit-panel").classList.toggle("hidden");};
+    window.triggerTTAvatar=()=>{$("tt-edit-panel").classList.remove("hidden");$("tt-photo-file").click();};
+    window.triggerTTBg=()=>{$("tt-edit-panel").classList.remove("hidden");$("tt-bg-file").click();};
+
+    window.saveTTProfile=()=>readFileAsDataUrl($("tt-photo-file"),fileAvatar=>{
+      readFileAsDataUrl($("tt-bg-file"),async fileBg=>{
+        if(!me)return;
+        me.ttName=($("tt-edit-name").value||"NTRP¹").trim();
+        me.ttHandle=($("tt-edit-handle").value||"@3_11ms").trim();
+        me.ttBio=($("tt-edit-bio").value||"").trim();
+        const avUrl=fileAvatar||($("tt-photo-url").value||"").trim();
+        const bgUrl=fileBg||($("tt-bg-url").value||"").trim();
+        if(avUrl) me.ttAvatar=avUrl;
+        if(bgUrl) me.ttBg=bgUrl;
+        await putUser(me);
+        $("tt-edit-panel").classList.add("hidden");
+        loadTT();
+        notify("TikTok","تم حفظ الملف الشخصي");
+      });
     });
+
+    function renderTTInbox(){
+      const stories=[
+        {n:"قصتك",img:me?.ttAvatar||""},
+        {n:"موجز عام",img:""},
+        {n:"AlSharif",img:""},
+        {n:"NTRP¹",img:""}
+      ];
+      $("tt-stories").innerHTML=stories.map(s=>`<div class="tt-story"><div class="tt-ring"><div class="ava" style="width:100%;height:100%;border:2px solid #0c0c0e;">${s.img?`<img src="${esc(s.img)}" alt=""/>`:"F"}</div></div><span>${esc(s.n)}</span></div>`).join("");
+      const rows=[
+        {t:"النشاط والمتابعون الجدد",s:"Welly أجاب على تعليقك",b:"24"},
+        {t:"NTRP 10",s:"كان نشطاً منذ 4 س",b:""},
+        {t:"MR. CAPITAL",s:"مقروء",b:""},
+        {t:"NTRP¹",s:"نشط الآن",b:"3"}
+      ];
+      $("tt-inbox-list").innerHTML=rows.map(r=>`<div class="inbox-row"><div class="row"><div class="ava">F</div><div><b>${esc(r.t)}</b><div class="sub">${esc(r.s)}</div></div></div>${r.b?`<span class="badge-red">${esc(r.b)}</span>`:""}</div>`).join("");
+    }
+
+    window.togglePlayVid=btn=>{
+      const card=btn.closest(".tt-card");
+      const vid=card?.querySelector("video");
+      if(!vid)return;
+      document.querySelectorAll("#tt-feed video").forEach(v=>{if(v!==vid)v.pause();});
+      if(vid.paused){vid.play().catch(()=>{});btn.textContent="إيقاف";}
+      else{vid.pause();btn.textContent="تشغيل";}
+    };
+    window.onVidError=imgEl=>{
+      const wrap=imgEl.closest(".tt-card");
+      const fb=wrap?.querySelector(".tt-fallback");
+      if(fb)fb.classList.remove("hidden");
+      imgEl.classList.add("hidden");
+    };
+
     async function loadTT(){
       const r=await fetch(`${DB}/ntrp_tiktok.json`);const entries=r.ok?Object.entries((await r.json())||{}).reverse():[];
       if(me){
-        $("tt-edit-name").value=me.ttName||me.name;$("tt-edit-bio").value=me.ttBio||"";$("tt-photo-url").value=me.ttAvatar||"";
-        $("tt-prof-title").textContent=me.ttName||me.name;
-        setAva($("tt-prof-ava"),me.ttAvatar,me.ttName||me.name);
+        const nm=me.ttName||"NTRP¹", hd=me.ttHandle||"@3_11ms", bio=me.ttBio||"للتقديم والاستفسار توجه خاص — 🔥 .";
+        $("tt-prof-title").textContent=nm; $("tt-prof-handle").textContent=hd; $("tt-prof-bio").textContent=bio;
+        $("tt-edit-name").value=nm; $("tt-edit-handle").value=hd; $("tt-edit-bio").value=bio;
+        $("tt-photo-url").value=me.ttAvatar||""; $("tt-bg-url").value=me.ttBg||"";
+        setAva($("tt-prof-ava"),me.ttAvatar,"F");
+        $("tt-banner-bg").style.backgroundImage = me.ttBg ? `linear-gradient(rgba(12,12,18,.58),rgba(12,12,18,.88)),url("${me.ttBg}")` : "radial-gradient(circle at 30% 30%, rgba(147,51,234,.55), rgba(15,15,24,.95))";
       }
       const mine=entries.filter(([,p])=>me&&p.phone===me.phone);
       const totalLikes=mine.reduce((s,[,p])=>s+Number(p.likes||0),0);
-      $("tt-prof-stats").textContent=`${Object.keys(me?.following||{}).length} أتابعه • ${Object.keys(me?.followers||{}).length} متابعين • ${totalLikes} إعجاب`;
-      $("tt-feed").innerHTML=entries.map(([k,p])=>`<div class="tt-video-wrap"><video src="${esc(p.video)}" controls playsinline loop></video><div class="tt-hud"><div><b>@${esc(p.name)}</b><div class="sub">${esc(p.caption)}</div></div><div class="row"><button class="sm" onclick="ttLike('${k}',${Number(p.likes||0)})">♥ ${Number(p.likes||0)}</button>${me&&p.phone===me.phone?`<button class="sm danger" onclick="ttDel('${k}')">حذف</button>`:""}</div></div></div>`).join("")||`<div class="sub">لا توجد مقاطع بعد</div>`;
-      $("tt-grid").innerHTML=mine.map(([k,p])=>`<div class="vid-cell"><video src="${esc(p.video)}" muted></video><button class="sm danger" style="position:relative;z-index:2;" onclick="ttDel('${k}')">حذف</button></div>`).join("");
+      $("tt-stat-following").textContent=Object.keys(me?.following||{}).length || 12;
+      $("tt-stat-followers").textContent=Object.keys(me?.followers||{}).length || 643;
+      $("tt-stat-likes").textContent=totalLikes || 452;
+
+      $("tt-feed").innerHTML=entries.map(([k,p])=>`
+        <div class="tt-card">
+          <video src="${esc(p.video)}" preload="metadata" playsinline loop onerror="onVidError(this)"></video>
+          <div class="tt-fallback hidden">تعذر تشغيل المقطع — ${esc(p.caption)}</div>
+          <div class="tt-hud">
+            <div><b>@${esc(p.name)}</b><div class="sub">${esc(p.caption)}</div></div>
+            <div class="row" style="width:auto;">
+              <button class="sm ghost" onclick="togglePlayVid(this)">تشغيل</button>
+              <button class="sm" onclick="ttLike('${k}',${Number(p.likes||0)})">♥ ${Number(p.likes||0)}</button>
+              ${me&&p.phone===me.phone?`<button class="sm danger" onclick="ttDel('${k}')">حذف</button>`:""}
+            </div>
+          </div>
+        </div>`).join("") || `<div class="sub">لا توجد مقاطع بعد</div>`;
+
+      const gridItems=mine.length?mine:entries.slice(0,6);
+      $("tt-grid").innerHTML=gridItems.map(([k,p])=>`
+        <div class="vid-cell">
+          <div class="sub" style="margin:0;color:#fff;font-weight:700;">▶ ${Number(p.likes||0)}</div>
+          ${me&&p.phone===me.phone?`<button class="sm danger" onclick="ttDel('${k}')">حذف</button>`:""}
+        </div>`).join("") || `<div class="sub">لا توجد مقاطع</div>`;
     }
     window.ttLike=async(k,l)=>{await fetch(`${DB}/ntrp_tiktok/${k}/likes.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(l+1)});loadTT();};
     window.ttDel=async k=>{await fetch(`${DB}/ntrp_tiktok/${k}.json`,{method:"DELETE"});loadTT();};
     $("tt-form").onsubmit=async e=>{e.preventDefault();if(!me||!simOn())return;const cap=$("tt-cap").value.trim(),vid=$("tt-vid").value.trim();if(!cap||!vid)return;$("tt-cap").value="";$("tt-vid").value="";await fetch(`${DB}/ntrp_tiktok.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.ttName||me.name,phone:me.phone,caption:cap,video:vid,likes:0,ts:Date.now()})});loadTT();};
 
-    // X (حذف تلقائي بعد 15 ساعة)
+    // X
     window.setXTab=tab=>{xTab=tab;$("x-edit-box").classList.toggle("hidden",tab!=="profile");loadX();};
     window.closePeerProfile=()=>{peerPhone="";$("x-peer-card").classList.add("hidden");};
     window.openPeerProfile=async phone=>{
@@ -740,12 +859,10 @@
       await putUser(me);$("x-edit-box").classList.add("hidden");notify("X","تم حفظ الملف التعريفي");loadX();
     });
     async function pruneExpiredTweets(entries){
-      const now=Date.now();
-      const valid=[];
+      const now=Date.now(), valid=[];
       for(const [k,p] of entries){
-        if(now-Number(p.ts||0)>=X_TTL_MS){
-          fetch(`${DB}/ntrp_social/x/${k}.json`,{method:"DELETE"}).catch(()=>{});
-        } else valid.push([k,p]);
+        if(now-Number(p.ts||0)>=X_TTL_MS) fetch(`${DB}/ntrp_social/x/${k}.json`,{method:"DELETE"}).catch(()=>{});
+        else valid.push([k,p]);
       }
       return valid;
     }
