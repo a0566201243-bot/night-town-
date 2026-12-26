@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg: #07080d;
-      --card: rgba(15, 18, 34, 0.72);
-      --card-2: rgba(28, 33, 58, 0.84);
+      --card: rgba(15, 18, 34, 0.74);
+      --card-2: rgba(28, 33, 58, 0.86);
       --text: #f6f8ff;
       --muted: #c8cff0;
       --accent: #7c5cff;
@@ -30,35 +30,36 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 6px;
+      padding: 4px;
     }
     .phone {
       position: relative;
       width: 100%;
-      max-width: 418px;
-      height: min(940px, 98dvh);
+      max-width: 422px;
+      height: min(980px, 99dvh);
       background:
         var(--wp),
-        radial-gradient(ellipse 96% 64% at 78% 28%, rgba(126, 90, 214, 0.82) 0%, rgba(76, 56, 144, 0.45) 58%, transparent 74%),
+        radial-gradient(ellipse 96% 64% at 78% 28%, rgba(126, 90, 214, 0.84) 0%, rgba(76, 56, 144, 0.45) 58%, transparent 74%),
         radial-gradient(ellipse 98% 76% at 22% 80%, rgba(48, 80, 196, 0.88) 0%, rgba(22, 34, 98, 0.56) 60%, transparent 76%),
         linear-gradient(175deg, #251d4d 0%, #10142c 52%, #070916 100%);
       background-size: cover, cover, cover, cover;
       background-position: center;
-      border: 2px solid rgba(255,255,255,.24);
-      border-radius: 48px;
-      box-shadow: 0 28px 90px rgba(0,0,0,.85);
+      border: 2.5px solid rgba(255,255,255,.28);
+      border-radius: 52px;
+      box-shadow: 0 30px 95px rgba(0,0,0,.88), inset 0 0 0 1px rgba(255,255,255,.08);
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
     .island {
-      width: 128px; height: 29px; background: #000; border-radius: 999px;
-      margin: 10px auto 4px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 13px; font-size: 10px; color: #a3e635; flex-shrink: 0; z-index: 3;
+      width: 136px; height: 31px; background: #000; border-radius: 999px;
+      margin: 11px auto 5px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; font-size: 10px; color: #a3e635; flex-shrink: 0; z-index: 3;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08);
     }
     .topbar {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 16px 10px; font-size: 12px; color: var(--muted);
+      padding: 6px 18px 10px; font-size: 12px; color: var(--muted);
       border-bottom: 1px solid var(--border); flex-shrink: 0; gap: 6px;
       backdrop-filter: blur(16px); background: rgba(10,12,25,.42); z-index: 3;
     }
@@ -70,14 +71,14 @@
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
     .screens { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; z-index: 2; }
     .widget {
-      background: rgba(14, 17, 34, 0.55);
+      background: rgba(14, 17, 34, 0.56);
       border: 1px solid rgba(255,255,255,.18);
-      backdrop-filter: blur(20px);
-      border-radius: 26px;
-      padding: 14px 16px;
+      backdrop-filter: blur(22px);
+      border-radius: 28px;
+      padding: 15px 17px;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .big-clock { font-size: 34px; font-weight: 900; letter-spacing: -1px; line-height: 1; }
+    .big-clock { font-size: 36px; font-weight: 900; letter-spacing: -1px; line-height: 1; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 14px;
       backdrop-filter: blur(18px);
@@ -92,20 +93,32 @@
     }
     button { cursor: pointer; font-weight: 700; background: linear-gradient(135deg, var(--accent), #5b3df5); border: none; }
     button.ghost { background: var(--card-2); border: 1px solid var(--border); }
-    button.danger { background: rgba(239,68,68,.24); border: 1px solid rgba(239,68,68,.55); color: #fecaca; }
+    button.danger { background: rgba(239,68,68,.26); border: 1px solid rgba(239,68,68,.6); color: #fecaca; }
     button.sm { padding: 7px 11px; font-size: 12px; width: auto; }
     .row { display: flex; gap: 8px; align-items: center; }
-    .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 10px; }
+    .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 10px; }
     .app-btn {
       background: transparent; border: none; padding: 4px 2px; display: flex;
       flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
-      text-shadow: 0 2px 8px rgba(0,0,0,.65);
+      text-shadow: 0 2px 8px rgba(0,0,0,.7);
     }
     .app-icon {
-      width: 60px; height: 60px; border-radius: 17px; display: flex; align-items: center;
-      justify-content: center; font-size: 24px; font-weight: 900; color: #fff;
-      border: 1px solid rgba(255,255,255,.22);
-      box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35);
+      width: 62px; height: 62px; border-radius: 18px; display: flex; align-items: center;
+      justify-content: center; color: #fff; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.24);
+      box-shadow: 0 11px 24px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.38);
+    }
+    .app-icon svg { width: 32px; height: 32px; }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .key-btn {
+      height: 58px; border-radius: 999px; font-size: 21px; font-weight: 800;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05;
+    }
+    .key-btn span { font-size: 9px; opacity: .7; letter-spacing: 1px; }
+    .call-screen {
+      margin-top: 12px; padding: 18px 14px; border-radius: 22px; text-align: center;
+      background: rgba(8, 11, 24, 0.88); border: 1px solid rgba(255,255,255,.18);
     }
     .thread-list { display: flex; flex-direction: column; gap: 7px; max-height: 150px; overflow-y: auto; margin-bottom: 8px; }
     .thread-btn {
@@ -134,7 +147,7 @@
     .tt-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .dock {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;
-      padding: 10px 14px 20px; margin: 0 10px 10px; border-radius: 28px;
+      padding: 10px 14px 20px; margin: 0 10px 10px; border-radius: 30px;
       background: rgba(15,18,34,.68); backdrop-filter: blur(22px);
       border: 1px solid rgba(255,255,255,.18); flex-shrink: 0; z-index: 3;
     }
@@ -145,7 +158,7 @@
 </head>
 <body>
   <div class="phone">
-    <div class="island"><span>●</span><span>NTRP</span></div>
+    <div class="island"><span>●</span><span>iPhone 18</span></div>
     <div class="topbar">
       <span id="clock">--:--</span>
       <span id="user-pill" style="color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">غير مسجل</span>
@@ -183,496 +196,36 @@
         </div>
         <div class="card">
           <div class="grid-apps">
-            <button class="app-btn" data-open="chat"><span class="app-icon" style="background:linear-gradient(145deg,#34d399,#059669)">💬</span>الرسائل</button>
-            <button class="app-btn" data-open="bank"><span class="app-icon" style="background:linear-gradient(145deg,#38bdf8,#1d4ed8)">🏦</span>البنك</button>
-            <button class="app-btn" data-open="bag"><span class="app-icon" style="background:linear-gradient(145deg,#fbbf24,#b45309)">🎒</span>الحقيبة</button>
-            <button class="app-btn" data-open="store"><span class="app-icon" style="background:linear-gradient(145deg,#c084fc,#6d28d9)">🛍️</span>المتجر</button>
-            <button class="app-btn" data-open="social" data-feed="x"><span class="app-icon" style="background:linear-gradient(145deg,#1f2937,#030712)">𝕏</span>X</button>
-            <button class="app-btn" data-open="tiktok"><span class="app-icon" style="background:linear-gradient(145deg,#fe2c55,#25f4ee)">♪</span>TikTok</button>
-            <button class="app-btn" data-open="social" data-feed="snap"><span class="app-icon" style="background:linear-gradient(145deg,#facc15,#ca8a04);color:#111">👻</span>Snap</button>
-            <button class="app-btn" data-open="cloud"><span class="app-icon" style="background:linear-gradient(145deg,#818cf8,#3730a3)">☁️</span>السحابة</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- إدارة الحساب -->
-      <section id="app-id" class="card hidden">
-        <div class="title">حسابي الحالي</div>
-        <div class="sub" id="id-info"></div>
-        <div class="row" style="margin-top:12px;">
-          <button class="ghost" data-open="home">رجوع</button>
-          <button class="danger" id="logout-btn">تبديل / خروج</button>
-        </div>
-      </section>
-
-      <!-- الرسائل (قائمة محادثات محفوظة + خاص + غرف) -->
-      <section id="app-chat" class="card hidden">
-        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-          <div class="row" style="gap:6px;">
-            <button class="sm" id="mode-dm">الخاص</button>
-            <button class="sm ghost" id="mode-room">الغرف</button>
-          </div>
-          <select id="room-select" class="hidden" style="width:118px;padding:6px 8px;font-size:12px;">
-            <option value="global">العامة</option>
-            <option value="police">العسكر</option>
-            <option value="gangs">الإجرام</option>
-          </select>
-        </div>
-        <div id="dm-section">
-          <div class="row" style="margin-bottom:8px;">
-            <input id="dm-target" placeholder="رقم 050 لفتح محادثة جديدة..." />
-            <button class="sm" id="dm-open">فتح</button>
-          </div>
-          <div id="thread-list" class="thread-list"></div>
-        </div>
-        <div id="chat-box" class="chat-box"></div>
-        <form id="chat-form" class="row" style="margin-top:9px;">
-          <input id="chat-input" placeholder="اكتب رسالتك..." required />
-          <button type="submit" style="width:82px;">إرسال</button>
-        </form>
-      </section>
-
-      <!-- البنك -->
-      <section id="app-bank" class="card hidden">
-        <div class="title">بنك Night Town</div>
-        <div class="balance-big" id="bank-balance">$5,000</div>
-        <label>رقم المستلم (050)</label><input id="tx-phone" placeholder="0501234567" />
-        <label>المبلغ ($)</label><input id="tx-amount" type="number" min="1" placeholder="500" />
-        <div class="row" style="margin-top:10px;">
-          <button id="send-tx">تحويل سحابي</button>
-          <button class="ghost" data-open="home">الرئيسية</button>
-        </div>
-        <div id="tx-log" style="margin-top:10px;display:flex;flex-direction:column;gap:6px;"></div>
-      </section>
-
-      <!-- الحقيبة -->
-      <section id="app-bag" class="card hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <div class="title">الحقيبة (المخزون)</div>
-          <button class="sm ghost" data-open="store">المتجر</button>
-        </div>
-        <div id="bag-list" style="display:flex;flex-direction:column;gap:7px;"></div>
-      </section>
-
-      <!-- المتجر -->
-      <section id="app-store" class="card hidden">
-        <div class="title" style="margin-bottom:8px;">متجر Night Town</div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div class="list-item"><span>SNS (مسكن ألم) — $250</span><button class="sm buy-btn" data-item="SNS" data-price="250">شراء</button></div>
-          <div class="list-item"><span>وجبة سريعة — $150</span><button class="sm buy-btn" data-item="وجبة سريعة" data-price="150">شراء</button></div>
-          <div class="list-item"><span>درع خفيف — $900</span><button class="sm buy-btn" data-item="درع خفيف" data-price="900">شراء</button></div>
-        </div>
-      </section>
-
-      <!-- TikTok -->
-      <section id="app-tiktok" class="card hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <div class="title">TikTok • For You</div>
-          <span class="badge" id="tt-followers">0 متابع</span>
-        </div>
-        <form id="tt-form" style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px;">
-          <input id="tt-caption" placeholder="وصف المقطع أو الهاشتاق..." required />
-          <input id="tt-video" placeholder="رابط فيديو MP4 اختياري..." />
-          <button type="submit">نشر مقطع</button>
-        </form>
-        <div id="tt-feed" style="display:flex;flex-direction:column;gap:10px;"></div>
-      </section>
-
-      <!-- السوشيال -->
-      <section id="app-social" class="card hidden">
-        <div class="title" id="social-title">X</div>
-        <form id="social-form" class="row" style="margin:9px 0;">
-          <input id="social-input" placeholder="انشر منشور أو ستوري..." required />
-          <button type="submit" style="width:76px;">نشر</button>
-        </form>
-        <div id="social-feed" style="display:flex;flex-direction:column;gap:7px;max-height:420px;overflow-y:auto;"></div>
-      </section>
-
-      <!-- السحابة والخلفية -->
-      <section id="app-cloud" class="card hidden">
-        <div class="title">إعدادات السحابة والخلفية</div>
-        <label>Firebase Realtime Database URL</label>
-        <input id="db-url" value="https://night-ef791-default-rtdb.firebaseio.com" />
-        <label>صورة الخلفية المرفقة</label>
-        <input id="wp-file" type="file" accept="image/*" />
-        <div class="row" style="margin-top:10px;">
-          <button id="save-db">حفظ وإعادة ربط</button>
-          <button class="ghost" id="clear-wp">إزالة الصورة</button>
-        </div>
-      </section>
-    </div>
-
-    <nav class="dock">
-      <button class="ghost" data-open="home">الرئيسية</button>
-      <button class="ghost" data-open="chat">الرسائل</button>
-      <button class="ghost" data-open="bank">البنك</button>
-      <button class="ghost" data-open="bag">الحقيبة</button>
-    </nav>
-  </div>
-
-  <script>
-    const DEFAULT_DB = "https://night-ef791-default-rtdb.firebaseio.com";
-    const SESSION_KEY = "ntrp_session_phone_v5";
-    const DB_KEY = "ntrp_db_v5";
-    const WP_KEY = "ntrp_wp_v5";
-
-    let currentUser = null;
-    let currentApp = "auth";
-    let chatMode = "dm";
-    let currentRoom = "global";
-    let currentDmPeer = "";
-    let currentFeed = "x";
-    let timer = null;
-
-    const $ = (id) => document.getElementById(id);
-    const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const getDb = () => (localStorage.getItem(DB_KEY) || DEFAULT_DB).replace(/\/+$/, "");
-
-    function applyWallpaper() {
-      const wp = localStorage.getItem(WP_KEY);
-      document.documentElement.style.setProperty("--wp", wp ? `url("${wp}")` : "none");
-    }
-
-    function normalizePhone(raw) {
-      const digits = String(raw || "").replace(/\D/g, "");
-      if (!digits) return "";
-      return digits.startsWith("050") ? digits : ("050" + digits.slice(-7));
-    }
-
-    function dmKey(a, b) {
-      return [normalizePhone(a), normalizePhone(b)].sort().join("_");
-    }
-
-    function updateClock() {
-      const t = new Date().toLocaleTimeString("ar-SA", { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" });
-      $("clock").textContent = t;
-      $("home-clock").textContent = t;
-    }
-    setInterval(updateClock, 1000); updateClock();
-
-    function openApp(app, feed) {
-      if (!currentUser && app !== "auth" && app !== "cloud") app = "auth";
-      currentApp = app;
-      if (feed) currentFeed = feed;
-      ["auth","home","id","chat","bank","bag","store","tiktok","social","cloud"].forEach((k) => {
-        $("app-" + k).classList.toggle("hidden", k !== app);
-      });
-      if (app === "social") {
-        $("social-title").textContent = currentFeed === "snap" ? "Snapchat — Night Town" : "X — Night Town";
-        loadFeed();
-      }
-      if (app === "tiktok") loadTikTok();
-      if (app === "bank") loadTx();
-      if (app === "chat") { loadThreads(); loadChat(); }
-      renderUser();
-    }
-
-    document.querySelectorAll("[data-open]").forEach((el) => {
-      el.addEventListener("click", () => openApp(el.dataset.open, el.dataset.feed));
-    });
-
-    async function syncUserToCloud(user) {
-      await fetch(`${getDb()}/ntrp_users/${encodeURIComponent(user.phone)}.json`, {
-        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(user)
-      });
-    }
-
-    async function loadUserFromCloud(phone) {
-      const res = await fetch(`${getDb()}/ntrp_users/${encodeURIComponent(phone)}.json`);
-      if (!res.ok) throw new Error();
-      return await res.json();
-    }
-
-    function renderUser() {
-      if (!currentUser) { $("user-pill").textContent = "غير مسجل"; return; }
-      currentUser.followers = Number(currentUser.followers || 0);
-      $("user-pill").textContent = `${currentUser.name} • ${currentUser.role}`;
-      $("home-sub").textContent = `الرصيد: $${currentUser.balance} • ${currentUser.phone}`;
-      $("bank-balance").textContent = `$${currentUser.balance}`;
-      $("tt-followers").textContent = `${currentUser.followers} متابع`;
-      $("id-info").textContent = `الاسم: ${currentUser.name} | الدور: ${currentUser.role} | الرقم: ${currentUser.phone} | الرصيد: $${currentUser.balance}`;
-      const bag = Array.isArray(currentUser.bag) ? currentUser.bag : [];
-      $("bag-list").innerHTML = bag.map((item, i) => `
-        <div class="list-item"><span>${esc(item)}</span><button class="sm ghost" onclick="useItem(${i})">استخدام</button></div>
-      `).join("") || `<div class="sub">الحقيبة فارغة</div>`;
-    }
-
-    $("auth-submit").addEventListener("click", async () => {
-      const phone = normalizePhone($("auth-phone").value);
-      const name = ($("auth-name").value || "").trim();
-      const role = $("auth-role").value;
-      if (!phone || phone.length < 10 || !name) return alert("أكمل الاسم ورقم 050");
-      try {
-        const existing = await loadUserFromCloud(phone);
-        setCloudStatus(true);
-        currentUser = existing ? { ...existing, name, role } : { phone, name, role, balance: 5000, followers: 0, bag: ["هاتف iPhone 18"] };
-        await syncUserToCloud(currentUser);
-        localStorage.setItem(SESSION_KEY, phone);
-        openApp("home");
-      } catch { setCloudStatus(false); alert("تعذر الاتصال بالسحابة"); }
-    });
-
-    $("logout-btn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); currentUser = null; openApp("auth"); });
-
-    window.useItem = async (i) => {
-      if (!currentUser) return;
-      const removed = currentUser.bag.splice(i, 1)[0];
-      renderUser();
-      await syncUserToCloud(currentUser);
-      alert("تم استخدام: " + removed);
-    };
-
-    document.querySelectorAll(".buy-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        if (!currentUser) return;
-        const price = Number(btn.dataset.price);
-        if (currentUser.balance < price) return alert("الرصيد غير كافٍ");
-        currentUser.balance -= price;
-        currentUser.bag = currentUser.bag || [];
-        currentUser.bag.push(btn.dataset.item);
-        renderUser();
-        await syncUserToCloud(currentUser);
-        openApp("bag");
-      });
-    });
-
-    async function sendTx() {
-      if (!currentUser) return;
-      const to = normalizePhone($("tx-phone").value);
-      const amt = Number($("tx-amount").value || 0);
-      if (!to || amt <= 0 || to === currentUser.phone || currentUser.balance < amt) return;
-      const target = await loadUserFromCloud(to);
-      if (!target) return alert("رقم المستلم غير مسجل");
-      currentUser.balance -= amt;
-      target.balance = Number(target.balance || 0) + amt;
-      await Promise.all([
-        syncUserToCloud(currentUser), syncUserToCloud(target),
-        fetch(`${getDb()}/ntrp_tx.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ from: currentUser.phone, to, amt, ts: Date.now() }) })
-      ]);
-      $("tx-amount").value = "";
-      renderUser(); loadTx();
-    }
-    $("send-tx").addEventListener("click", sendTx);
-
-    async function loadTx() {
-      try {
-        const res = await fetch(`${getDb()}/ntrp_tx.json`);
-        const data = await res.json();
-        const rows = data ? Object.values(data).reverse().slice(0, 8) : [];
-        $("tx-log").innerHTML = rows.map((r) => `<div class="list-item"><span>${esc(r.from)} → ${esc(r.to)}</span><b>$${r.amt}</b></div>`).join("");
-      } catch {}
-    }
-
-    $("mode-dm").addEventListener("click", () => {
-      chatMode = "dm";
-      $("mode-dm").classList.remove("ghost"); $("mode-room").classList.add("ghost");
-      $("room-select").classList.add("hidden"); $("dm-section").classList.remove("hidden");
-      loadThreads(); loadChat();
-    });
-
-    $("mode-room").addEventListener("click", () => {
-      chatMode = "room";
-      $("mode-room").classList.remove("ghost"); $("mode-dm").classList.add("ghost");
-      $("room-select").classList.remove("hidden"); $("dm-section").classList.add("hidden");
-      loadChat();
-    });
-
-    $("dm-open").addEventListener("click", () => {
-      const peer = normalizePhone($("dm-target").value);
-      if (!peer || !currentUser || peer === currentUser.phone) return alert("اكتب رقم 050 مختلف");
-      currentDmPeer = peer;
-      loadThreads(); loadChat();
-    });
-
-    window.selectThread = (peer) => {
-      currentDmPeer = normalizePhone(peer);
-      $("dm-target").value = currentDmPeer;
-      loadThreads(); loadChat();
-    };
-
-    async function loadThreads() {
-      if (!currentUser || chatMode !== "dm") return;
-      try {
-        const res = await fetch(`${getDb()}/ntrp_inbox/${encodeURIComponent(currentUser.phone)}.json`);
-        const data = await res.json();
-        const items = data ? Object.entries(data).sort((a,b) => (b[1].ts || 0) - (a[1].ts || 0)) : [];
-        $("thread-list").innerHTML = items.map(([peer, info]) => `
-          <button class="thread-btn ${peer === currentDmPeer ? "active" : ""}" onclick="selectThread('${esc(peer)}')">
-            <div><b>${esc(info.name || peer)}</b><div class="sub">${esc(info.lastText || "")}</div></div>
-            <span class="sub">${esc(peer)}</span>
-          </button>
-        `).join("") || `<div class="sub">لا توجد محادثات محفوظة بعد</div>`;
-      } catch {}
-    }
-
-    async function loadChat() {
-      try {
-        const url = chatMode === "dm"
-          ? (currentDmPeer && currentUser ? `${getDb()}/ntrp_dm/${dmKey(currentUser.phone, currentDmPeer)}.json` : null)
-          : `${getDb()}/ntrp_rooms/${currentRoom}.json`;
-        if (!url) { $("chat-box").innerHTML = `<div class="sub" style="text-align:center;margin-top:32px;">اختر محادثة أو اكتب رقم 050</div>`; return; }
-        const res = await fetch(url);
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        setCloudStatus(true);
-        const msgs = data ? Object.values(data).sort((a, b) => (a.ts || 0) - (b.ts || 0)) : [];
-        $("chat-box").innerHTML = msgs.map((m) => `
-          <div class="msg ${currentUser && m.phone === currentUser.phone ? "me" : ""}">
-            <div class="meta"><span>${esc(m.name)} • ${esc(m.role)}</span><span>${m.ts ? new Date(m.ts).toLocaleTimeString("ar-SA",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit"}) : ""}</span></div>
-            <div>${esc(m.text)}</div>
-          </div>
-        `).join("") || `<div class="sub" style="text-align:center;margin-top:32px;">لا توجد رسائل</div>`;
-        $("chat-box").scrollTop = $("chat-box").scrollHeight;
-      } catch { setCloudStatus(false); }
-    }
-
-    $("room-select").addEventListener("change", (e) => { currentRoom = e.target.value; loadChat(); });
-
-    $("chat-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) return openApp("auth");
-      const text = $("chat-input").value.trim();
-      if (!text) return;
-      const now = Date.now();
-      const payload = { name: currentUser.name, role: currentUser.role, phone: currentUser.phone, text, ts: now };
-      $("chat-input").value = "";
-      if (chatMode === "dm") {
-        if (!currentDmPeer) return alert("افتح محادثة خاصة أولاً");
-        const peerUser = await loadUserFromCloud(currentDmPeer).catch(() => null);
-        await Promise.all([
-          fetch(`${getDb()}/ntrp_dm/${dmKey(currentUser.phone, currentDmPeer)}.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }),
-          fetch(`${getDb()}/ntrp_inbox/${encodeURIComponent(currentUser.phone)}/${encodeURIComponent(currentDmPeer)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: peerUser?.name || currentDmPeer, lastText: text, ts: now }) }),
-          fetch(`${getDb()}/ntrp_inbox/${encodeURIComponent(currentDmPeer)}/${encodeURIComponent(currentUser.phone)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: currentUser.name, lastText: text, ts: now }) })
-        ]);
-        loadThreads();
-      } else {
-        await fetch(`${getDb()}/ntrp_rooms/${currentRoom}.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      }
-      loadChat();
-    });
-
-    async function loadTikTok() {
-      try {
-        const res = await fetch(`${getDb()}/ntrp_tiktok.json`);
-        const data = await res.json();
-        const entries = data ? Object.entries(data).reverse() : [];
-        $("tt-feed").innerHTML = entries.map(([key, p]) => `
-          <div class="tt-card">
-            <div>
-              <div class="meta"><b>@${esc(p.name)} • ${esc(p.phone || "")}</b><span>${esc(p.role)}</span></div>
-              ${p.video ? `<video class="tt-video" controls playsinline src="${esc(p.video)}"></video>` : ""}
-              <div style="font-size:14px;font-weight:600;">${esc(p.caption)}</div>
-            </div>
-            <div class="tt-actions">
-              <button class="sm" onclick="ttLike('${key}', ${Number(p.likes || 0)})">❤️ ${Number(p.likes || 0)}</button>
-              <button class="sm ghost" onclick="ttFollow('${esc(p.phone || "")}')">➕ متابعة</button>
-              <button class="sm ghost" onclick="ttDm('${esc(p.phone || "")}')">✉️ خاص</button>
-            </div>
-          </div>
-        `).join("") || `<div class="sub">لا توجد مقاطع بعد</div>`;
-      } catch {}
-    }
-
-    window.ttLike = async (key, likes) => {
-      await fetch(`${getDb()}/ntrp_tiktok/${key}/likes.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(likes + 1) });
-      loadTikTok();
-    };
-
-    window.ttFollow = async (phone) => {
-      if (!phone || !currentUser || phone === currentUser.phone) return;
-      const target = await loadUserFromCloud(phone);
-      if (!target) return;
-      target.followers = Number(target.followers || 0) + 1;
-      await syncUserToCloud(target);
-      alert("تمت متابعة " + target.name);
-    };
-
-    window.ttDm = (phone) => {
-      if (!phone) return;
-      chatMode = "dm"; currentDmPeer = normalizePhone(phone);
-      $("mode-dm").classList.remove("ghost"); $("mode-room").classList.add("ghost");
-      $("room-select").classList.add("hidden"); $("dm-section").classList.remove("hidden");
-      $("dm-target").value = currentDmPeer;
-      openApp("chat");
-    };
-
-    $("tt-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) return openApp("auth");
-      const caption = $("tt-caption").value.trim();
-      const video = $("tt-video").value.trim();
-      if (!caption) return;
-      $("tt-caption").value = ""; $("tt-video").value = "";
-      await fetch(`${getDb()}/ntrp_tiktok.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: currentUser.name, role: currentUser.role, phone: currentUser.phone, caption, video, likes: 0, ts: Date.now() }) });
-      loadTikTok();
-    });
-
-    async function loadFeed() {
-      try {
-        const res = await fetch(`${getDb()}/ntrp_social/${currentFeed}.json`);
-        const data = await res.json();
-        const posts = data ? Object.values(data).reverse() : [];
-        $("social-feed").innerHTML = posts.map((p) => `<div class="card" style="padding:10px;"><div class="meta"><b>${esc(p.name)}</b><span>${esc(p.role)}</span></div><div>${esc(p.text)}</div></div>`).join("") || `<div class="sub">لا توجد منشورات بعد</div>`;
-      } catch {}
-    }
-
-    $("social-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) return openApp("auth");
-      const text = $("social-input").value.trim();
-      if (!text) return;
-      $("social-input").value = "";
-      await fetch(`${getDb()}/ntrp_social/${currentFeed}.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: currentUser.name, role: currentUser.role, text, ts: Date.now() }) });
-      loadFeed();
-    });
-
-    $("wp-file").addEventListener("change", (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { localStorage.setItem(WP_KEY, r.result); applyWallpaper(); };
-      r.readAsDataURL(f);
-    });
-    $("clear-wp").addEventListener("click", () => { localStorage.removeItem(WP_KEY); applyWallpaper(); });
-
-    $("save-db").addEventListener("click", () => {
-      localStorage.setItem(DB_KEY, ($("db-url").value || DEFAULT_DB).trim().replace(/\/+$/, ""));
-      syncLoop(); openApp(currentUser ? "home" : "auth");
-    });
-
-    function setCloudStatus(ok) {
-      $("sync-dot").style.background = ok ? "#22c55e" : "#ef4444";
-      $("sync-text").textContent = ok ? "متصل" : "مفصول";
-    }
-
-    function syncLoop() {
-      clearInterval(timer);
-      timer = setInterval(async () => {
-        if (currentUser) {
-          try {
-            const fresh = await loadUserFromCloud(currentUser.phone);
-            if (fresh) { currentUser = fresh; renderUser(); }
-            setCloudStatus(true);
-          } catch { setCloudStatus(false); }
-        }
-        if (currentApp === "chat") { loadThreads(); loadChat(); }
-        if (currentApp === "social") loadFeed();
-        if (currentApp === "bank") loadTx();
-      }, 3500);
-    }
-
-    (async function init() {
-      applyWallpaper();
-      $("db-url").value = getDb();
-      const savedPhone = localStorage.getItem(SESSION_KEY);
-      if (savedPhone) {
-        try {
-          const u = await loadUserFromCloud(savedPhone);
-          if (u) { currentUser = u; setCloudStatus(true); openApp("home"); syncLoop(); return; }
-        } catch { setCloudStatus(false); }
-      }
-      openApp("auth"); syncLoop();
-    })();
-  </script>
-</body>
-</html>
+            <button class="app-btn" data-open="phone">
+              <span class="app-icon" style="background:linear-gradient(145deg,#34d399,#059669)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.24 1L6.6 10.8z"/></svg>
+              </span>الاتصال
+            </button>
+            <button class="app-btn" data-open="chat">
+              <span class="app-icon" style="background:linear-gradient(145deg,#4ade80,#16a34a)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5L4.5 21l3.6-1.8c1.2.4 2.5.6 3.9.6 5.5 0 10-3.8 10-8.3S17.5 3 12 3z"/></svg>
+              </span>الرسائل
+            </button>
+            <button class="app-btn" data-open="bank">
+              <span class="app-icon" style="background:linear-gradient(145deg,#38bdf8,#1d4ed8)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v2h20V7L12 2zm-8 9v7h2v-7H4zm4 0v7h2v-7H8zm6 0v7h2v-7h-2zm4 0v7h2v-7h-2zM2 20v2h20v-2H2z"/></svg>
+              </span>البنك
+            </button>
+            <button class="app-btn" data-open="bag">
+              <span class="app-icon" style="background:linear-gradient(145deg,#fbbf24,#b45309)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7V6a5 5 0 0110 0v1h3a1 1 0 011 1v12a2 2 0 01-2 2H5a2 2 0 01-2-2V8a1 1 0 011-1h3zm2 0h6V6a3 3 0 00-6 0v1z"/></svg>
+              </span>الحقيبة
+            </button>
+            <button class="app-btn" data-open="store">
+              <span class="app-icon" style="background:linear-gradient(145deg,#c084fc,#6d28d9)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2l-2 6v13a1 1 0 001 1h14a1 1 0 001-1V8l-2-6H6zm2 6l1-4h6l1 4H8zm4 4a4 4 0 014 4h-2a2 2 0 10-4 0H8a4 4 0 014-4z"/></svg>
+              </span>المتجر
+            </button>
+            <button class="app-btn" data-open="tiktok">
+              <span class="app-icon" style="background:linear-gradient(145deg,#fe2c55,#111827)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3h2.9a5.2 5.2 0 004.5 4.4v2.9a8.1 8.1 0 01-4.5-1.4v6.7a6.6 6.6 0 11-6.6-6.6c.4 0 .8 0 1.2.1v3a3.7 3.7 0 102.5 3.5V3z"/></svg>
+              </span>TikTok
+            </button>
+            <button class="app-btn" data-open="social" data-feed="x">
+              <span class="app-icon" style="background:linear-gradient(145deg,#1f2937,#030712)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2h3.1l-6.8 7.8L22.5 22h-6.3l-4.9-6.4L5.7 22H2.6l7.3-8.4L2 2h6.4l4.4 5.8L18.2 2zm-1
