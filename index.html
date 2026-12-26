@@ -37,11 +37,11 @@
     .status-ios { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px 10px; font-size: 13px; font-weight: 700; position: relative; z-index: 6; }
     .island { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 134px; height: 34px; background: #000; border-radius: 999px; display: flex; align-items: center; justify-content: flex-end; padding: 0 11px; z-index: 7; }
     .cam { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3b82f6, #090d16 70%); }
-    .banner { position: absolute; top: 58px; left: 14px; right: 14px; z-index: 45; background: rgba(18, 16, 36, 0.96); border: 1px solid rgba(255,255,255,.32); border-radius: 22px; padding: 11px 14px; box-shadow: 0 16px 40px rgba(0,0,0,.82); transition: transform .25s ease, opacity .25s ease; }
-    .banner.alert { border-color: var(--danger); background: rgba(74, 12, 24, 0.97); }
+    /* يظهر فوق شاشة القفل وكل التطبيقات */
+    .banner { position: absolute; top: 56px; left: 14px; right: 14px; z-index: 60; background: rgba(18, 16, 36, 0.98); border: 1px solid rgba(255,255,255,.35); border-radius: 22px; padding: 11px 14px; box-shadow: 0 18px 44px rgba(0,0,0,.88); transition: transform .2s ease, opacity .2s ease; }
+    .banner.alert { border-color: var(--danger); background: rgba(74, 12, 24, 0.99); }
     .banner.hide { opacity: 0; transform: translateY(-24px); pointer-events: none; }
     .banner-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #c4b5fd; font-weight: 800; }
-    /* شاشة القفل بخلفية الجوال */
     .lock-screen { position: absolute; inset: 0; z-index: 30; background: var(--wp); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 104px 22px 38px; text-align: center; }
     .lock-screen::before { content: ""; position: absolute; inset: 0; background: rgba(7, 5, 18, 0.44); z-index: 0; }
     .lock-screen > * { position: relative; z-index: 1; }
@@ -236,12 +236,27 @@
       </section>
 
       <section id="app-x" class="card hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title">𝕏 / X</div><button class="sm ghost" data-open="home">رجوع</button></div>
-        <div class="list-item" style="margin-bottom:8px;">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+          <div class="title">𝕏 / X</div>
+          <div class="row" style="width:auto;">
+            <button class="sm ghost" onclick="setXTab('feed')">الرئيسية</button>
+            <button class="sm ghost" onclick="setXTab('profile')">ملفي</button>
+            <button class="sm ghost" data-open="home">رجوع</button>
+          </div>
+        </div>
+        <div id="x-profile-card" class="list-item" style="margin-bottom:8px;">
           <div class="list-head">
-            <div><b id="x-prof-name">حسابي</b><div class="sub" id="x-prof-stats">0 متابع • 0 متابَع</div></div>
-            <input id="x-edit-bio" placeholder="بايو X..." style="width:140px;padding:6px 8px;font-size:12px;" />
-            <button class="sm ghost" onclick="saveXProfile()">حفظ</button>
+            <div>
+              <b id="x-prof-name">حسابي</b>
+              <div class="sub" id="x-prof-meta">050 • مواطن</div>
+              <div class="sub" id="x-prof-stats">0 متابع • 0 متابَع</div>
+            </div>
+            <button class="sm ghost" onclick="setXTab('profile')">تعديل</button>
+          </div>
+          <div id="x-prof-bio-view" class="sub"></div>
+          <div id="x-edit-box" class="hidden" style="margin-top:6px;">
+            <input id="x-edit-bio" placeholder="اكتب البايو..." style="margin-bottom:6px;" />
+            <button class="sm" onclick="saveXProfile()">حفظ الملف التعريفي</button>
           </div>
         </div>
         <form id="x-form" class="row" style="margin-bottom:8px;"><input id="x-msg" placeholder="وش في بالك؟" required /><button type="submit" style="width:76px;background:#111827;border:1px solid #4b5563;">نشر</button></form>
@@ -320,7 +335,7 @@
   <script>
     const DB = "https://night-ef791-default-rtdb.firebaseio.com";
     const ROB_MS = 4 * 60 * 1000;
-    const S_KEY="ntrp_v16_u", PIN_KEY="ntrp_v16_p", INST_KEY="ntrp_v16_i", BR_KEY="ntrp_v16_b", LANG_KEY="ntrp_v16_l", WP_KEY="ntrp_v16_wp", SIM_KEY="ntrp_v16_sim", SND_KEY="ntrp_v16_snd";
+    const S_KEY="ntrp_v17_u", PIN_KEY="ntrp_v17_p", INST_KEY="ntrp_v17_i", BR_KEY="ntrp_v17_b", LANG_KEY="ntrp_v17_l", WP_KEY="ntrp_v17_wp", SIM_KEY="ntrp_v17_sim", SND_KEY="ntrp_v17_snd";
     const $ = id => document.getElementById(id);
     const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const norm = r => { const d = String(r||"").replace(/\D/g,""); return !d ? "" : d.startsWith("050") ? d : "050"+d.slice(-7); };
@@ -348,7 +363,7 @@
     ];
     const ROBBERIES = ["سرقة بقالة جنوب","سرقة بقالة شمال","سرقة محل أسلحة عامة","سرقة محل ملابس جنوب","سرقة بنك مركزي"];
 
-    let me=null, pinBuf="", chatTab="global", dmPeer="", robUntil=0, lastIdle=Date.now(), bannerTimer=null, notifQueueTimer=null;
+    let me=null, pinBuf="", chatTab="global", xTab="feed", dmPeer="", robUntil=0, lastIdle=Date.now(), bannerTimer=null, audioCtx=null;
     let seenAlertTs=0, seenTweetTs=0, seenGlobalTs=0, seenTxTs=0, seededNotifs=false;
 
     const simOn = () => (localStorage.getItem(SIM_KEY) || "on") === "on";
@@ -358,35 +373,41 @@
       else { el.textContent = "✕ شريحة مفصولة"; el.style.color = "#ff453a"; }
     }
 
+    function unlockAudio(){
+      try {
+        if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if(audioCtx.state === "suspended") audioCtx.resume();
+      } catch {}
+    }
+    document.addEventListener("pointerdown", unlockAudio, { passive:true });
+
     window.playAlertSound = style => {
       const mode = style || localStorage.getItem(SND_KEY) || "ios";
       if(mode === "mute") return;
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const o = ctx.createOscillator(), g = ctx.createGain();
+        unlockAudio();
+        if(!audioCtx) return;
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
         o.type = mode === "sharp" ? "square" : "sine";
-        o.frequency.setValueAtTime(mode === "soft" ? 660 : 880, ctx.currentTime);
-        if(mode === "ios") o.frequency.setValueAtTime(1120, ctx.currentTime + 0.11);
-        g.gain.setValueAtTime(0.08, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(); o.stop(ctx.currentTime + 0.3);
+        o.frequency.setValueAtTime(mode === "soft" ? 660 : 880, audioCtx.currentTime);
+        if(mode === "ios") o.frequency.setValueAtTime(1180, audioCtx.currentTime + 0.12);
+        g.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.34);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.36);
       } catch {}
     };
 
-    function notify(app,text,isAlert=false,delayMs=0){
+    function notify(app,text,isAlert=false){
       if(!simOn()) return;
-      clearTimeout(notifQueueTimer);
-      notifQueueTimer = setTimeout(()=>{
-        $("banner-app").textContent = app;
-        $("banner-time").textContent = nowTime();
-        $("banner-text").textContent = text;
-        $("banner").classList.toggle("alert", isAlert);
-        $("banner").classList.remove("hide");
-        playAlertSound();
-        clearTimeout(bannerTimer);
-        bannerTimer = setTimeout(()=>$("banner").classList.add("hide"), 4600);
-      }, delayMs);
+      $("banner-app").textContent = app;
+      $("banner-time").textContent = nowTime();
+      $("banner-text").textContent = text;
+      $("banner").classList.toggle("alert", isAlert);
+      $("banner").classList.remove("hide");
+      playAlertSound();
+      clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(()=>$("banner").classList.add("hide"), 4600);
     }
 
     const getPin = () => localStorage.getItem(PIN_KEY) || "";
@@ -412,7 +433,7 @@
       document.querySelector(".phone").style.backgroundImage = css;
       $("lock-screen").style.backgroundImage = css;
     }
-    window.setWp = v => { localStorage.setItem(WP_KEY,v); applyWp(); notify("الإعدادات","تم تغيير الخلفية",false,200); };
+    window.setWp = v => { localStorage.setItem(WP_KEY,v); applyWp(); notify("الإعدادات","تم تغيير الخلفية"); };
     window.setWpUrl = () => { const u=($("wp-url").value||"").trim(); if(u) setWp(u); };
     function applyLang(){ const l=localStorage.getItem(LANG_KEY)||"ar"; document.documentElement.lang=l; document.documentElement.dir=l==="en"?"ltr":"rtl"; $("set-lang").value=l; }
     function applyBrightness(){ const b=Number(localStorage.getItem(BR_KEY)||1); document.documentElement.style.setProperty("--brightness",b); $("brightness-range").value=b; }
@@ -420,7 +441,7 @@
 
     $("arrow-unlock").onclick=()=>{$("arrow-unlock").classList.add("hidden");$("pin-box").classList.remove("hidden");};
     function renderDots(){[...$("pin-dots").children].forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length));}
-    document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{if(pinBuf.length>=4)return;pinBuf+=b.dataset.pin;renderDots();if(pinBuf.length===4){if(pinBuf===getPin()){$("lock-screen").classList.add("hidden");lastIdle=Date.now();pinBuf="";renderDots();}else{pinBuf="";renderDots();notify("القفل","رمز غلط",true,0);}}});
+    document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{if(pinBuf.length>=4)return;pinBuf+=b.dataset.pin;renderDots();if(pinBuf.length===4){if(pinBuf===getPin()){$("lock-screen").classList.add("hidden");lastIdle=Date.now();pinBuf="";renderDots();}else{pinBuf="";renderDots();notify("القفل","رمز غلط",true);}}});
     $("pin-clear").onclick=()=>{pinBuf="";renderDots();};$("pin-back").onclick=()=>{pinBuf=pinBuf.slice(0,-1);renderDots();};
     $("lock-now").onclick=()=>lockPhone();
     $("home-bar").onclick=()=>openApp(me?"home":"auth");
@@ -441,7 +462,7 @@
       if(name==="garage")renderGarage();
       if(name==="chat")setChatTab(chatTab);
       if(name==="tiktok")setTTTab("feed");
-      if(name==="x")loadX();
+      if(name==="x"){setXTab(xTab);loadX();}
       if(name==="haraj")loadHaraj();
       if(name==="robbery")renderRobbery();
       if(name==="absher"&&me)$("absher-name").value=me.name;
@@ -456,7 +477,7 @@
 
     $("auth-submit").onclick=async()=>{
       const phone=norm($("auth-phone").value),name=($("auth-name").value||"").trim(),role=$("auth-role").value;
-      if(!phone||!name)return notify("الهوية","أكمل الاسم ورقم 050",false,0);
+      if(!phone||!name)return notify("الهوية","أكمل الاسم ورقم 050");
       const ex=await getUser(phone);
       me=ex?{...ex,name,role}:{phone,name,role,balance:5000,bag:{},cars:{},following:{},followers:{},dmContacts:{},txHistory:[]};
       await putUser(me);localStorage.setItem(S_KEY,phone);
@@ -465,7 +486,7 @@
     };
     $("pin-yes").onclick=()=>$("pin-setup-form").classList.remove("hidden");
     $("pin-no").onclick=()=>{localStorage.removeItem(PIN_KEY);openApp("home");};
-    $("pin-setup-save").onclick=()=>{const p=($("pin-setup-input").value||"").replace(/\D/g,"");if(p.length!==4)return notify("القفل","أدخل 4 أرقام",false,0);localStorage.setItem(PIN_KEY,p);openApp("home");};
+    $("pin-setup-save").onclick=()=>{const p=($("pin-setup-input").value||"").replace(/\D/g,"");if(p.length!==4)return notify("القفل","أدخل 4 أرقام");localStorage.setItem(PIN_KEY,p);openApp("home");};
 
     window.setChatTab=async t=>{
       chatTab=t;["global","dm","group"].forEach(x=>$("tab-"+x).classList.toggle("ghost",x!==t));
@@ -500,18 +521,18 @@
     function renderRPStore(){$("rpstore-list").innerHTML=RP_ITEMS.map(it=>it.locked?`<div class="list-item"><div class="list-head"><b>${esc(it.name)}</b><button class="sm danger" disabled>مغلق حتى إشعار آخر</button></div></div>`:`<div class="list-item"><div class="list-head"><b>${esc(it.name)} — ${it.price===0?"مجاني":"$"+it.price}</b><button class="sm" onclick="buyRP('${it.id}')">شراء</button></div></div>`).join("");}
     window.buyRP=async id=>{
       const it=RP_ITEMS.find(x=>x.id===id);if(!it||it.locked||!me)return;
-      if(Number(me.balance||0)<it.price)return notify("متجر | RP","رصيدك لا يكفي",false,0);
+      if(Number(me.balance||0)<it.price)return notify("متجر | RP","رصيدك لا يكفي");
       me.balance=Number(me.balance||0)-it.price;
       if(it.type==="car"){me.cars=me.cars||{};me.cars[id]={name:it.name,status:"في الكراج"};}
       else{me.bag=me.bag||{};me.bag[it.name]=(me.bag[it.name]||0)+1;}
-      await putUser(me);renderMe();notify("متجر | RP", it.type==="car"?`أضيفت ${it.name} لسياراتك`:`تمت إضافة ${it.name} إلى الحقيبة`,false,200);
+      await putUser(me);renderMe();notify("متجر | RP", it.type==="car"?`أضيفت ${it.name} لسياراتك`:`تمت إضافة ${it.name} إلى الحقيبة`);
     };
     function renderBag(){const entries=Object.entries(me?.bag||{}).filter(([,c])=>c>0);$("bag-list").innerHTML=entries.map(([k,c])=>`<div class="list-item"><div class="list-head"><b>${esc(k)} ×${c}</b><button class="sm ghost" onclick="useBag('${esc(k)}')">استخدام</button></div></div>`).join("")||`<div class="sub">الحقيبة فارغة</div>`;}
     window.useBag=async k=>{if(!me?.bag?.[k])return;me.bag[k]-=1;await putUser(me);renderBag();};
     function renderGarage(){const entries=Object.entries(me?.cars||{});$("garage-list").innerHTML=entries.map(([,c])=>`<div class="list-item"><div class="list-head"><b>${esc(c.name)}</b><span class="sub">${esc(c.status)}</span></div></div>`).join("")||`<div class="sub">لا توجد سيارات</div>`;}
 
     window.setTTTab=tab=>{$("tt-view-feed").classList.toggle("hidden",tab!=="feed");$("tt-view-profile").classList.toggle("hidden",tab!=="profile");loadTT();};
-    window.saveTTProfile=async()=>{if(!me)return;me.ttName=($("tt-edit-name").value||me.name).trim();me.ttBio=($("tt-edit-bio").value||"").trim();await putUser(me);notify("TikTok","تم حفظ الملف",false,200);};
+    window.saveTTProfile=async()=>{if(!me)return;me.ttName=($("tt-edit-name").value||me.name).trim();me.ttBio=($("tt-edit-bio").value||"").trim();await putUser(me);notify("TikTok","تم حفظ الملف");};
     async function loadTT(){
       const r=await fetch(`${DB}/ntrp_tiktok.json`);const entries=r.ok?Object.entries((await r.json())||{}).reverse():[];
       if(me){$("tt-edit-name").value=me.ttName||me.name;$("tt-edit-bio").value=me.ttBio||"";}
@@ -523,21 +544,33 @@
     window.ttDel=async k=>{await fetch(`${DB}/ntrp_tiktok/${k}.json`,{method:"DELETE"});loadTT();};
     $("tt-form").onsubmit=async e=>{e.preventDefault();if(!me||!simOn())return;const cap=$("tt-cap").value.trim(),vid=$("tt-vid").value.trim();if(!cap||!vid)return;$("tt-cap").value="";$("tt-vid").value="";await fetch(`${DB}/ntrp_tiktok.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.ttName||me.name,phone:me.phone,caption:cap,video:vid,likes:0,ts:Date.now()})});loadTT();};
 
-    window.saveXProfile=async()=>{if(!me)return;me.bio=($("x-edit-bio").value||"").trim();await putUser(me);notify("X","تم حفظ البايو",false,200);loadX();};
+    // X: ملف تعريفي + متابعة
+    window.setXTab=tab=>{xTab=tab;$("x-edit-box").classList.toggle("hidden",tab!=="profile");loadX();};
+    window.saveXProfile=async()=>{if(!me)return;me.bio=($("x-edit-bio").value||"").trim();await putUser(me);$("x-edit-box").classList.add("hidden");notify("X","تم حفظ الملف التعريفي");loadX();};
     async function loadX(){
       const r=await fetch(`${DB}/ntrp_social/x.json`);const entries=r.ok?Object.entries((await r.json())||{}).reverse():[];
       const following=me?.following||{};const followers=me?.followers||{};
-      $("x-prof-name").textContent=`${me?.name||""} — ${me?.bio||""}`;
+      $("x-prof-name").textContent=me?.name||"حسابي";
+      $("x-prof-meta").textContent=`${me?.phone||""} • ${me?.role||""}`;
       $("x-prof-stats").textContent=`${Object.keys(followers).length} متابع • ${Object.keys(following).length} متابَع`;
-      $("x-list").innerHTML=entries.map(([k,p])=>{const reps=p.replies?Object.values(p.replies):[];const isF=!!following[p.phone];return `<div class="list-item"><div class="list-head"><b>@${esc(p.name)}</b>${me&&p.phone!==me.phone?`<button class="sm ${isF?"ghost":""}" onclick="xFollow('${esc(p.phone)}')">${isF?"متابَع":"متابعة"}</button>`:""}</div><div>${esc(p.text)}</div><div class="row"><button class="sm ghost" onclick="xLike('${k}',${Number(p.likes||0)})">♥ ${Number(p.likes||0)}</button><input id="rep-${k}" placeholder="رد..." style="padding:5px 8px;font-size:11px;" /><button class="sm" onclick="xReply('${k}')">رد</button></div>${reps.length?`<div class="reply-box">${reps.map(x=>`<div class="sub"><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`).join("")}</div>`:""}</div>`;}).join("");
+      $("x-prof-bio-view").textContent=me?.bio || "لا يوجد بايو بعد";
+      $("x-edit-bio").value=me?.bio || "";
+      const list = xTab==="profile" ? entries.filter(([,p])=>me&&p.phone===me.phone) : entries;
+      $("x-list").innerHTML=list.map(([k,p])=>{const reps=p.replies?Object.values(p.replies):[];const isF=!!following[p.phone];return `<div class="list-item"><div class="list-head"><b>@${esc(p.name)}</b>${me&&p.phone!==me.phone?`<button class="sm ${isF?"ghost":""}" onclick="xFollow('${esc(p.phone)}')">${isF?"متابَع":"متابعة"}</button>`:""}</div><div>${esc(p.text)}</div><div class="row"><button class="sm ghost" onclick="xLike('${k}',${Number(p.likes||0)})">♥ ${Number(p.likes||0)}</button><input id="rep-${k}" placeholder="رد..." style="padding:5px 8px;font-size:11px;" /><button class="sm" onclick="xReply('${k}')">رد</button></div>${reps.length?`<div class="reply-box">${reps.map(x=>`<div class="sub"><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`).join("")}</div>`:""}</div>`;}).join("")||`<div class="sub">لا توجد تغريدات</div>`;
     }
     window.xLike=async(k,l)=>{await fetch(`${DB}/ntrp_social/x/${k}/likes.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(l+1)});loadX();};
-    window.xFollow=async target=>{if(!me||!target)return;me.following=me.following||{};if(me.following[target]){delete me.following[target];await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"DELETE"});}else{me.following[target]=true;await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:"true"});}await putUser(me);loadX();};
+    window.xFollow=async target=>{
+      if(!me||!target)return;
+      me.following=me.following||{};
+      if(me.following[target]){delete me.following[target];await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"DELETE"});notify("X","تم إلغاء المتابعة");}
+      else{me.following[target]=true;await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:"true"});notify("X","تمت المتابعة");}
+      await putUser(me);loadX();
+    };
     window.xReply=async k=>{if(!simOn())return;const inp=$("rep-"+k);const text=(inp?.value||"").trim();if(!text||!me)return;inp.value="";await fetch(`${DB}/ntrp_social/x/${k}/replies.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,text,ts:Date.now()})});loadX();};
     $("x-form").onsubmit=async e=>{e.preventDefault();if(!me||!simOn())return;const text=$("x-msg").value.trim();if(!text)return;$("x-msg").value="";await fetch(`${DB}/ntrp_social/x.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text,likes:0,ts:Date.now()})});loadX();};
 
     function renderRobbery(){const locked=Date.now()<robUntil;$("robbery-list").innerHTML=ROBBERIES.map(r=>`<div class="list-item"><div class="list-head"><b>${r}</b><button class="sm danger" ${locked?"disabled":""} onclick="sendAlert('${r}')">${locked?"مغلق":"بلاغ"}</button></div></div>`).join("");}
-    window.sendAlert=async place=>{if(!me||Date.now()<robUntil||!simOn())return;const ts=Date.now();await Promise.all([fetch(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place,by:me.name,phone:me.phone,ts})}),fetch(`${DB}/ntrp_rob_lock.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({until:ts+ROB_MS})})]);robUntil=ts+ROB_MS;renderRobbery();notify("السرقة",`${place} — ${me.name}`,true,1200);};
+    window.sendAlert=async place=>{if(!me||Date.now()<robUntil||!simOn())return;const ts=Date.now();await Promise.all([fetch(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place,by:me.name,phone:me.phone,ts})}),fetch(`${DB}/ntrp_rob_lock.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({until:ts+ROB_MS})})]);robUntil=ts+ROB_MS;renderRobbery();notify("السرقة",`${place} — ${me.name}`,true);};
 
     function renderTxHistory(){
       const list=(me?.txHistory||[]).slice().reverse();
@@ -546,10 +579,10 @@
     $("tx-send").onclick=async()=>{
       if(!me)return;
       const to=norm($("tx-to").value), amt=Number($("tx-amt").value||0);
-      if(!to||amt<=0)return notify("alinma pay","أدخل رقم 050 ومبلغ صحيح",false,0);
-      if(Number(me.balance||0)<amt)return notify("alinma pay","رصيدك لا يكفي",false,0);
+      if(!to||amt<=0)return notify("alinma pay","أدخل رقم 050 ومبلغ صحيح");
+      if(Number(me.balance||0)<amt)return notify("alinma pay","رصيدك لا يكفي");
       const tgt=await getUser(to);
-      if(!tgt)return notify("alinma pay","رقم المستلم غير مسجل",false,0);
+      if(!tgt)return notify("alinma pay","رقم المستلم غير مسجل");
       const time=nowTime(), ts=Date.now();
       me.balance=Number(me.balance||0)-amt;
       tgt.balance=Number(tgt.balance||0)+amt;
@@ -562,17 +595,17 @@
       ]);
       $("tx-to").value="";$("tx-amt").value="";
       renderMe();renderTxHistory();
-      notify("alinma pay",`تم تحويل $${amt} إلى ${to}`,false,400);
+      notify("alinma pay",`تم تحويل $${amt} إلى ${to}`);
     };
 
-    $("absher-save").onclick=async()=>{if(!me)return;const n=($("absher-name").value||"").trim();if(!n)return;me.name=n;await putUser(me);renderMe();notify("أبشر","تم تحديث الاسم",false,200);};
+    $("absher-save").onclick=async()=>{if(!me)return;const n=($("absher-name").value||"").trim();if(!n)return;me.name=n;await putUser(me);renderMe();notify("أبشر","تم تحديث الاسم");};
     $("save-settings").onclick=()=>{
       localStorage.setItem(SIM_KEY,$("set-sim").value); updateSimBadge();
       localStorage.setItem(SND_KEY,$("set-sound").value);
       localStorage.setItem(LANG_KEY,$("set-lang").value);
       const p=($("set-pin").value||"").replace(/\D/g,"");
       if(p.length===4)localStorage.setItem(PIN_KEY,p);else if(!p)localStorage.removeItem(PIN_KEY);
-      applyLang();notify("الإعدادات","تم الحفظ",false,200);
+      applyLang();notify("الإعدادات","تم الحفظ");
     };
     $("logout-btn").onclick=()=>{localStorage.removeItem(S_KEY);me=null;openApp("auth");};
     async function loadHaraj(){const r=await fetch(`${DB}/ntrp_haraj.json`);const d=r.ok?Object.values((await r.json())||{}).reverse():[];$("haraj-list").innerHTML=d.map(p=>`<div class="list-item"><div class="list-head"><b>${esc(p.title)}</b><b style="color:#30d158;">${esc(p.price||"سوم")}</b></div><div class="sub">${esc(p.by)}</div></div>`).join("");}
@@ -588,7 +621,7 @@
         fetch(`${DB}/ntrp_rooms/global.json`).then(r=>r.ok?r.json():null).catch(()=>null),
         fetch(`${DB}/ntrp_tx_alerts/${encodeURIComponent(me.phone)}.json`).then(r=>r.ok?r.json():null).catch(()=>null)
       ]);
-      if(u){me=u;renderMe();if(!$("app-bank").classList.contains("hidden"))renderTxHistory();}
+      if(u){me=u;renderMe();if(!$("app-bank").classList.contains("hidden"))renderTxHistory();if(!$("app-x").classList.contains("hidden"))loadX();}
       if(rl?.until)robUntil=Number(rl.until)||0;
 
       const latestAlert = ar ? Object.values(ar).sort((a,b)=>a.ts-b.ts).pop() : null;
@@ -605,25 +638,25 @@
       } else if(simOn()){
         if(latestTx && latestTx.ts > seenTxTs){
           seenTxTs = latestTx.ts;
-          notify("alinma pay", `وصلك تحويل $${latestTx.amt} من ${latestTx.fromName} (${latestTx.fromPhone})`, false, 1200);
+          notify("alinma pay", `وصلك تحويل $${latestTx.amt} من ${latestTx.fromName} (${latestTx.fromPhone})`);
         }
         if(latestAlert && latestAlert.ts > seenAlertTs){
           seenAlertTs = latestAlert.ts;
-          notify("السرقة", `${latestAlert.place} — ${latestAlert.by}`, true, 1200);
+          notify("السرقة", `${latestAlert.place} — ${latestAlert.by}`, true);
         }
         if(latestTweet && latestTweet.ts > seenTweetTs && latestTweet.phone !== me.phone){
           seenTweetTs = latestTweet.ts;
-          notify("X", `${latestTweet.name}: ${latestTweet.text}`, false, 1200);
+          notify("X", `${latestTweet.name}: ${latestTweet.text}`);
         }
         if(latestGlobal && latestGlobal.ts > seenGlobalTs && latestGlobal.phone !== me.phone){
           seenGlobalTs = latestGlobal.ts;
-          notify("الرسائل", `${latestGlobal.name}: ${latestGlobal.text}`, false, 1200);
+          notify("الرسائل", `${latestGlobal.name}: ${latestGlobal.text}`);
         }
       }
 
       if(!$("app-robbery").classList.contains("hidden"))renderRobbery();
       if(!$("app-chat").classList.contains("hidden")&&!$("chat-box").classList.contains("hidden"))loadChat();
-    },3000);
+    },1500);
 
     (async function init(){
       updateSimBadge();applyWp();applyLang();applyBrightness();renderHome();
