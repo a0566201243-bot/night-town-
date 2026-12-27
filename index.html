@@ -45,17 +45,21 @@
     .cam { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2563eb, #090d16 72%); }
 
     .banner { position: absolute; top: 54px; left: 12px; right: 12px; z-index: 75; background: rgba(28, 28, 32, 0.97); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.2); border-radius: 22px; padding: 11px 14px; color: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.85); transition: transform .22s ease, opacity .22s ease; }
-    .banner.alert { border-color: var(--danger); background: rgba(68, 14, 20, 0.98); }
+    .banner.alert { border-color: #f59e0b; background: rgba(74, 56, 18, 0.98); }
     .banner.hide { opacity: 0; transform: translateY(-24px); pointer-events: none; }
-    .banner-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #a1a1aa; font-weight: 700; }
+    .banner-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #fde68a; font-weight: 800; }
 
     .incoming-call { position: absolute; top: 54px; left: 12px; right: 12px; z-index: 82; background: rgba(15, 23, 42, 0.98); border: 1px solid rgba(52, 211, 153, .55); border-radius: 24px; padding: 14px; color: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.92); }
 
-    .lock-screen { position: absolute; inset: 0; z-index: 60; background: var(--wp); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 96px 22px 34px; text-align: center; }
-    .lock-screen::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 0; }
-    .lock-screen > * { position: relative; z-index: 1; }
-    .lock-clock { font-size: 68px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
-    .arrow-unlock { width: 64px; height: 64px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.14); color: #fff; font-size: 26px; cursor: pointer; }
+    /* Lock Screen — NEXA RP Curves + Clean Hierarchy */
+    .lock-screen { position: absolute; inset: 0; z-index: 60; background: var(--wp); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 94px 22px 28px; text-align: center; }
+    .lock-screen::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.36); z-index: 0; }
+    .lock-curves { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: .78; }
+    .lock-screen > :not(.lock-curves) { position: relative; z-index: 2; }
+    .lock-clock { font-size: 64px; font-weight: 800; letter-spacing: -2px; line-height: 1.02; }
+    .lock-bottom-row { width: 100%; max-width: 310px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .lock-circle-btn { width: 52px; height: 52px; border-radius: 999px; border: 1px solid rgba(255,255,255,.26); background: rgba(24,24,28,.75); color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+    .arrow-unlock { width: 64px; height: 64px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.16); color: #fff; font-size: 26px; cursor: pointer; }
     .pin-box { width: 100%; max-width: 280px; }
     .pin-dots { display: flex; gap: 14px; justify-content: center; margin: 12px 0; }
     .pin-dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #fff; }
@@ -99,7 +103,7 @@
 
     .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 12px; margin-top: 12px; padding: 0 4px; }
     .app-btn { position: relative; background: transparent; border: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 500; color: var(--text); }
-    .app-icon { position: relative; width: 62px; height: 62px; border-radius: 15px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.35), inset 0 0 0 0.6px rgba(255,255,255,.22); }
+    .app-icon { position: relative; width: 62px; height: 62px; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 8px 18px rgba(0,0,0,.42), inset 0 0 0 0.8px rgba(255,255,255,.28); }
     .app-icon svg { width: 100%; height: 100%; display: block; }
     .app-badge { position: absolute; top: -6px; left: 4px; min-width: 21px; height: 21px; padding: 0 6px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; z-index: 3; }
     .app-locked { opacity: .42; }
@@ -107,8 +111,8 @@
     .search-pill { margin: auto 0 6px; align-self: center; padding: 7px 18px; border-radius: 999px; background: rgba(120, 120, 128, 0.28); backdrop-filter: blur(20px); font-size: 12px; font-weight: 600; text-align: center; cursor: pointer; border: 0.6px solid var(--border); }
 
     .dock { display: flex; justify-content: center; align-items: center; gap: 22px; padding: 13px 24px; margin: 0 6px 6px; border-radius: 34px; background: rgba(120, 120, 128, 0.24); backdrop-filter: blur(30px); border: 0.6px solid var(--border); z-index: 4; }
-    .dock-app { position: relative; width: 62px; height: 62px; border-radius: 15px; padding: 0; border: none; background: transparent; overflow: visible; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
-    .dock-app svg { width: 62px; height: 62px; border-radius: 15px; display: block; }
+    .dock-app { position: relative; width: 62px; height: 62px; border-radius: 16px; padding: 0; border: none; background: transparent; overflow: visible; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
+    .dock-app svg { width: 62px; height: 62px; border-radius: 16px; display: block; }
     .home-bar { width: 136px; height: 5px; background: currentColor; opacity: .88; border-radius: 999px; margin: 2px auto 4px; cursor: pointer; z-index: 5; }
 
     .dial-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 300px; margin: 12px auto; direction: ltr; }
@@ -137,6 +141,14 @@
     .wa-shell { background: #0b141a; color: #fff; border-radius: 26px; padding: 14px; border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 10px; }
     .wa-search { background: #1f2c34; border-radius: 999px; padding: 9px 14px; font-size: 13px; color: #e2e8f0; border: none; }
     .wa-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11px; text-align: center; }
+
+    /* X / NexTweet Style */
+    .x-shell { background: #090a0d; color: #f4f4f5; }
+    .x-pill-bar { display: flex; gap: 6px; background: rgba(255,255,255,.06); padding: 4px; border-radius: 14px; margin-bottom: 8px; }
+    .x-pill-bar button { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
+    .x-tweet-card { display: flex; flex-direction: column; gap: 7px; padding: 12px; border-radius: 18px; background: #14161c; border: 1px solid rgba(255,255,255,.1); font-size: 13px; }
+    .x-media-img { width: 100%; max-height: 190px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); }
+    .x-actions-bar { display: flex; justify-content: space-between; font-size: 11px; color: #a1a1aa; padding-top: 4px; border-top: 1px solid rgba(255,255,255,.07); }
 
     /* TikTok Shell + Fixed Bars + Real Stage */
     .tt-shell { background: #000; color: #fff; border-radius: 30px; padding: 0 10px 8px; border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 8px; height: 100%; overflow: hidden; }
@@ -172,7 +184,7 @@
     .badge-red { background: #fe2c55; color: #fff; border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 800; }
     .reply-box { display: flex; flex-direction: column; gap: 4px; padding-right: 10px; border-right: 2px solid var(--border); }
     .wp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 6px; }
-    .wp-tile { height: 74px; border-radius: 16px; border: 1px solid var(--border); display: flex; align-items: flex-end; padding: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .wp-tile { height: 78px; border-radius: 16px; border: 1px solid var(--border); display: flex; align-items: flex-end; padding: 8px; font-size: 12px; font-weight: 800; cursor: pointer; background-size: cover; background-position: center; }
     .ios-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(120,120,128,.16); padding: 5px; border-radius: 16px; }
     .warn-box { background: rgba(245, 158, 11, .16); border: 1px solid rgba(245, 158, 11, .45); border-radius: 14px; padding: 10px; font-size: 12px; color: #f59e0b; }
     .hidden { display: none !important; }
@@ -192,7 +204,7 @@
     </div>
 
     <div id="banner" class="banner hide">
-      <div class="banner-top"><span id="banner-app">WhatsApp</span><span id="banner-time">--:-- AM</span></div>
+      <div class="banner-top"><span id="banner-app">NEXA Alert</span><span id="banner-time">--:-- AM</span></div>
       <div style="font-size:13px;font-weight:700;margin-top:3px;" id="banner-text">New message</div>
     </div>
 
@@ -210,12 +222,16 @@
     </div>
 
     <div id="lock-screen" class="lock-screen hidden">
+      <svg class="lock-curves" viewBox="0 0 438 1260" preserveAspectRatio="none">
+        <path d="M-20 840 Q120 620 219 720 T458 610" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2.2"/>
+        <path d="M-20 930 Q140 760 219 880 T458 760" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8"/>
+        <circle cx="219" cy="840" r="96" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.6"/>
+      </svg>
       <div>
-        <div class="sub">Sunday, Dec 27</div>
+        <div class="sub" style="color:#fff;font-weight:700;">السبت • Night Town RP</div>
         <div class="lock-clock" id="lock-clock">--:-- AM</div>
-        <div class="sub" id="lock-user-hint">¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP</div>
+        <div class="sub" id="lock-user-hint" style="color:#e4e4e7;">¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP</div>
       </div>
-      <button id="arrow-unlock" class="arrow-unlock">↑</button>
       <div id="pin-box" class="pin-box hidden">
         <div class="pin-dots" id="pin-dots"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
         <div class="pin-pad">
@@ -224,6 +240,11 @@
           <button class="pin-btn" data-pin="7">7</button><button class="pin-btn" data-pin="8">8</button><button class="pin-btn" data-pin="9">9</button>
           <button class="pin-btn" id="pin-clear" style="font-size:13px;">مسح</button><button class="pin-btn" data-pin="0">0</button><button class="pin-btn" id="pin-back" style="font-size:13px;">⌫</button>
         </div>
+      </div>
+      <div class="lock-bottom-row">
+        <button type="button" class="lock-circle-btn" onclick="notify('Flashlight','تم تشغيل كشاف الجوال')">🔦</button>
+        <button id="arrow-unlock" class="arrow-unlock">↑</button>
+        <button type="button" class="lock-circle-btn" onclick="openApp('tiktok')">📷</button>
       </div>
     </div>
 
@@ -263,7 +284,7 @@
 
       <section id="app-home" class="hidden">
         <div class="row" style="justify-content:space-between;padding:0 6px;">
-          <div class="sub" id="home-user" style="font-size:11px;opacity:.78;">Night Town • $5,000</div>
+          <div class="sub" id="home-user" style="font-size:11px;opacity:.85;">Night Town • $5,000</div>
           <button class="sm ghost" id="lock-now" style="padding:4px 9px;font-size:10px;">قفل</button>
         </div>
         <div class="grid-apps" id="home-grid"></div>
@@ -469,7 +490,6 @@
         <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
       </section>
 
-      <!-- TikTok Modified Section -->
       <section id="app-tiktok" class="tt-shell full-app hidden">
         <div class="tt-top-feed">
           <div class="tt-top-tabs">
@@ -561,18 +581,22 @@
         </div>
       </section>
 
-      <section id="app-x" class="card full-app hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <div class="title">𝕏 / X</div>
-          <div class="row" style="width:auto;"><button class="sm ghost" onclick="setXTab('feed')">الرئيسية</button><button class="sm ghost" onclick="setXTab('profile')">ملفي</button><button class="sm ghost" data-open="home">رجوع</button></div>
+      <section id="app-x" class="card full-app x-shell hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:4px;">
+          <div class="title">𝕏 NexTweet • Night Town</div>
+          <button class="sm ghost" data-open="home">رجوع</button>
         </div>
-        <div class="sub" style="margin-bottom:6px;">⏱️ يتم حذف التغريدات تلقائياً بعد 15 ساعة</div>
+        <div class="x-pill-bar">
+          <button type="button" id="x-btn-feed" onclick="setXTab('feed')">الخط الزمني</button>
+          <button type="button" class="ghost" id="x-btn-profile" onclick="setXTab('profile')">ملفي</button>
+        </div>
+        <div class="sub" style="margin-bottom:4px;">⏱️ يتم حذف التغريدات تلقائياً بعد 15 ساعة</div>
         <div id="x-peer-card" class="list-item hidden" style="margin-bottom:8px;border-color:#93c5fd;">
           <div class="list-head"><div class="row"><div class="ava" id="x-peer-ava">X</div><div><b id="x-peer-name"></b><div class="sub" id="x-peer-meta"></div><div class="sub" id="x-peer-stats"></div></div></div><div class="row" style="width:auto;"><button class="sm" id="x-peer-follow" onclick="togglePeerFollow()"></button><button class="sm ghost" onclick="closePeerProfile()">إغلاق</button></div></div>
           <div id="x-peer-bio" class="sub"></div>
           <div id="x-peer-tweets" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;"></div>
         </div>
-        <div id="x-profile-card" class="list-item" style="margin-bottom:8px;">
+        <div id="x-profile-card" class="list-item" style="margin-bottom:6px;">
           <div class="list-head"><div class="row"><div class="ava" id="x-prof-ava">X</div><div><b id="x-prof-name">حسابي</b><div class="sub" id="x-prof-meta">050 • مواطن</div><div class="sub" id="x-prof-stats">0 متابع • 0 متابَع</div></div></div><button class="sm ghost" onclick="setXTab('profile')">تعديل</button></div>
           <div id="x-prof-bio-view" class="sub"></div>
           <div id="x-edit-box" class="hidden" style="margin-top:6px;">
@@ -580,7 +604,10 @@
             <div class="row"><input type="file" accept="image/*" id="x-photo-file" style="padding:5px;font-size:11px;" /><button class="sm" onclick="saveXProfile()">حفظ الملف التعريفي</button></div>
           </div>
         </div>
-        <form id="x-form" class="row" style="margin-bottom:8px;"><input id="x-msg" placeholder="وش في بالك؟" required /><button type="submit" style="width:76px;background:#111827;border:1px solid #4b5563;">نشر</button></form>
+        <form id="x-form" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;">
+          <div class="row"><input id="x-msg" placeholder="وش في بالك في نايت تاون؟" required /><button type="submit" style="width:76px;background:#1d9bf0;">نشر</button></div>
+          <div class="row"><input id="x-img-url" placeholder="رابط صورة مرفقة (اختياري)" /><input type="file" accept="image/*" id="x-img-file" style="padding:5px;font-size:11px;" /></div>
+        </form>
         <div id="x-list" style="display:flex;flex-direction:column;gap:8px;"></div>
         <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
       </section>
@@ -612,7 +639,7 @@
 
       <section id="app-settings" class="card full-app hidden">
         <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title">⚙️ إعدادات iPhone 18 Pro Max</div><button class="sm ghost" data-open="home">رجوع</button></div>
-        <label>الخلفيات (سوداء / بيضاء فقط)</label><div class="wp-grid" id="wp-gallery"></div>
+        <label>الخلفيات الرسومية والأساسية</label><div class="wp-grid" id="wp-gallery"></div>
         <label>الإضاءة</label><input id="brightness-range" type="range" min="0.35" max="1.15" step="0.05" value="1" />
         <label>اللغة والاتجاه</label><select id="set-lang"><option value="ar">العربية (RTL)</option><option value="en">English (LTR)</option></select>
         <div class="list-item" style="margin-top:10px;">
@@ -657,12 +684,18 @@
     const norm = r => { const d = String(r||"").replace(/\D/g,""); return !d ? "" : d.startsWith("050") ? d : "050"+d.slice(-7); };
     const nowTime = () => new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hour12:true});
 
-    const WALLPAPERS = [{ id:"black", name:"خلفية سوداء", css:"#000000", light:false }, { id:"white", name:"خلفية بيضاء", css:"#ffffff", light:true }];
+    const svgWpUri = svg => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    const WALLPAPERS = [
+      { id:"black", name:"أسود نقي", css:"#000000", light:false },
+      { id:"white", name:"أبيض نقي", css:"#ffffff", light:true },
+      { id:"curves", name:"خطوط نيون", css:`#070912 ${svgWpUri('<svg xmlns="http://www.w3.org/2000/svg" width="438" height="1260"><rect width="438" height="1260" fill="#070912"/><path d="M-20 790 Q120 560 220 690 T460 560" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="3"/><path d="M-20 920 Q150 740 240 870 T460 720" fill="none" stroke="#a855f7" stroke-opacity="0.45" stroke-width="2.5"/></svg>')}`, light:false },
+      { id:"snow", name:"ثلج ليل RP", css:`#0f172a ${svgWpUri('<svg xmlns="http://www.w3.org/2000/svg" width="438" height="1260"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="65%" stop-color="#334155"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient></defs><rect width="438" height="1260" fill="url(#g)"/><circle cx="90" cy="240" r="3" fill="#fff" opacity=".8"/><circle cx="320" cy="310" r="4" fill="#fff" opacity=".7"/><circle cx="190" cy="440" r="2.5" fill="#fff" opacity=".8"/></svg>')}`, light:false }
+    ];
     const SVG_ICONS = {
-      military: `<svg viewBox="0 0 100 100"><defs><linearGradient id="gMil" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gMil)"/><path fill="#fff" d="M50 20l24 10v18c0 17-10 28-24 33-14-5-24-16-24-33V30l24-10z"/></svg>`,
-      jobs: `<svg viewBox="0 0 100 100"><defs><linearGradient id="gJb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gJb)"/><rect x="24" y="40" width="52" height="34" rx="7" fill="#fff"/></svg>`,
+      military: `<svg viewBox="0 0 100 100"><defs><linearGradient id="gMil" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gMil)"/><circle cx="50" cy="50" r="34" fill="rgba(255,255,255,0.08)"/><path fill="#fff" d="M50 20l24 10v18c0 17-10 28-24 33-14-5-24-16-24-33V30l24-10z"/></svg>`,
+      jobs: `<svg viewBox="0 0 100 100"><defs><linearGradient id="gJb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gJb)"/><rect x="24" y="40" width="52" height="34" rx="7" fill="#fff"/></svg>`,
       phone: `<svg viewBox="0 0 100 100"><defs><linearGradient id="gPh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gPh)"/><path fill="#fff" d="M36 25c2 0 4 1 5 3l4 9c1 2 0 5-2 6l-4 3c3 6 8 11 14 14l3-4c2-2 4-3 6-2l9 4c2 1 3 3 3 5v7c0 3-3 6-6 6-25 0-44-19-44-44 0-3 3-6 6-6h6z"/></svg>`,
-      x: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09090b"/><path fill="none" stroke="#e4e4e7" stroke-width="3.2" d="M23 21h15l15 21 18-21h6L56 45l23 34H64L48 56 28 79h-6l23-26z"/></svg>`,
+      x: `<svg viewBox="0 0 100 100"><defs><linearGradient id="gX" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18181b"/><stop offset="100%" stop-color="#09090b"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gX)"/><path fill="none" stroke="#fff" stroke-width="4" d="M23 21h15l15 21 18-21h6L56 45l23 34H64L48 56 28 79h-6l23-26z"/></svg>`,
       tiktok: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09090b"/><path fill="#25f4ee" d="M58 22h8c1 7 5 12 12 13v8c-5 0-9-2-12-4v22c0 11-9 19-20 19s-19-8-19-19 8-19 19-19v9c-6 0-10 4-10 10s4 10 10 10 11-4 11-11V22z" transform="translate(-2,-2)"/><path fill="#fe2c55" d="M58 22h8c1 7 5 12 12 13v8c-5 0-9-2-12-4v22c0 11-9 19-20 19s-19-8-19-19 8-19 19-19v9c-6 0-10 4-10 10s4 10 10 10 11-4 11-11V22z" transform="translate(2,2)"/><path fill="#fff" d="M58 22h8c1 7 5 12 12 13v8c-5 0-9-2-12-4v22c0 11-9 19-20 19s-19-8-19-19 8-19 19-19v9c-6 0-10 4-10 10s4 10 10 10 11-4 11-11V22z"/></svg>`,
       haraj: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0284c7"/><text x="50" y="58" text-anchor="middle" fill="#fff" font-size="25" font-weight="900">حراج</text></svg>`,
       bank: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0d9488"/><rect x="36" y="20" width="28" height="60" rx="7" fill="#fff"/></svg>`,
@@ -717,7 +750,7 @@
     window.setNotifStyle=v=>{localStorage.setItem(NSTYLE_KEY,v);$("set-notif-style").textContent=v;notify("Settings",`Notifications: ${v}`);};
     window.resetInstalledApps=()=>{saveInst(new Set(DEFAULT_INSTALLED));notify("Settings","تمت استعادة التطبيقات");};
     window.clearLocalAlerts=()=>{if(me)patchUser(me.phone,{waDataAlerts:[]});saveSmartInbox([]);notify("Settings","تم مسح التنبيهات");};
-    function renderWallpaperGallery(){const cur=localStorage.getItem(WP_KEY)||"black";$("wp-gallery").innerHTML=WALLPAPERS.map(w=>`<div class="wp-tile" style="background:${w.css};color:${w.light?"#09090b":"#ffffff"};outline:${cur===w.id?"2px solid #0a84ff":"none"};" onclick="setWp('${w.id}')">${w.name}</div>`).join("");}
+    function renderWallpaperGallery(){const cur=localStorage.getItem(WP_KEY)||"curves";$("wp-gallery").innerHTML=WALLPAPERS.map(w=>`<div class="wp-tile" style="background:${w.css};color:${w.light?"#09090b":"#ffffff"};outline:${cur===w.id?"2px solid #0a84ff":"none"};" onclick="setWp('${w.id}')">${w.name}</div>`).join("");}
     function setAva(el,url,fallback){if(!el)return;el.innerHTML=url?`<img src="${esc(url)}" alt="" onerror="this.remove()"/>`:esc((fallback||"F").slice(0,2));}
     function readFileAsDataUrl(input,cb){const f=input?.files?.[0];if(!f)return cb("");const r=new FileReader();r.onload=()=>cb(String(r.result||""));r.readAsDataURL(f);}
     const getPin=()=>localStorage.getItem(PIN_KEY)||"";
@@ -725,7 +758,7 @@
     ["pointerdown","keydown","touchstart","mousemove"].forEach(ev=>document.addEventListener(ev,()=>{lastIdle=Date.now();},{passive:true}));
     function tick(){const t=nowTime();$("clock").textContent=t;$("lock-clock").textContent=t;const rem=Math.max(0,robUntil-Date.now());$("rob-lock-status").textContent=rem>0?`🔒 مغلق — باقي ${String(Math.floor(rem/60000)).padStart(2,"0")}:${String(Math.floor((rem%60000)/1000)).padStart(2,"0")}`:"متاح للسرقة (مواطن ومجرم فقط)";if(me&&getPin()&&$("lock-screen").classList.contains("hidden")&&Date.now()-lastIdle>=10000)lockPhone();if(!$("app-jobs").classList.contains("hidden")&&!$("job-view-taxi").classList.contains("hidden"))loadTaxiRides();}
     setInterval(tick,1500);tick();
-    function applyWp(){const id=localStorage.getItem(WP_KEY)||"black";const wp=WALLPAPERS.find(w=>w.id===id)||WALLPAPERS[0];document.querySelector(".phone").style.background=wp.css;document.querySelector(".phone").classList.toggle("light-theme",wp.light);$("lock-screen").style.background=wp.css;}
+    function applyWp(){const id=localStorage.getItem(WP_KEY)||"curves";const wp=WALLPAPERS.find(w=>w.id===id)||WALLPAPERS[2];document.querySelector(".phone").style.background=wp.css;document.querySelector(".phone").classList.toggle("light-theme",wp.light);$("lock-screen").style.background=wp.css;}
     window.setWp=id=>{localStorage.setItem(WP_KEY,id);applyWp();renderWallpaperGallery();notify("Settings","تم تغيير الخلفية");};
     function applyLang(){const l=localStorage.getItem(LANG_KEY)||"ar";document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";$("set-lang").value=l;}
     function applyBrightness(){const b=Number(localStorage.getItem(BR_KEY)||1);document.documentElement.style.setProperty("--brightness",b);$("brightness-range").value=b;}
@@ -879,15 +912,17 @@
     window.ttDel=async k=>{await fetch(`${DB}/ntrp_tiktok/${k}.json`,{method:"DELETE"});loadTT();};
     $("tt-form").onsubmit=async e=>{e.preventDefault();if(!me||!simOn())return;const cap=$("tt-cap").value.trim();if(!cap)return;const f=$("tt-vid-file").files?.[0];let vid=($("tt-vid").value||"").trim();if(f)vid=f.size>4*1024*1024?URL.createObjectURL(f):await new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result||""));r.readAsDataURL(f);});$("tt-cap").value="";$("tt-vid").value="";$("tt-vid-file").value="";await fetch(`${DB}/ntrp_tiktok.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.ttName||me.name,phone:me.phone,caption:cap,video:vid,likes:0,theme:"#22d3ee",ts:Date.now()})});loadTT();};
 
-    window.setXTab=tab=>{xTab=tab;$("x-edit-box").classList.toggle("hidden",tab!=="profile");loadX();};
+    /* X / NexTweet Functions */
+    window.setXTab=tab=>{xTab=tab;$("x-edit-box").classList.toggle("hidden",tab!=="profile");$("x-btn-feed").classList.toggle("ghost",tab!=="feed");$("x-btn-profile").classList.toggle("ghost",tab!=="profile");loadX();};
     window.closePeerProfile=()=>{peerPhone="";$("x-peer-card").classList.add("hidden");};
     window.openPeerProfile=async phone=>{if(!phone)return;peerPhone=phone;const[u,xr]=await Promise.all([getUser(phone),fetch(`${DB}/ntrp_social/x.json`)]);const now=Date.now();const allTweets=xr.ok?Object.values((await xr.json())||{}).filter(p=>p.phone===phone&&(now-Number(p.ts||0))<X_TTL_MS).reverse():[];$("x-peer-card").classList.remove("hidden");$("x-peer-name").textContent=u?.name||phone;$("x-peer-meta").textContent=`${phone} • ${u?.role||"مواطن"}`;$("x-peer-stats").textContent=`${Object.keys(u?.followers||{}).length} متابع • ${Object.keys(u?.following||{}).length} متابَع`;$("x-peer-bio").textContent=u?.bio||"";setAva($("x-peer-ava"),u?.xAvatar,u?.name||phone);$("x-peer-follow").textContent=me?.following?.[phone]?"متابَع":"متابعة";$("x-peer-tweets").innerHTML=allTweets.map(t=>`<div class="sub">${esc(t.text)}</div>`).join("");};
     window.togglePeerFollow=async()=>{if(!peerPhone)return;await xFollow(peerPhone);openPeerProfile(peerPhone);};
     window.saveXProfile=()=>readFileAsDataUrl($("x-photo-file"),async fileUrl=>{if(!me)return;const bio=($("x-edit-bio").value||"").trim(),url=fileUrl||($("x-photo-url").value||"").trim();const patch={bio};if(url)patch.xAvatar=url;Object.assign(me,patch);await patchUser(me.phone,patch);$("x-edit-box").classList.add("hidden");loadX();});
-    async function loadX(){const r=await fetch(`${DB}/ntrp_social/x.json`);const entries=r.ok?Object.entries((await r.json())||{}).reverse():[];const following=me?.following||{},followers=me?.followers||{};$("x-prof-name").textContent=me?.name||"حسابي";$("x-prof-meta").textContent=`${me?.phone||""} • ${me?.role||""}`;$("x-prof-stats").textContent=`${Object.keys(followers).length} متابع • ${Object.keys(following).length} متابَع`;$("x-prof-bio-view").textContent=me?.bio||"";setAva($("x-prof-ava"),me?.xAvatar,me?.name||"X");const list=xTab==="profile"?entries.filter(([,p])=>me&&p.phone===me.phone):entries;$("x-list").innerHTML=list.map(([k,p])=>{const reps=p.replies?Object.values(p.replies):[];const isF=!!following[p.phone];return `<div class="list-item"><div class="list-head"><button class="link-name" onclick="openPeerProfile('${esc(p.phone)}')">@${esc(p.name)}</button>${me&&p.phone!==me.phone?`<button class="sm ${isF?"ghost":""}" onclick="xFollow('${esc(p.phone)}')">${isF?"متابَع":"متابعة"}</button>`:""}</div><div>${esc(p.text)}</div><form class="row" onsubmit="event.preventDefault();xReply('${k}');"><input id="rep-${k}" placeholder="رد..." style="padding:6px 9px;font-size:12px;" /><button type="submit" class="sm">رد</button></form>${reps.length?`<div class="reply-box">${reps.map(x=>`<div class="sub"><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`).join("")}</div>`:""}</div>`;}).join("");}
+    async function loadX(){const r=await fetch(`${DB}/ntrp_social/x.json`);const now=Date.now();const entries=r.ok?Object.entries((await r.json())||{}).filter(([,p])=>(now-Number(p.ts||0))<X_TTL_MS).reverse():[];const following=me?.following||{},followers=me?.followers||{};$("x-prof-name").textContent=me?.name||"حسابي";$("x-prof-meta").textContent=`${me?.phone||""} • ${me?.role||""}`;$("x-prof-stats").textContent=`${Object.keys(followers).length} متابع • ${Object.keys(following).length} متابَع`;$("x-prof-bio-view").textContent=me?.bio||"";setAva($("x-prof-ava"),me?.xAvatar,me?.name||"X");const list=xTab==="profile"?entries.filter(([,p])=>me&&p.phone===me.phone):entries;$("x-list").innerHTML=list.map(([k,p])=>{const reps=p.replies?Object.values(p.replies):[];const isF=!!following[p.phone];const likes=Number(p.likes||0);return `<div class="x-tweet-card"><div class="list-head"><button class="link-name" onclick="openPeerProfile('${esc(p.phone)}')">@${esc(p.name)}</button>${me&&p.phone!==me.phone?`<button class="sm ${isF?"ghost":""}" onclick="xFollow('${esc(p.phone)}')">${isF?"متابَع":"متابعة"}</button>`:`<span class="sub">${esc(p.time||"")}</span>`}</div><div>${esc(p.text)}</div>${p.img?`<img class="x-media-img" src="${esc(p.img)}" alt=""/>`:""}<div class="x-actions-bar"><span style="cursor:pointer;" onclick="xLike('${k}',${likes})">♥ ${likes}</span><span>💬 ${reps.length}</span><span>↻ ${Number(p.reposts||0)}</span></div><form class="row" onsubmit="event.preventDefault();xReply('${k}');"><input id="rep-${k}" placeholder="رد..." style="padding:6px 9px;font-size:12px;" /><button type="submit" class="sm">رد</button></form>${reps.length?`<div class="reply-box">${reps.map(x=>`<div class="sub"><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`).join("")}</div>`:""}</div>`;}).join("");}
+    window.xLike=async(k,l)=>{await fetch(`${DB}/ntrp_social/x/${k}/likes.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(l+1)});loadX();};
     window.xFollow=async target=>{if(!me||!target)return;me.following={...(me.following||{})};if(me.following[target]){delete me.following[target];await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"DELETE"});}else{me.following[target]=true;await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:"true"});}await patchUser(me.phone,{following:me.following});loadX();};
     window.xReply=async k=>{const inp=$("rep-"+k);const text=(inp?.value||"").trim();if(!text||!me)return;inp.value="";await fetch(`${DB}/ntrp_social/x/${k}/replies.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,text,ts:Date.now()})});loadX();};
-    $("x-form").onsubmit=async e=>{e.preventDefault();const text=$("x-msg").value.trim();if(!text||!me)return;$("x-msg").value="";await fetch(`${DB}/ntrp_social/x.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text,likes:0,ts:Date.now()})});loadX();};
+    $("x-form").onsubmit=async e=>{e.preventDefault();const text=$("x-msg").value.trim();if(!text||!me)return;const f=$("x-img-file").files?.[0];let img=($("x-img-url").value||"").trim();if(f)img=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result||""));r.readAsDataURL(f);});$("x-msg").value="";$("x-img-url").value="";$("x-img-file").value="";await fetch(`${DB}/ntrp_social/x.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text,img,likes:0,reposts:0,time:nowTime(),ts:Date.now()})});loadX();};
 
     function renderRobbery(){const locked=Date.now()<robUntil,ok=me&&(me.role==="مواطن"||me.role==="إجرامي");$("robbery-list").innerHTML=ROBBERIES.map(r=>`<div class="list-item"><div class="list-head"><b>${r} | بلاغ</b><button class="sm danger" ${(locked||!ok)?"disabled":""} onclick="sendAlert('${r}')">${!ok?"مواطن/مجرم فقط":(locked?"مغلق":"بلاغ")}</button></div></div><div class="rob-gap"></div>`).join("");}
     window.sendAlert=async place=>{if(!me||!(me.role==="مواطن"||me.role==="إجرامي")||Date.now()<robUntil||!simOn())return;const ts=Date.now();await Promise.all([fetch(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place,by:me.name,phone:me.phone,robStatus:"pending",ts})}),fetch(`${DB}/ntrp_rob_lock.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({until:ts+ROB_MS})})]);robUntil=ts+ROB_MS;renderRobbery();notify("السرقة",`${place} — ${me.name}`,true);};
