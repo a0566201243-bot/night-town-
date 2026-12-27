@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg-app: #000000;
-      --card-bg: #1c1c1e;
-      --card-bg-2: #2c2c2e;
+      --card-bg: #16161a;
+      --card-bg-2: #222228;
       --text: #ffffff;
       --muted: rgba(255,255,255,.68);
       --blue: #0a84ff;
@@ -20,206 +20,213 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; min-height: 100dvh;
-      background: radial-gradient(circle at 50% 10%, #162238 0%, #050811 75%);
+      background: radial-gradient(circle at 50% 0%, #172033 0%, #05070d 72%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Tahoma, sans-serif;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
-      padding: 10px 8px; gap: 10px;
+      padding: 8px 6px; gap: 8px;
     }
 
-    /* Outer Titanium iPhone Frame */
+    /* Tall, slim iPhone Chassis */
     .iphone-chassis {
       position: relative;
-      width: 100%; max-width: 416px; height: min(868px, 91dvh);
-      border-radius: 56px; padding: 11px;
-      background: linear-gradient(145deg, #e4e4e7 0%, #71717a 25%, #27272a 55%, #d4d4d8 85%, #52525b 100%);
-      box-shadow: 0 30px 90px rgba(0,0,0,.92), inset 0 0 2px rgba(255,255,255,.9);
+      width: 100%; max-width: 390px; height: min(920px, 95dvh);
+      border-radius: 54px; padding: 10px;
+      background: linear-gradient(145deg, #d4d4d8 0%, #52525b 30%, #18181b 60%, #a1a1aa 88%, #3f3f46 100%);
+      box-shadow: 0 32px 95px rgba(0,0,0,.95), inset 0 0 2px rgba(255,255,255,.75);
       display: flex; flex-direction: column;
     }
-    /* Side Buttons */
     .iphone-chassis::before {
-      content: ""; position: absolute; left: -4px; top: 135px; width: 4px; height: 34px;
+      content: ""; position: absolute; left: -3.5px; top: 148px; width: 3.5px; height: 32px;
       border-radius: 4px 0 0 4px; background: #a1a1aa;
       box-shadow: 0 54px 0 #71717a, 0 112px 0 #71717a;
     }
     .iphone-chassis::after {
-      content: ""; position: absolute; right: -4px; top: 195px; width: 4px; height: 78px;
+      content: ""; position: absolute; right: -3.5px; top: 215px; width: 3.5px; height: 82px;
       border-radius: 0 4px 4px 0; background: #a1a1aa;
     }
 
-    /* Inner OLED Display */
     .phone {
       position: relative; flex: 1; width: 100%; height: 100%;
-      border-radius: 46px; overflow: hidden;
-      background: #060913;
-      box-shadow: inset 0 0 0 3px #000000;
+      border-radius: 44px; overflow: hidden;
+      background: #050811;
+      box-shadow: inset 0 0 0 2.5px #000;
       display: flex; flex-direction: column;
       filter: brightness(var(--brightness));
     }
     .phone.in-app .dock,
     .phone.in-app > .home-bar { display: none !important; }
 
-    /* Real iOS Blue Glass Wave Wallpaper */
     .ios-wallpaper {
       background:
-        radial-gradient(circle at 78% 26%, rgba(56, 189, 248, 0.92) 0%, rgba(14, 116, 144, 0.45) 38%, transparent 66%),
-        radial-gradient(circle at 22% 72%, rgba(125, 211, 252, 0.95) 0%, rgba(2, 132, 199, 0.55) 42%, transparent 72%),
-        radial-gradient(circle at 80% 82%, rgba(3, 105, 161, 0.9) 0%, transparent 58%),
-        linear-gradient(160deg, #075985 0%, #0284c7 45%, #38bdf8 100%);
+        radial-gradient(circle at 80% 24%, rgba(56, 189, 248, 0.9) 0%, rgba(14, 116, 144, 0.42) 38%, transparent 66%),
+        radial-gradient(circle at 20% 74%, rgba(125, 211, 252, 0.92) 0%, rgba(2, 132, 199, 0.52) 42%, transparent 72%),
+        linear-gradient(165deg, #075985 0%, #0284c7 48%, #38bdf8 100%);
     }
 
-    /* Top Status Bar + Dynamic Island */
+    /* Status + Dynamic Island */
     .status-ios {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 24px 8px; font-size: 13.5px; font-weight: 700;
+      padding: 14px 22px 8px; font-size: 13px; font-weight: 700;
       position: relative; z-index: 65; direction: ltr;
     }
-    .status-right { display: flex; align-items: center; gap: 6px; }
+    .status-right { display: flex; align-items: center; gap: 5px; }
     .signal-bars { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 10px; }
-    .signal-bars i { width: 2.5px; background: #fff; border-radius: 1px; display: block; }
+    .signal-bars i { width: 2.4px; background: #fff; border-radius: 1px; display: block; }
     .signal-bars i:nth-child(1) { height: 4px; }
     .signal-bars i:nth-child(2) { height: 6px; }
     .signal-bars i:nth-child(3) { height: 8px; }
     .signal-bars i:nth-child(4) { height: 10px; }
-    .bat-shell { width: 23px; height: 11px; border: 1.3px solid rgba(255,255,255,.85); border-radius: 3.5px; padding: 1.5px; position: relative; display: flex; align-items: center; }
-    .bat-shell::after { content: ""; position: absolute; right: -3px; width: 1.8px; height: 4.5px; background: rgba(255,255,255,.85); border-radius: 0 1px 1px 0; }
+    .bat-shell { width: 22px; height: 11px; border: 1.3px solid rgba(255,255,255,.85); border-radius: 3.5px; padding: 1.5px; position: relative; display: flex; align-items: center; }
+    .bat-shell::after { content: ""; position: absolute; right: -3px; width: 1.7px; height: 4.5px; background: rgba(255,255,255,.85); border-radius: 0 1px 1px 0; }
     .bat-fill { width: 84%; height: 100%; background: #fff; border-radius: 1.5px; }
 
     .island {
       position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
-      width: 118px; height: 32px; background: #000; border-radius: 999px;
+      width: 114px; height: 30px; background: #000; border-radius: 999px;
       display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
-      z-index: 70; cursor: pointer; transition: all .26s cubic-bezier(.22,1,.36,1);
+      z-index: 70; cursor: pointer; transition: all .24s cubic-bezier(.22,1,.36,1);
     }
-    .island.expanded { width: 310px; height: 54px; border-radius: 26px; }
-    .island-txt { font-size: 11px; font-weight: 700; color: #30d158; display: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+    .island.expanded { width: 300px; height: 52px; border-radius: 25px; }
+    .island-txt { font-size: 11px; font-weight: 700; color: #30d158; display: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 215px; }
     .island.expanded .island-txt { display: block; }
-    .cam-lens { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2563eb, #090d16 70%); margin-left: auto; }
+    .cam-lens { width: 9.5px; height: 9.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2563eb, #090d16 70%); margin-left: auto; }
 
-    /* Real iOS Lock Screen */
+    /* Lock Screen */
     .lock-screen {
       position: absolute; inset: 0; z-index: 60;
       display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-      padding: 66px 22px 14px; text-align: center;
-      transition: transform .32s cubic-bezier(.22,1,.36,1), opacity .26s ease;
+      padding: 68px 20px 14px; text-align: center;
+      transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .25s ease;
       touch-action: none;
     }
     .lock-screen.unlocked { transform: translateY(-100%); opacity: 0; pointer-events: none; }
-    .lock-wave-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .lock-top-meta { position: relative; z-index: 2; margin-top: 6px; }
-    .lock-date { font-size: 16px; font-weight: 600; color: rgba(255,255,255,.94); text-shadow: 0 2px 10px rgba(0,0,0,.22); }
-    .lock-time { font-size: 80px; font-weight: 700; letter-spacing: -2px; line-height: 1.02; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,.24); }
+    .lock-time { font-size: 82px; font-weight: 700; letter-spacing: -2px; line-height: 1.02; color: #fff; }
     .lock-notifs { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; gap: 7px; text-align: right; }
-    .lock-notif-pill { background: rgba(28, 28, 30, 0.56); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.22); border-radius: 18px; padding: 9px 12px; font-size: 12px; }
+    .lock-notif-pill { background: rgba(28, 28, 30, 0.58); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.22); border-radius: 18px; padding: 9px 12px; font-size: 12px; }
     .lock-bottom { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .lock-actions { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; }
-    .lock-round-btn { width: 46px; height: 46px; border-radius: 999px; border: none; background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(14px); color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .lock-swipe-label { font-size: 12px; font-weight: 700; color: rgba(255,255,255,.95); text-shadow: 0 1px 6px rgba(0,0,0,.35); cursor: pointer; }
-    .home-indicator { width: 132px; height: 5px; border-radius: 999px; background: #fff; opacity: .95; cursor: pointer; }
+    .lock-actions { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; }
+    .lock-round-btn { width: 46px; height: 46px; border-radius: 999px; border: none; background: rgba(15, 23, 42, 0.45); color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .home-indicator { width: 132px; height: 5px; border-radius: 999px; background: #fff; opacity: .94; cursor: pointer; }
 
-    /* PIN Pad on Lock Screen */
-    .pin-wrap { position: relative; z-index: 3; width: 100%; max-width: 264px; }
+    .pin-wrap { position: relative; z-index: 3; width: 100%; max-width: 260px; }
     .pin-dots { display: flex; justify-content: center; gap: 14px; margin: 10px 0 14px; }
     .pin-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.8px solid #fff; }
     .pin-dot.on { background: #fff; }
-    .pin-grid { display: grid; grid-template-columns: repeat(3, 64px); gap: 11px; justify-content: center; direction: ltr; }
-    .pin-key { width: 64px; height: 64px; border-radius: 999px; border: none; background: rgba(255,255,255,.22); backdrop-filter: blur(12px); color: #fff; font-size: 24px; font-weight: 500; cursor: pointer; }
+    .pin-grid { display: grid; grid-template-columns: repeat(3, 62px); gap: 11px; justify-content: center; direction: ltr; }
+    .pin-key { width: 62px; height: 62px; border-radius: 999px; border: none; background: rgba(255,255,255,.22); color: #fff; font-size: 23px; cursor: pointer; }
 
-    /* Banner Notification */
-    .banner { position: absolute; top: 50px; left: 12px; right: 12px; z-index: 82; background: rgba(28, 28, 30, 0.95); backdrop-filter: blur(22px); border: 1px solid rgba(255,255,255,.2); border-radius: 20px; padding: 10px 14px; color: #fff; box-shadow: 0 14px 36px rgba(0,0,0,.75); transition: all .22s ease; }
+    .banner { position: absolute; top: 48px; left: 10px; right: 10px; z-index: 82; background: rgba(24, 24, 28, 0.96); backdrop-filter: blur(22px); border: 1px solid rgba(255,255,255,.2); border-radius: 20px; padding: 10px 13px; color: #fff; box-shadow: 0 14px 36px rgba(0,0,0,.78); transition: all .2s ease; }
     .banner.hide { opacity: 0; transform: translateY(-20px); pointer-events: none; }
 
-    /* Home Screen & Real iOS Widgets */
     .screens { position: relative; flex: 1; overflow: hidden; display: flex; flex-direction: column; z-index: 5; }
-    #app-home { flex: 1; overflow-y: auto; padding: 6px 14px 4px; display: flex; flex-direction: column; gap: 14px; }
-    .widgets-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 2px; }
-    .ios-widget { border-radius: 22px; padding: 11px 12px; height: 142px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
-    .widget-weather { background: linear-gradient(180deg, #1d63b8 0%, #4895ef 100%); color: #fff; text-align: right; }
+    #app-home { flex: 1; overflow-y: auto; padding: 6px 12px 4px; display: flex; flex-direction: column; gap: 14px; }
+    .widgets-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .ios-widget { border-radius: 22px; padding: 11px 12px; height: 140px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+    .widget-weather { background: linear-gradient(180deg, #1d63b8 0%, #4895ef 100%); color: #fff; }
     .widget-cal { background: #f8fafc; color: #0f172a; text-align: center; padding: 9px 8px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; font-size: 9px; font-weight: 700; margin-top: 4px; }
     .cal-today { background: #ef4444; color: #fff; border-radius: 999px; }
 
-    .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 10px; }
+    .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; }
     .app-btn { position: relative; background: transparent; border: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; color: #fff; font-size: 11px; font-weight: 500; cursor: pointer; }
-    .app-icon { width: 58px; height: 58px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.42); display: flex; align-items: center; justify-content: center; }
+    .app-icon { width: 56px; height: 56px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.42); }
     .app-icon svg { width: 100%; height: 100%; display: block; }
-    .app-badge { position: absolute; top: -5px; left: 4px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; z-index: 3; }
+    .search-pill { margin: auto auto 4px; padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 11px; font-weight: 600; cursor: pointer; }
 
-    .search-pill { margin: auto auto 4px; padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,.18); backdrop-filter: blur(16px); font-size: 11px; font-weight: 600; color: #fff; cursor: pointer; }
-
-    /* Real 4-Icon iOS Dock */
     .dock {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-      margin: 0 12px 6px; padding: 11px 14px; border-radius: 30px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      margin: 0 10px 6px; padding: 10px 12px; border-radius: 28px;
       background: rgba(255, 255, 255, 0.22); backdrop-filter: blur(26px);
       border: 0.6px solid rgba(255,255,255,.22); z-index: 10;
     }
-    .dock-app { position: relative; width: 56px; height: 56px; margin: 0 auto; border-radius: 14px; border: none; padding: 0; background: transparent; cursor: pointer; box-shadow: 0 6px 15px rgba(0,0,0,.38); }
+    .dock-app { position: relative; width: 54px; height: 54px; margin: 0 auto; border-radius: 14px; border: none; padding: 0; background: transparent; cursor: pointer; }
     .dock-app svg { width: 100%; height: 100%; border-radius: 14px; display: block; }
-    .home-bar { width: 132px; height: 5px; background: #fff; opacity: .92; border-radius: 999px; margin: 2px auto 6px; cursor: pointer; z-index: 10; }
+    .home-bar { width: 130px; height: 5px; background: #fff; opacity: .92; border-radius: 999px; margin: 2px auto 6px; cursor: pointer; z-index: 10; }
 
-    /* Full Screen Apps */
     .full-app {
       position: absolute; inset: 0; z-index: 40;
       background: #000000; color: #ffffff;
-      overflow-y: auto; padding: 12px 14px 14px;
-      display: flex; flex-direction: column; gap: 10px;
+      overflow-y: auto; padding: 10px 12px 12px;
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .app-home-bar { position: sticky; bottom: -14px; margin-top: auto; width: 100%; padding: 12px 0 4px; display: flex; justify-content: center; background: linear-gradient(180deg, transparent, rgba(0,0,0,.92) 60%); cursor: pointer; z-index: 50; }
-    .app-home-bar span { width: 134px; height: 5px; border-radius: 999px; background: #fff; }
+    .app-home-bar { position: sticky; bottom: -12px; margin-top: auto; width: 100%; padding: 10px 0 3px; display: flex; justify-content: center; background: linear-gradient(180deg, transparent, rgba(0,0,0,.94) 60%); cursor: pointer; z-index: 50; }
+    .app-home-bar span { width: 130px; height: 5px; border-radius: 999px; background: #fff; }
 
-    .card-box { background: #1c1c1e; border: 1px solid #2c2c2e; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
-    .row { display: flex; align-items: center; gap: 8px; }
+    .card-box { background: #16161a; border: 1px solid #26262e; border-radius: 16px; padding: 11px; display: flex; flex-direction: column; gap: 6px; }
+    .row { display: flex; align-items: center; gap: 7px; }
     .between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .title { font-size: 18px; font-weight: 800; }
-    .sub { font-size: 12px; color: var(--muted); }
-    input, select, textarea, button { width: 100%; border-radius: 12px; border: 1px solid #3a3a3c; background: #1c1c1e; color: #fff; padding: 9px 11px; font-size: 13px; font-family: inherit; }
+    .title { font-size: 17px; font-weight: 800; }
+    .sub { font-size: 11.5px; color: var(--muted); }
+    input, select, textarea, button { width: 100%; border-radius: 12px; border: 1px solid #32323a; background: #16161a; color: #fff; padding: 8px 10px; font-size: 12.5px; font-family: inherit; }
     button { background: var(--blue); border: none; font-weight: 700; cursor: pointer; }
-    button.ghost { background: #2c2c2e; color: #fff; }
+    button.ghost { background: #26262e; color: #fff; }
     button.ok { background: var(--green); color: #000; }
     button.danger { background: var(--red); color: #fff; }
-    button.sm { width: auto; padding: 6px 11px; font-size: 11.5px; border-radius: 999px; }
+    button.sm { width: auto; padding: 5px 10px; font-size: 11px; border-radius: 999px; }
     .hidden { display: none !important; }
 
-    /* Real App Store Styling */
-    .store-card { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid #2c2c2e; }
-    .store-icon { width: 54px; height: 54px; border-radius: 13px; overflow: hidden; flex-shrink: 0; }
-    .store-get { min-width: 78px; border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 800; background: #2c2c2e; color: #0a84ff; }
+    /* App Store */
+    .store-card { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #26262e; }
+    .store-icon { width: 52px; height: 52px; border-radius: 13px; overflow: hidden; flex-shrink: 0; }
+    .store-get { min-width: 74px; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; background: #26262e; color: #0a84ff; }
     .store-get.installed { color: #8e8e93; }
-    .spin-ring { display: inline-block; width: 15px; height: 15px; border: 2.5px solid #0a84ff; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; }
+    .spin-ring { display: inline-block; width: 14px; height: 14px; border: 2.3px solid #0a84ff; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Real TikTok Profile & Feed (Matches Photo 1) */
-    .tt-prof-header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 4px; }
-    .tt-ava-circle { position: relative; width: 84px; height: 84px; border-radius: 50%; background: #27272a; border: 2px solid #3f3f46; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; overflow: hidden; cursor: pointer; }
-    .tt-ava-circle img { width: 100%; height: 100%; object-fit: cover; }
-    .tt-plus-badge { position: absolute; bottom: 0; right: 2px; width: 22px; height: 22px; border-radius: 50%; background: #22d3ee; color: #000; font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; border: 2px solid #000; }
-    .tt-counts { display: flex; justify-content: center; gap: 22px; margin: 4px 0; font-size: 12px; text-align: center; }
-    .tt-counts b { display: block; font-size: 15px; color: #fff; }
-    .tt-counts span { color: #a1a1aa; font-size: 11px; }
-    .tt-prof-btns { display: flex; gap: 6px; justify-content: center; width: 100%; max-width: 290px; }
-    .tt-prof-btns button { background: #27272a; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
-    .tt-icon-tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid #27272a; border-bottom: 1px solid #27272a; padding: 8px 0; text-align: center; font-size: 15px; color: #71717a; }
+    /* TikTok Realistic (Inbox, Stories, DM Streak, Profile Grid) */
+    .tt-inbox-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 2px; }
+    .tt-stories-row { display: flex; gap: 12px; overflow-x: auto; padding: 6px 2px 10px; border-bottom: 1px solid #1f1f25; }
+    .tt-story-item { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 66px; font-size: 10.5px; cursor: pointer; position: relative; }
+    .tt-story-ring { width: 62px; height: 62px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg,#22d3ee,#a855f7,#fe2c55); }
+    .tt-story-ava { width: 100%; height: 100%; border-radius: 50%; background: #141418; border: 2px solid #000; display: flex; align-items: center; justify-content: center; font-weight: 900; overflow: hidden; }
+    .tt-story-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .tt-story-bubble { position: absolute; top: -8px; background: #27272a; color: #e4e4e7; font-size: 9px; padding: 2px 6px; border-radius: 9px; white-space: nowrap; }
+
+    .tt-inbox-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 4px; border-bottom: 1px solid #16161b; cursor: pointer; }
+    .tt-inbox-ava { position: relative; width: 48px; height: 48px; border-radius: 50%; background: #27272a; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; overflow: hidden; }
+    .tt-inbox-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .tt-online-dot { position: absolute; bottom: 0; right: 0; width: 13px; height: 13px; border-radius: 50%; background: #22c55e; border: 2px solid #000; }
+    .tt-red-badge { min-width: 20px; height: 20px; border-radius: 999px; background: #fe2c55; color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; }
+
+    .tt-dm-box { flex: 1; min-height: 290px; max-height: 410px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px; background: #09090c; border-radius: 14px; }
+    .tt-msg { max-width: 78%; padding: 8px 12px; border-radius: 16px; background: #26262e; font-size: 12.5px; }
+    .tt-msg.me { align-self: flex-start; background: #7e22ce; color: #fff; }
+    .tt-streak-card { background: #18181f; border: 1px solid #2e2e3a; border-radius: 14px; padding: 9px 11px; font-size: 11.5px; color: #f4f4f5; }
+
+    .tt-prof-top { display: flex; align-items: center; gap: 12px; padding: 6px 2px; }
+    .tt-prof-ava { position: relative; width: 78px; height: 78px; border-radius: 50%; background: #27272a; border: 2px solid #a855f7; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; overflow: hidden; flex-shrink: 0; cursor: pointer; }
+    .tt-prof-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .tt-counts { display: flex; gap: 16px; font-size: 11.5px; text-align: center; margin-top: 4px; }
+    .tt-counts b { display: block; font-size: 14px; }
+    .tt-icon-tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid #222229; border-bottom: 1px solid #222229; padding: 7px 0; text-align: center; font-size: 14px; color: #71717a; }
     .tt-icon-tabs span.on { color: #fff; border-bottom: 2px solid #fff; padding-bottom: 4px; }
     .tt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
-    .tt-thumb { aspect-ratio: 3/4; background: #18181b; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 6px; font-size: 11px; font-weight: 700; }
-    .tt-nav-bar { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; text-align: center; font-size: 10px; padding-top: 6px; border-top: 1px solid #27272a; color: #a1a1aa; }
+    .tt-thumb { aspect-ratio: 3/4; background: #141418; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 5px; font-size: 10.5px; font-weight: 700; }
+    .tt-thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .tt-thumb span { position: relative; z-index: 2; text-shadow: 0 1px 4px #000; }
+
+    .tt-nav-bar { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; text-align: center; font-size: 10px; padding-top: 6px; border-top: 1px solid #222229; color: #a1a1aa; margin-top: auto; }
     .tt-nav-bar span.on { color: #fff; font-weight: 800; }
-    .tt-create-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 26px; border-radius: 7px; background: #fff; color: #000; font-size: 18px; font-weight: 900; border-left: 3px solid #25f4ee; border-right: 3px solid #fe2c55; }
+    .tt-create-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 25px; border-radius: 7px; background: #fff; color: #000; font-size: 17px; font-weight: 900; border-left: 3px solid #25f4ee; border-right: 3px solid #fe2c55; }
 
-    /* Bottom Server Phone Number Pill (Matches all 3 photos) */
-    .phone-number-footer {
-      font-size: 13px; font-weight: 700; color: #e2e8f0;
-      letter-spacing: .4px; direction: ltr;
-      text-shadow: 0 2px 8px rgba(0,0,0,.8);
-    }
+    /* X (Twitter) Realistic */
+    .x-sticky { position: sticky; top: 0; z-index: 15; background: rgba(0,0,0,.9); backdrop-filter: blur(12px); border-bottom: 1px solid #2f3336; }
+    .x-tabs { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 12.5px; font-weight: 700; }
+    .x-tabs span { padding: 9px 4px; color: #71767b; cursor: pointer; border-bottom: 3px solid transparent; }
+    .x-tabs span.on { color: #e7e9ea; border-bottom-color: #1d9bf0; }
+    .x-tweet { display: flex; gap: 9px; padding: 10px 4px; border-bottom: 1px solid #2f3336; font-size: 13px; }
+    .x-ava { width: 38px; height: 38px; border-radius: 50%; background: #1d9bf0; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .x-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .x-actions { display: flex; justify-content: space-between; font-size: 11.5px; color: #71767b; margin-top: 4px; }
+    .x-actions span { cursor: pointer; }
+    .x-actions span.liked { color: #f91880; font-weight: 700; }
 
-    /* Dialpad & Chat */
-    .dial-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; max-width: 270px; margin: 8px auto; direction: ltr; }
-    .dial-key { height: 62px; border-radius: 999px; background: #2c2c2e; font-size: 22px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .dial-key small { font-size: 8.5px; color: #a1a1aa; letter-spacing: 1px; }
-    .chat-box { height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding: 10px; background: #0b141a; border-radius: 14px; }
-    .msg { max-width: 82%; padding: 8px 11px; border-radius: 14px; background: #1f2c34; font-size: 13px; }
+    .phone-number-footer { font-size: 12.5px; font-weight: 700; color: #e2e8f0; direction: ltr; }
+    .dial-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 260px; margin: 8px auto; direction: ltr; }
+    .dial-key { height: 60px; border-radius: 999px; background: #26262e; font-size: 21px; font-weight: 600; }
+    .chat-box { height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding: 9px; background: #0b141a; border-radius: 14px; }
+    .msg { max-width: 82%; padding: 8px 11px; border-radius: 14px; background: #1f2c34; font-size: 12.5px; }
     .msg.me { align-self: flex-start; background: #005c4b; }
   </style>
 </head>
@@ -229,15 +236,13 @@
     <div class="phone ios-wallpaper" id="phone-shell">
       <audio id="remote-audio" autoplay playsinline></audio>
 
-      <!-- Dynamic Island -->
       <div class="island" id="island" onclick="$('island').classList.toggle('expanded')">
         <span class="island-txt" id="island-txt">Night Town RP • 5G</span>
         <span class="cam-lens"></span>
       </div>
 
-      <!-- iOS Status Bar -->
       <div class="status-ios">
-        <span id="status-time">6:37</span>
+        <span id="status-time">5:48</span>
         <div class="status-right">
           <span class="signal-bars"><i></i><i></i><i></i><i></i></span>
           <span style="font-size:11px;">5G</span>
@@ -245,21 +250,19 @@
         </div>
       </div>
 
-      <!-- Banner Alert -->
       <div id="banner" class="banner hide">
         <div class="between" style="font-size:11px;color:#38bdf8;font-weight:800;">
           <span id="banner-app">Night Town</span>
           <span id="banner-time">الآن</span>
         </div>
-        <div id="banner-text" style="font-size:13px;font-weight:700;margin-top:2px;">---</div>
+        <div id="banner-text" style="font-size:12.5px;font-weight:700;margin-top:2px;">---</div>
       </div>
 
-      <!-- Incoming Call Overlay -->
       <div id="incoming-call" class="banner hidden" style="border-color:#30d158;">
         <div class="between">
           <div>
             <div style="font-size:11px;color:#30d158;font-weight:800;">📞 مكالمة واردة</div>
-            <div id="inc-caller" style="font-size:15px;font-weight:800;">---</div>
+            <div id="inc-caller" style="font-size:14px;font-weight:800;">---</div>
           </div>
           <div class="row" style="width:auto;">
             <button class="sm ok" onclick="acceptCall()">رد</button>
@@ -268,375 +271,276 @@
         </div>
       </div>
 
-      <!-- Real iOS Lock Screen (Matches Photo 2) -->
+      <!-- Lock Screen -->
       <div id="lock-screen" class="lock-screen ios-wallpaper hidden">
-        <svg class="lock-wave-svg" viewBox="0 0 400 850" preserveAspectRatio="none">
-          <path d="M-30 560 C110 380, 290 680, 430 470 L430 860 L-30 860 Z" fill="rgba(255,255,255,0.14)"/>
-          <path d="M-30 660 C140 520, 260 760, 430 610 L430 860 L-30 860 Z" fill="rgba(186,230,253,0.22)"/>
-        </svg>
-        <div class="lock-top-meta">
-          <div style="font-size:15px;margin-bottom:2px;">🔒</div>
-          <div class="lock-date" id="lock-date">الأحد، 27 ديسمبر</div>
-          <div class="lock-time" id="lock-clock">6:37</div>
+        <div style="margin-top:6px;">
+          <div style="font-size:15px;">🔒</div>
+          <div style="font-size:15px;font-weight:600;">الأحد، 27 ديسمبر</div>
+          <div class="lock-time" id="lock-clock">5:48</div>
         </div>
-
         <div class="lock-notifs" id="lock-notifs"></div>
-
         <div id="pin-wrap" class="pin-wrap hidden">
           <div class="pin-dots" id="pin-dots"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
           <div class="pin-grid">
             <button class="pin-key" data-pin="1">1</button><button class="pin-key" data-pin="2">2</button><button class="pin-key" data-pin="3">3</button>
             <button class="pin-key" data-pin="4">4</button><button class="pin-key" data-pin="5">5</button><button class="pin-key" data-pin="6">6</button>
             <button class="pin-key" data-pin="7">7</button><button class="pin-key" data-pin="8">8</button><button class="pin-key" data-pin="9">9</button>
-            <button class="pin-key" onclick="pinBuf='';renderDots()" style="font-size:13px;">مسح</button>
+            <button class="pin-key" onclick="pinBuf='';renderDots()" style="font-size:12px;">مسح</button>
             <button class="pin-key" data-pin="0">0</button>
-            <button class="pin-key" onclick="pinBuf=pinBuf.slice(0,-1);renderDots()" style="font-size:14px;">⌫</button>
+            <button class="pin-key" onclick="pinBuf=pinBuf.slice(0,-1);renderDots()" style="font-size:13px;">⌫</button>
           </div>
         </div>
-
         <div class="lock-bottom">
           <div class="lock-actions">
             <button type="button" class="lock-round-btn" onclick="notify('الكشاف','تم تشغيل الكشاف')">🔦</button>
-            <span class="lock-swipe-label" id="unlock-trigger">اسحب للأعلى للفتح</span>
+            <span style="font-size:12px;font-weight:700;cursor:pointer;" id="unlock-trigger">اسحب للأعلى للفتح</span>
             <button type="button" class="lock-round-btn" onclick="unlockAndOpen('camera')">📷</button>
           </div>
           <div class="home-indicator" onclick="$('unlock-trigger').click()"></div>
         </div>
       </div>
 
-      <!-- Main Screens -->
       <div class="screens">
-
-        <!-- First Launch Identity Creation -->
+        <!-- Identity Setup -->
         <section id="app-auth" class="full-app ios-wallpaper">
-          <div style="margin-top:34px;text-align:center;">
-            <div style="font-size:26px;font-weight:900;">iPhone • ¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏</div>
-            <div class="sub" style="color:#e0f2fe;margin-top:4px;">أنشئ هويتك ليتم تفعيل شريحتك وحساباتك تلقائياً</div>
+          <div style="margin-top:46px;text-align:center;">
+            <div style="font-size:25px;font-weight:900;">iPhone • ¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏</div>
+            <div class="sub" style="color:#e0f2fe;margin-top:4px;">أنشئ هويتك لتفعيل الشريحة وحساباتك تلقائياً</div>
           </div>
-          <div class="card-box" style="background:rgba(15,23,42,.78);backdrop-filter:blur(20px);border-color:rgba(255,255,255,.22);">
+          <div class="card-box" style="background:rgba(15,23,42,.82);backdrop-filter:blur(20px);">
             <label class="sub">الاسم الكامل</label>
             <input id="auth-name" placeholder="مثال: بطران الخالد أو سداح المداح" />
-            <label class="sub">القطاع / الدور</label>
-            <select id="auth-role">
-              <option value="مواطن">مواطن</option>
-              <option value="عسكري">عسكري</option>
-              <option value="إجرامي">إجرامي</option>
-            </select>
-            <label class="sub">رقم الجوال (050)</label>
+            <label class="sub">الدور</label>
+            <select id="auth-role"><option value="مواطن">مواطن</option><option value="عسكري">عسكري</option><option value="إجرامي">إجرامي</option></select>
+            <label class="sub">رقم 050</label>
             <input id="auth-phone" placeholder="0500872140" />
             <button id="auth-submit" style="margin-top:8px;">تفعيل الجوال والدخول</button>
           </div>
         </section>
 
-        <!-- Real iOS Home Screen with Widgets (Matches Photo 3) -->
+        <!-- Home Screen -->
         <section id="app-home" class="hidden">
           <div class="widgets-row">
             <div class="ios-widget widget-weather" onclick="notify('الطقس','لوس سانتوس 28° مشمس')">
-              <div>
-                <div style="font-size:12px;font-weight:700;">لوس سانتوس 📍</div>
-                <div style="font-size:42px;font-weight:300;line-height:1.05;">28°</div>
-              </div>
-              <div style="font-size:11px;opacity:.92;">مشمس<br/>H:37° L:22°</div>
+              <div><div style="font-size:11.5px;font-weight:700;">لوس سانتوس 📍</div><div style="font-size:40px;font-weight:300;line-height:1.05;">28°</div></div>
+              <div style="font-size:10.5px;">مشمس<br/>H:37° L:22°</div>
             </div>
-            <div class="ios-widget widget-cal" onclick="notify('التقويم','ديسمبر 2026 — Night Town')">
+            <div class="ios-widget widget-cal" onclick="notify('التقويم','ديسمبر 2026')">
               <div style="font-size:11px;font-weight:800;color:#ef4444;">ديسمبر</div>
               <div class="cal-grid" id="mini-cal-grid"></div>
             </div>
           </div>
-
           <div class="grid-apps" id="home-grid"></div>
           <div class="search-pill" onclick="openApp('store')">🔍 بحث</div>
         </section>
 
-        <!-- Real App Store (Download what you want) -->
+        <!-- App Store -->
         <section id="app-store" class="full-app hidden">
-          <div class="between">
-            <div class="title" style="font-size:24px;">App Store</div>
-            <button class="sm ghost" data-open="home">تم</button>
-          </div>
-          <input id="store-search" placeholder="🔍 الألعاب، التطبيقات، القصص..." oninput="renderStore()" />
-          <div class="sub">حمّل التطبيقات التي تريدها لتظهر فوراً في شاشتك الرئيسية</div>
-          <div id="store-list" style="display:flex;flex-direction:column;"></div>
+          <div class="between"><div class="title" style="font-size:22px;">App Store</div><button class="sm ghost" data-open="home">تم</button></div>
+          <input id="store-search" placeholder="🔍 ابحث عن تطبيق..." oninput="renderStore()" />
+          <div id="store-list"></div>
           <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
         </section>
 
-        <!-- Real TikTok App (Matches Photo 1) -->
-        <section id="app-tiktok" class="full-app hidden" style="padding:10px 10px 12px;">
-          <div class="between" style="padding:0 4px;">
-            <span style="font-size:18px;cursor:pointer;" onclick="setTTTab('feed')">☰</span>
-            <div style="font-weight:800;font-size:14px;" id="tt-top-title">NTRP¹ ⌄</div>
-            <div class="row" style="width:auto;">
-              <button class="sm ghost" onclick="setTTTab('accounts')">👥</button>
+        <!-- TikTok (Matches Screenshots: Inbox, Stories, Streak DM, Profile Grid) -->
+        <section id="app-tiktok" class="full-app hidden" style="padding:8px 9px 10px;">
+          <div id="tt-view-inbox" style="display:flex;flex-direction:column;gap:4px;">
+            <div class="tt-inbox-head">
+              <span style="font-size:20px;cursor:pointer;" onclick="setTTTab('feed')">🔍</span>
+              <b style="font-size:15px;">صندوق الوارد <span style="color:#22c55e;font-size:10px;">●</span></b>
               <button class="sm ghost" data-open="home">خروج</button>
             </div>
+            <div class="tt-stories-row" id="tt-stories-row"></div>
+            <div id="tt-inbox-list" style="display:flex;flex-direction:column;"></div>
           </div>
 
-          <!-- Profile View (Exact Layout from Photo 1) -->
-          <div id="tt-view-profile">
-            <div class="tt-prof-header">
-              <div class="tt-ava-circle" onclick="triggerTTAvatar()">
+          <div id="tt-view-dm" class="hidden" style="display:flex;flex-direction:column;gap:7px;flex:1;">
+            <div class="between" style="border-bottom:1px solid #1f1f25;padding-bottom:6px;">
+              <div class="row" style="width:auto;">
+                <button class="sm ghost" onclick="setTTTab('inbox')">‹</button>
+                <div><b id="tt-dm-title">10 🔥 NTRP</b><div class="sub" style="font-size:10px;">نشط الآن</div></div>
+              </div>
+              <button class="sm ghost" onclick="openApp('phone')">📞</button>
+            </div>
+            <div class="tt-streak-card">
+              تهانينا! لقد حققت سلاسل متتالية استمرت لمدة 10 أيام، وتمت ترقية شارة السلسلة المتتالية لديك إلى 🔥!
+            </div>
+            <div id="tt-dm-box" class="tt-dm-box"></div>
+            <form id="tt-dm-form" class="row">
+              <input id="tt-dm-input" placeholder="رسالة..." required />
+              <button type="submit" style="width:74px;background:#fe2c55;">إرسال</button>
+            </form>
+          </div>
+
+          <div id="tt-view-feed" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="between"><b style="font-size:14px;">لك • نايت تاون</b><button class="sm ghost" data-open="home">خروج</button></div>
+            <form id="tt-post-form" class="card-box">
+              <input id="tt-post-cap" placeholder="اكتب وصف المقطع..." required />
+              <div class="row"><input id="tt-post-url" placeholder="رابط MP4 (اختياري)" /><button type="submit" style="width:82px;background:#fe2c55;">نشر</button></div>
+            </form>
+            <div id="tt-feed-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <div id="tt-view-accounts" class="hidden" style="display:flex;flex-direction:column;gap:7px;">
+            <div class="between"><b style="font-size:14px;">الأصدقاء واللاعبين</b><button class="sm ghost" data-open="home">خروج</button></div>
+            <div id="tt-friends-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+
+          <div id="tt-view-profile" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
+            <div class="between">
+              <span style="font-size:17px;cursor:pointer;" onclick="$('tt-edit-box').classList.toggle('hidden')">☰</span>
+              <b id="tt-prof-top-name">NTRP¹</b>
+              <button class="sm ghost" data-open="home">خروج</button>
+            </div>
+            <div class="tt-prof-top">
+              <div class="tt-prof-ava" onclick="$('tt-file-ava').click()">
                 <span id="tt-ava-text">N</span>
                 <img id="tt-ava-img" class="hidden" alt="" />
-                <span class="tt-plus-badge">+</span>
               </div>
-              <div style="font-size:14px;font-weight:800;direction:ltr;" id="tt-handle">@ntrp.1</div>
-              <div class="tt-counts">
-                <div><b id="tt-cnt-following">0</b><span>أتابعه</span></div>
-                <div><b id="tt-cnt-followers">0</b><span>متابعين</span></div>
-                <div><b id="tt-cnt-likes">0</b><span>الإعجابات</span></div>
+              <div style="flex:1;">
+                <div style="font-size:13px;font-weight:800;direction:ltr;text-align:right;" id="tt-handle">@3_11ms</div>
+                <div class="tt-counts">
+                  <div><b id="tt-cnt-following">0</b><span>أتابعه</span></div>
+                  <div><b id="tt-cnt-followers">0</b><span>متابعين</span></div>
+                  <div><b id="tt-cnt-likes">0</b><span>الإعجابات</span></div>
+                </div>
               </div>
-              <div class="tt-prof-btns">
-                <button type="button" onclick="$('tt-edit-box').classList.toggle('hidden')">تعديل الملف الشخصي</button>
-                <button type="button" onclick="notify('TikTok','تم نسخ رابط ملفك الشخصي')">مشاركة الملف الشخصي</button>
-              </div>
-              <div id="tt-bio-txt" style="font-size:12px;color:#e4e4e7;margin-top:2px;">دعمكم لا يوقف احبكمم ♥️</div>
             </div>
-
-            <div id="tt-edit-box" class="card-box hidden" style="margin:8px 0;">
+            <div id="tt-bio-txt" class="sub" style="color:#e4e4e7;">للتقديم والاستفسار توجه خاص — 🔥 .</div>
+            <div id="tt-edit-box" class="card-box hidden">
               <input id="tt-inp-name" placeholder="الاسم" />
               <input id="tt-inp-handle" placeholder="@username" />
               <input id="tt-inp-bio" placeholder="البايو" />
               <input type="file" accept="image/*" id="tt-file-ava" />
               <button class="sm" style="background:#fe2c55;" onclick="saveTTProfile()">حفظ</button>
             </div>
-
-            <div class="tt-icon-tabs" style="margin-top:8px;">
-              <span class="on">⊞</span><span>🔒</span><span>↻</span><span>🔖</span><span>♡</span>
+            <div class="tt-icon-tabs">
+              <span class="on">⋮</span><span>🔒</span><span>↻</span><span>🔖</span><span>♡</span>
             </div>
             <div class="tt-grid-3" id="tt-my-grid"></div>
           </div>
 
-          <!-- Feed View -->
-          <div id="tt-view-feed" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
-            <form id="tt-post-form" class="card-box">
-              <input id="tt-post-cap" placeholder="اكتب وصف المقطع..." required />
-              <div class="row">
-                <input id="tt-post-url" placeholder="رابط فيديو MP4 (اختياري)" />
-                <button type="submit" style="width:90px;background:#fe2c55;">نشر</button>
-              </div>
-            </form>
-            <div id="tt-feed-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-          </div>
-
-          <!-- Friends / Accounts View -->
-          <div id="tt-view-accounts" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
-            <div class="title" style="font-size:15px;">الأصدقاء واللاعبين</div>
-            <div id="tt-friends-list" style="display:flex;flex-direction:column;gap:7px;"></div>
-          </div>
-
-          <!-- Bottom TikTok Bar (Matches Photo 1) -->
-          <div class="tt-nav-bar" style="margin-top:auto;">
-            <span id="tt-b-feed" onclick="setTTTab('feed')" style="cursor:pointer;">🏠<br/>الرئيسية</span>
+          <div class="tt-nav-bar">
+            <span id="tt-b-feed" onclick="setTTTab('feed')" style="cursor:pointer;">🏠<br/>الصفحة الر...</span>
             <span id="tt-b-acc" onclick="setTTTab('accounts')" style="cursor:pointer;">👥<br/>الأصدقاء</span>
             <span onclick="setTTTab('feed')" style="cursor:pointer;"><span class="tt-create-btn">+</span></span>
-            <span onclick="openApp('chat')" style="cursor:pointer;">💬<br/>صندوق الوارد</span>
-            <span id="tt-b-prof" class="on" onclick="setTTTab('profile')" style="cursor:pointer;">👤<br/>الملف الشخصي</span>
+            <span id="tt-b-inbox" class="on" onclick="setTTTab('inbox')" style="cursor:pointer;">💬<br/>صندوق الو...</span>
+            <span id="tt-b-prof" onclick="setTTTab('profile')" style="cursor:pointer;">👤<br/>الملف الشخ...</span>
           </div>
           <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
         </section>
 
-        <!-- Real X App -->
-        <section id="app-x" class="full-app hidden">
-          <div class="between" style="border-bottom:1px solid #27272a;padding-bottom:8px;">
-            <span style="font-size:20px;font-weight:900;">𝕏</span>
-            <span class="sub">تغريدات نايت تاون</span>
-            <button class="sm ghost" data-open="home">رجوع</button>
-          </div>
-          <form id="x-form" class="card-box">
-            <input id="x-msg" maxlength="280" placeholder="ماذا يحدث؟" required />
-            <div class="between">
+        <!-- X (Twitter) Realistic -->
+        <section id="app-x" class="full-app hidden" style="padding-top:0;">
+          <div class="x-sticky">
+            <div class="between" style="padding:8px 4px;">
+              <span style="font-size:20px;font-weight:900;">𝕏</span>
               <span class="sub" id="x-me-tag">@user</span>
+              <button class="sm ghost" data-open="home">رجوع</button>
+            </div>
+            <div class="x-tabs">
+              <span id="x-t-all" class="on" onclick="setXMode('all')">لك</span>
+              <span id="x-t-fol" onclick="setXMode('following')">المتابَعون</span>
+              <span id="x-t-me" onclick="setXMode('mine')">ملفي</span>
+            </div>
+          </div>
+          <form id="x-form" class="card-box" style="margin-top:6px;">
+            <input id="x-msg" maxlength="280" placeholder="ماذا يحدث في نايت تاون؟" required />
+            <div class="between">
+              <span class="sub" id="x-cnt">280</span>
               <button type="submit" class="sm" style="background:#1d9bf0;">نشر</button>
             </div>
           </form>
-          <div id="x-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="x-list"></div>
           <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
         </section>
 
-        <!-- Phone App -->
+        <!-- Phone -->
         <section id="app-phone" class="full-app hidden">
-          <div class="between">
-            <div class="title" style="color:#30d158;">الهاتف</div>
-            <button class="sm ghost" data-open="home">رجوع</button>
-          </div>
-          <div id="call-active-view" class="card-box hidden" style="text-align:center;padding:22px;">
+          <div class="between"><div class="title" style="color:#30d158;">الهاتف</div><button class="sm ghost" data-open="home">رجوع</button></div>
+          <div id="call-active-view" class="card-box hidden" style="text-align:center;padding:20px;">
             <div class="sub">مكالمة جارية</div>
-            <div id="call-target-name" style="font-size:22px;font-weight:800;">---</div>
-            <div id="call-timer" style="color:#30d158;font-weight:800;">00:00</div>
-            <button class="danger" onclick="endCall()">إنهاء المكالمة</button>
+            <div id="call-target-name" style="font-size:21px;font-weight:800;">---</div>
+            <button class="danger" onclick="endCall()">إنهاء</button>
           </div>
           <div id="phone-keypad-view">
-            <input id="dial-input" placeholder="050..." dir="ltr" style="text-align:center;font-size:24px;font-weight:800;background:transparent;border:none;" />
+            <input id="dial-input" placeholder="050..." dir="ltr" style="text-align:center;font-size:22px;font-weight:800;background:transparent;border:none;" />
             <div class="dial-pad">
-              <button class="dial-key" onclick="pressDial('1')">1</button><button class="dial-key" onclick="pressDial('2')">2<small>ABC</small></button><button class="dial-key" onclick="pressDial('3')">3<small>DEF</small></button>
-              <button class="dial-key" onclick="pressDial('4')">4<small>GHI</small></button><button class="dial-key" onclick="pressDial('5')">5<small>JKL</small></button><button class="dial-key" onclick="pressDial('6')">6<small>MNO</small></button>
-              <button class="dial-key" onclick="pressDial('7')">7<small>PQRS</small></button><button class="dial-key" onclick="pressDial('8')">8<small>TUV</small></button><button class="dial-key" onclick="pressDial('9')">9<small>WXYZ</small></button>
+              <button class="dial-key" onclick="pressDial('1')">1</button><button class="dial-key" onclick="pressDial('2')">2</button><button class="dial-key" onclick="pressDial('3')">3</button>
+              <button class="dial-key" onclick="pressDial('4')">4</button><button class="dial-key" onclick="pressDial('5')">5</button><button class="dial-key" onclick="pressDial('6')">6</button>
+              <button class="dial-key" onclick="pressDial('7')">7</button><button class="dial-key" onclick="pressDial('8')">8</button><button class="dial-key" onclick="pressDial('9')">9</button>
               <button class="dial-key" onclick="backDial()">⌫</button><button class="dial-key" onclick="pressDial('0')">0</button><button class="dial-key" onclick="pressDial('*')">*</button>
             </div>
-            <button class="ok" style="border-radius:999px;font-size:16px;" onclick="startCall($('dial-input').value)">📞 اتصال</button>
+            <button class="ok" style="border-radius:999px;" onclick="startCall($('dial-input').value)">📞 اتصال</button>
           </div>
           <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
         </section>
 
-        <!-- Messages / WhatsApp -->
+        <!-- Messages -->
         <section id="app-chat" class="full-app hidden">
-          <div class="between">
-            <div class="title" style="color:#30d158;">الرسائل</div>
-            <button class="sm ghost" data-open="home">رجوع</button>
-          </div>
-          <div class="row">
-            <input id="dm-new-phone" placeholder="رقم 050 للمحادثة" />
-            <button class="sm ok" onclick="openDMByInput()">فتح</button>
-          </div>
-          <div id="dm-contacts" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div class="between"><div class="title" style="color:#30d158;">الرسائل</div><button class="sm ghost" data-open="home">رجوع</button></div>
+          <div class="row"><input id="dm-new-phone" placeholder="رقم 050" /><button class="sm ok" onclick="openDMByInput()">فتح</button></div>
+          <div id="dm-contacts" style="display:flex;flex-direction:column;gap:5px;"></div>
           <div id="chat-box" class="chat-box"></div>
-          <form id="chat-form" class="row">
-            <input id="chat-input" placeholder="رسالة iMessage..." required />
-            <button type="submit" style="width:76px;">إرسال</button>
-          </form>
+          <form id="chat-form" class="row"><input id="chat-input" placeholder="رسالة..." required /><button type="submit" style="width:74px;">إرسال</button></form>
           <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
         </section>
 
-        <!-- Wallet / Bank -->
+        <!-- Bank / Haraj / RP Store / Bag / Garage / Gov / Calc / Notes / Camera / Settings -->
         <section id="app-bank" class="full-app hidden">
-          <div class="between">
-            <div class="title">المحفظة • Alinma Bank</div>
-            <button class="sm ghost" data-open="home">رجوع</button>
-          </div>
-          <div class="card-box" style="background:linear-gradient(135deg,#0f766e,#064e3b);">
-            <div class="sub" style="color:#ccfbf1;">الرصيد المتاح</div>
-            <div id="bank-bal" style="font-size:30px;font-weight:900;">$5,000</div>
-            <div class="sub" id="bank-card-num">050</div>
-          </div>
-          <div class="card-box">
-            <b>تحويل بنكي</b>
-            <input id="tx-to" placeholder="رقم المستلم 050" />
-            <input id="tx-amt" type="number" placeholder="المبلغ ($)" />
-            <button id="tx-send">تحويل فوري</button>
-          </div>
-          <div id="tx-history" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div class="between"><div class="title">المحفظة</div><button class="sm ghost" data-open="home">رجوع</button></div>
+          <div class="card-box" style="background:linear-gradient(135deg,#0f766e,#064e3b);"><div id="bank-bal" style="font-size:28px;font-weight:900;">$5,000</div><div class="sub" id="bank-card-num">050</div></div>
+          <div class="card-box"><input id="tx-to" placeholder="رقم المستلم 050" /><input id="tx-amt" type="number" placeholder="المبلغ" /><button id="tx-send">تحويل</button></div>
+          <div id="tx-history"></div>
           <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
         </section>
-
-        <!-- Haraj -->
         <section id="app-haraj" class="full-app hidden">
           <div class="between"><div class="title" style="color:#38bdf8;">حراج</div><button class="sm ghost" data-open="home">رجوع</button></div>
-          <form id="haraj-form" class="card-box">
-            <input id="haraj-title" placeholder="وش تبي تبيع؟" required />
-            <div class="row"><input id="haraj-price" placeholder="السعر ($)" required /><button type="submit" style="width:90px;">نشر</button></div>
-          </form>
-          <div id="haraj-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+          <form id="haraj-form" class="card-box"><input id="haraj-title" placeholder="وش تبي تبيع؟" required /><div class="row"><input id="haraj-price" placeholder="السعر ($)" required /><button type="submit" style="width:82px;">نشر</button></div></form>
+          <div id="haraj-list"></div>
           <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
         </section>
-
-        <!-- RP Store / Bag / Garage -->
-        <section id="app-rpstore" class="full-app hidden">
-          <div class="between"><div class="title" style="color:#c084fc;">متجر RP</div><button class="sm ghost" data-open="home">رجوع</button></div>
-          <div id="rpstore-list" style="display:flex;flex-direction:column;gap:7px;"></div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <section id="app-bag" class="full-app hidden">
-          <div class="between"><div class="title">🎒 الحقيبة</div><button class="sm ghost" data-open="home">رجوع</button></div>
-          <div id="bag-list" style="display:flex;flex-direction:column;gap:7px;"></div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <section id="app-garage" class="full-app hidden">
-          <div class="between"><div class="title">🚗 السيارات</div><button class="sm ghost" data-open="home">رجوع</button></div>
-          <div id="garage-list" style="display:flex;flex-direction:column;gap:7px;"></div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <!-- Government / Absher / Military / Jobs / Robbery -->
+        <section id="app-rpstore" class="full-app hidden"><div class="between"><div class="title" style="color:#c084fc;">متجر RP</div><button class="sm ghost" data-open="home">رجوع</button></div><div id="rpstore-list"></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
+        <section id="app-bag" class="full-app hidden"><div class="between"><div class="title">🎒 الحقيبة</div><button class="sm ghost" data-open="home">رجوع</button></div><div id="bag-list"></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
+        <section id="app-garage" class="full-app hidden"><div class="between"><div class="title">🚗 السيارات</div><button class="sm ghost" data-open="home">رجوع</button></div><div id="garage-list"></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
         <section id="app-gov" class="full-app hidden">
           <div class="between"><div class="title" style="color:#34d399;">الحكومة وأبشر</div><button class="sm ghost" data-open="home">رجوع</button></div>
-          <div class="card-box">
-            <b>بيانات الهوية</b>
-            <input id="absher-name" />
-            <button id="absher-save" class="ok">تحديث الاسم</button>
-          </div>
-          <div class="card-box">
-            <b>تقديم العسكرية</b>
-            <input id="mil-exp" placeholder="الخبرات العسكرية..." />
-            <button onclick="submitMilitaryApp()">إرسال طلب التقديم</button>
-          </div>
-          <div class="card-box">
-            <b>بلاغات السرقة</b>
-            <div id="robbery-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-          </div>
+          <div class="card-box"><input id="absher-name" /><button id="absher-save" class="ok">تحديث الاسم</button></div>
+          <div class="card-box"><input id="mil-exp" placeholder="الخبرات العسكرية..." /><button onclick="submitMilitaryApp()">تقديم عسكري</button></div>
+          <div class="card-box" id="robbery-list"></div>
           <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
         </section>
-
-        <!-- Calculator (Real iOS Calculator) -->
         <section id="app-calc" class="full-app hidden">
           <div class="between"><div class="title">الحاسبة</div><button class="sm ghost" data-open="home">رجوع</button></div>
-          <div id="calc-disp" style="font-size:44px;font-weight:300;text-align:left;padding:18px 8px;direction:ltr;">0</div>
-          <div class="dial-pad" style="max-width:310px;">
-            <button class="dial-key ghost" onclick="calcKey('C')">AC</button><button class="dial-key ghost" onclick="calcKey('/')">÷</button><button class="dial-key ghost" onclick="calcKey('*')">×</button>
-            <button class="dial-key" onclick="calcKey('7')">7</button><button class="dial-key" onclick="calcKey('8')">8</button><button class="dial-key" onclick="calcKey('9')">9</button>
-            <button class="dial-key" onclick="calcKey('4')">4</button><button class="dial-key" onclick="calcKey('5')">5</button><button class="dial-key" onclick="calcKey('6')">6</button>
-            <button class="dial-key" onclick="calcKey('1')">1</button><button class="dial-key" onclick="calcKey('2')">2</button><button class="dial-key" onclick="calcKey('3')">3</button>
-            <button class="dial-key" onclick="calcKey('0')">0</button><button class="dial-key" onclick="calcKey('+')">+</button><button class="dial-key" style="background:#ff9f0a;" onclick="calcKey('=')">=</button>
-          </div>
+          <div id="calc-disp" style="font-size:40px;text-align:left;padding:12px;direction:ltr;">0</div>
+          <div class="dial-pad"><button class="dial-key ghost" onclick="calcKey('C')">AC</button><button class="dial-key ghost" onclick="calcKey('/')">÷</button><button class="dial-key ghost" onclick="calcKey('*')">×</button><button class="dial-key" onclick="calcKey('7')">7</button><button class="dial-key" onclick="calcKey('8')">8</button><button class="dial-key" onclick="calcKey('9')">9</button><button class="dial-key" onclick="calcKey('4')">4</button><button class="dial-key" onclick="calcKey('5')">5</button><button class="dial-key" onclick="calcKey('6')">6</button><button class="dial-key" onclick="calcKey('1')">1</button><button class="dial-key" onclick="calcKey('2')">2</button><button class="dial-key" onclick="calcKey('3')">3</button><button class="dial-key" onclick="calcKey('0')">0</button><button class="dial-key" onclick="calcKey('+')">+</button><button class="dial-key" style="background:#ff9f0a;" onclick="calcKey('=')">=</button></div>
           <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
         </section>
-
-        <!-- Notes & Photos & Camera -->
-        <section id="app-notes" class="full-app hidden">
-          <div class="between"><div class="title" style="color:#fbbf24;">الملاحظات</div><button class="sm ghost" data-open="home">رجوع</button></div>
-          <textarea id="notes-area" rows="12" placeholder="اكتب ملاحظاتك هنا..."></textarea>
-          <button onclick="localStorage.setItem('ntrp_notes',$('notes-area').value);notify('الملاحظات','تم الحفظ')">حفظ الملاحظة</button>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <section id="app-camera" class="full-app hidden">
-          <div class="between"><div class="title">الكاميرا</div><button class="sm ghost" data-open="home">رجوع</button></div>
-          <div class="card-box" style="height:360px;justify-content:center;align-items:center;text-align:center;">
-            <div style="font-size:46px;">📸</div>
-            <div class="sub">عدسة iPhone 16 Pro • جاهزة للتصوير</div>
-            <button class="sm" onclick="notify('الصور','تم التقاط صورة وحفظها')">التقاط صورة</button>
-          </div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <!-- Settings -->
+        <section id="app-notes" class="full-app hidden"><div class="between"><div class="title">الملاحظات</div><button class="sm ghost" data-open="home">رجوع</button></div><textarea id="notes-area" rows="12"></textarea><button onclick="localStorage.setItem('ntrp_notes',$('notes-area').value);notify('الملاحظات','تم الحفظ')">حفظ</button><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
+        <section id="app-camera" class="full-app hidden"><div class="between"><div class="title">الكاميرا</div><button class="sm ghost" data-open="home">رجوع</button></div><div class="card-box" style="height:340px;justify-content:center;align-items:center;"><div style="font-size:44px;">📸</div><button class="sm" onclick="notify('الصور','تم التقاط صورة')">التقاط</button></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
         <section id="app-settings" class="full-app hidden">
           <div class="between"><div class="title">الإعدادات</div><button class="sm ghost" data-open="home">رجوع</button></div>
           <div class="card-box">
-            <label class="sub">السطوع</label>
-            <input id="brightness-range" type="range" min="0.4" max="1.15" step="0.05" value="1" oninput="document.documentElement.style.setProperty('--brightness',this.value)" />
-            <label class="sub">رمز قفل الشاشة (4 أرقام)</label>
-            <input id="set-pin" maxlength="4" placeholder="بدون رمز أو 4 أرقام" />
-            <button id="save-settings" style="margin-top:6px;">حفظ الإعدادات</button>
-            <button class="ghost" onclick="lockPhone()">قفل الشاشة الآن</button>
-            <button class="danger" id="logout-btn">تسجيل الخروج</button>
+            <label class="sub">السطوع</label><input type="range" min="0.4" max="1.15" step="0.05" value="1" oninput="document.documentElement.style.setProperty('--brightness',this.value)" />
+            <label class="sub">رمز القفل (4 أرقام)</label><input id="set-pin" maxlength="4" />
+            <button id="save-settings">حفظ</button>
+            <button class="ghost" onclick="lockPhone()">قفل الآن</button>
+            <button class="danger" id="logout-btn">خروج</button>
           </div>
           <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
         </section>
-
       </div>
 
-      <!-- Real 4-Icon iOS Dock (Settings, App Store, Messages, Phone - Matches Photo 3) -->
       <nav class="dock">
-        <button class="dock-app" onclick="openApp('settings')" title="الإعدادات">
-          <svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#8e8e93"/><circle cx="50" cy="50" r="32" fill="#2c2c2e"/><circle cx="50" cy="50" r="16" fill="none" stroke="#d4d4d8" stroke-width="6" stroke-dasharray="6 4"/><circle cx="50" cy="50" r="6" fill="#d4d4d8"/></svg>
-        </button>
-        <button class="dock-app" onclick="openApp('store')" title="App Store">
-          <svg viewBox="0 0 100 100"><defs><linearGradient id="gAS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gAS)"/><path d="M50 24 L28 72 M50 24 L72 72 M24 58 L76 58" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg>
-        </button>
-        <button class="dock-app" onclick="openApp('chat')" title="الرسائل">
-          <svg viewBox="0 0 100 100"><defs><linearGradient id="gMsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gMsg)"/><path fill="#fff" d="M50 24c-16 0-28 11-28 24 0 6 2.5 11.5 6.8 15.6L25 76l13.2-4.2C41.9 72.6 45.9 73 50 73c16 0 28-11 28-25S66 24 50 24z"/></svg>
-        </button>
-        <button class="dock-app" onclick="openApp('phone')" title="الهاتف">
-          <svg viewBox="0 0 100 100"><defs><linearGradient id="gPh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gPh)"/><path fill="#fff" d="M36 25c2 0 4 1 5 3l4 9c1 2 0 5-2 6l-4 3c3 6 8 11 14 14l3-4c2-2 4-3 6-2l9 4c2 1 3 3 3 5v7c0 3-3 6-6 6-25 0-44-19-44-44 0-3 3-6 6-6h6z"/></svg>
-        </button>
+        <button class="dock-app" onclick="openApp('settings')"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#8e8e93"/><circle cx="50" cy="50" r="30" fill="#2c2c2e"/><circle cx="50" cy="50" r="14" fill="none" stroke="#d4d4d8" stroke-width="6" stroke-dasharray="6 4"/></svg></button>
+        <button class="dock-app" onclick="openApp('store')"><svg viewBox="0 0 100 100"><defs><linearGradient id="gAS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gAS)"/><path d="M50 24 L28 72 M50 24 L72 72 M24 58 L76 58" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg></button>
+        <button class="dock-app" onclick="openApp('chat')"><svg viewBox="0 0 100 100"><defs><linearGradient id="gMsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gMsg)"/><path fill="#fff" d="M50 24c-16 0-28 11-28 24 0 6 2.5 11.5 6.8 15.6L25 76l13.2-4.2C41.9 72.6 45.9 73 50 73c16 0 28-11 28-25S66 24 50 24z"/></svg></button>
+        <button class="dock-app" onclick="openApp('phone')"><svg viewBox="0 0 100 100"><defs><linearGradient id="gPh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gPh)"/><path fill="#fff" d="M36 25c2 0 4 1 5 3l4 9c1 2 0 5-2 6l-4 3c3 6 8 11 14 14l3-4c2-2 4-3 6-2l9 4c2 1 3 3 3 5v7c0 3-3 6-6 6-25 0-44-19-44-44 0-3 3-6 6-6h6z"/></svg></button>
       </nav>
       <div class="home-bar" onclick="openApp(me?'home':'auth')"></div>
     </div>
   </div>
 
-  <!-- Server Phone Number Bar (Matches all 3 photos) -->
   <div class="phone-number-footer" id="footer-phone-bar">رقم جوالك 050 000 0000</div>
 
   <script>
@@ -652,115 +556,68 @@
       camera: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#d4d4d8"/><rect x="20" y="32" width="60" height="42" rx="9" fill="#27272a"/><circle cx="50" cy="53" r="13" fill="#52525b" stroke="#e4e4e7" stroke-width="3"/></svg>`,
       bank: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#18181b"/><rect x="22" y="26" width="56" height="14" rx="5" fill="#38bdf8"/><rect x="22" y="35" width="56" height="14" rx="5" fill="#34d399"/><rect x="22" y="44" width="56" height="30" rx="6" fill="#fbbf24"/></svg>`,
       gov: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#1e293b"/><path fill="#fbbf24" d="M50 22L22 36h56L50 22zm-20 18v26h8V40h-8zm16 0v26h8V40h-8zm16 0v26h8V40h-8zM20 70h60v8H20v-8z"/></svg>`,
-      notes: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff"/><rect width="100" height="28" rx="14" fill="#facc15"/><line x1="18" y1="46" x2="82" y2="46" stroke="#e4e4e7" stroke-width="3"/><line x1="18" y1="62" x2="82" y2="62" stroke="#e4e4e7" stroke-width="3"/></svg>`,
-      telecom: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0284c7"/><text x="44" y="60" text-anchor="middle" fill="#fff" font-size="26" font-weight="900">NT</text><path d="M68 32a18 18 0 0 1 0 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`,
+      notes: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff"/><rect width="100" height="28" rx="14" fill="#facc15"/></svg>`,
+      telecom: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0284c7"/><text x="50" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="900">NT</text></svg>`,
       rpstore: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#1d4ed8"/><text x="50" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="900">RP</text></svg>`,
-      calc: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#18181b"/><circle cx="34" cy="36" r="10" fill="#52525b"/><circle cx="66" cy="36" r="10" fill="#ff9f0a"/><circle cx="34" cy="66" r="10" fill="#52525b"/><circle cx="66" cy="66" r="10" fill="#ff9f0a"/></svg>`,
+      calc: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#18181b"/><circle cx="34" cy="36" r="10" fill="#52525b"/><circle cx="66" cy="36" r="10" fill="#ff9f0a"/></svg>`,
       bag: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#b45309"/><rect x="24" y="34" width="52" height="40" rx="10" fill="#fef3c7"/></svg>`,
       garage: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#2563eb"/><path fill="#fff" d="M24 56l7-16h38l7 16v14h-8v-6H32v6h-8V56z"/></svg>`,
-      haraj: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0ea5e9"/><rect x="28" y="28" width="44" height="44" rx="10" fill="none" stroke="#fff" stroke-width="5"/><line x1="28" y1="44" x2="72" y2="44" stroke="#fff" stroke-width="5"/></svg>`,
+      haraj: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0ea5e9"/><rect x="28" y="28" width="44" height="44" rx="10" fill="none" stroke="#fff" stroke-width="5"/></svg>`,
       tiktok: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09090b"/><path fill="#25f4ee" d="M58 22h8c1 7 5 12 12 13v8c-5 0-9-2-12-4v22c0 11-9 19-20 19s-19-8-19-19 8-19 19-19v9c-6 0-10 4-10 10s4 10 10 10 11-4 11-11V22z" transform="translate(-2,-2)"/><path fill="#fe2c55" d="M58 22h8c1 7 5 12 12 13v8c-5 0-9-2-12-4v22c0 11-9 19-20 19s-19-8-19-19 8-19 19-19v9c-6 0-10 4-10 10s4 10 10 10 11-4 11-11V22z" transform="translate(2,2)"/><path fill="#fff" d="M58 22h8c1 7 5 12 12 13v8c-5 0-9-2-12-4v22c0 11-9 19-20 19s-19-8-19-19 8-19 19-19v9c-6 0-10 4-10 10s4 10 10 10 11-4 11-11V22z"/></svg>`,
       x: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09090b"/><path fill="none" stroke="#fff" stroke-width="4.5" d="M23 21h15l15 21 18-21h6L56 45l23 34H64L48 56 28 79h-6l23-26z"/></svg>`
     };
 
-    /* Base system apps vs Downloadable App Store apps */
     const SYSTEM_APPS = [
-      { id:"camera", name:"الكاميرا" },
-      { id:"bank", name:"المحفظة" },
-      { id:"gov", name:"الحكومة" },
-      { id:"notes", name:"الملاحظات" },
-      { id:"telecom", name:"NT Telecom", action: () => notify("NT Telecom", `شريحتك نشطة: ${fmtPhone(me?.phone)}`) },
-      { id:"rpstore", name:"متجر RP" },
-      { id:"calc", name:"الحاسبة" },
-      { id:"bag", name:"الحقيبة" },
-      { id:"garage", name:"سياراتي" }
+      { id:"camera", name:"الكاميرا" }, { id:"bank", name:"المحفظة" }, { id:"gov", name:"الحكومة" },
+      { id:"notes", name:"الملاحظات" }, { id:"telecom", name:"NT Telecom", action: () => notify("NT Telecom", `شريحتك: ${fmtPhone(me?.phone)}`) },
+      { id:"rpstore", name:"متجر RP" }, { id:"calc", name:"الحاسبة" }, { id:"bag", name:"الحقيبة" }, { id:"garage", name:"سياراتي" }
     ];
-
     const STORE_CATALOG = [
-      { id:"haraj", name:"حراج", dev:"Haraj Corp • البيع والشراء", rating:"4.9 ★" },
-      { id:"tiktok", name:"TikTok", dev:"TikTok Pte. Ltd. • ترفيه", rating:"4.8 ★" },
-      { id:"x", name:"X", dev:"X Corp. • الأخبار والمجتمع", rating:"4.7 ★" }
+      { id:"haraj", name:"حراج", dev:"البيع والشراء • 4.9 ★" },
+      { id:"tiktok", name:"TikTok", dev:"ترفيه • 4.8 ★" },
+      { id:"x", name:"X", dev:"الأخبار والمجتمع • 4.7 ★" }
     ];
-
     const RP_ITEMS = [
-      { id:"sns", name:"سلاح SNS", price:0 },
-      { id:"sultan", name:"سيارة سولتن", price:0, car:true },
-      { id:"snack", name:"سناك", price:50 },
-      { id:"armor", name:"درع", price:100 }
+      { id:"sns", name:"سلاح SNS", price:0 }, { id:"sultan", name:"سيارة سولتن", price:0, car:true },
+      { id:"snack", name:"سناك", price:50 }, { id:"armor", name:"درع", price:100 }
     ];
     const ROBBERIES = ["بقالة جنوب","بقالة شمال","محل أسلحة","بنك مركزي"];
 
-    let me = null, pinBuf = "", dmPeer = "", ttTab = "profile", bannerTimer = null, calcExpr = "";
-    let activeCallId = "", incomingCallObj = null, seenCallId = "";
+    let me = null, pinBuf = "", dmPeer = "", ttTab = "inbox", xMode = "all", bannerTimer = null, calcExpr = "", incomingCallObj = null, seenCallId = "", likedX = new Set();
 
-    function getInstalledStoreApps() {
-      try { return new Set(JSON.parse(localStorage.getItem(INST_KEY) || "[]")); } catch { return new Set(); }
-    }
-    function saveInstalledStoreApps(set) {
-      localStorage.setItem(INST_KEY, JSON.stringify([...set]));
-      renderHome();
-      renderStore();
-    }
+    const getInst = () => { try { return new Set(JSON.parse(localStorage.getItem(INST_KEY) || "[]")); } catch { return new Set(); } };
+    const saveInst = s => { localStorage.setItem(INST_KEY, JSON.stringify([...s])); renderHome(); renderStore(); };
 
     function renderMiniCalendar() {
       const days = ["ح","ن","ث","ر","خ","ج","س"];
       let html = days.map(d => `<span style="color:#64748b;">${d}</span>`).join("");
-      for (let i = 1; i <= 31; i++) {
-        html += `<span class="${i === 27 ? "cal-today" : ""}">${i}</span>`;
-      }
+      for (let i = 1; i <= 31; i++) html += `<span class="${i === 27 ? "cal-today" : ""}">${i}</span>`;
       $("mini-cal-grid").innerHTML = html;
     }
 
     function renderHome() {
-      const installed = getInstalledStoreApps();
-      const dlApps = STORE_CATALOG.filter(a => installed.has(a.id));
-      const allHome = [...SYSTEM_APPS, ...dlApps];
-      $("home-grid").innerHTML = allHome.map(a => `
-        <button class="app-btn" onclick="${a.action ? `sysAction('${a.id}')` : `openApp('${a.id}')`}">
-          <span class="app-icon">${ICONS[a.id] || ""}</span>
-          <span>${esc(a.name)}</span>
-        </button>
-      `).join("");
+      const inst = getInst();
+      const allHome = [...SYSTEM_APPS, ...STORE_CATALOG.filter(a => inst.has(a.id))];
+      $("home-grid").innerHTML = allHome.map(a => `<button class="app-btn" onclick="${a.action ? `sysAction('${a.id}')` : `openApp('${a.id}')`}"><span class="app-icon">${ICONS[a.id] || ""}</span><span>${esc(a.name)}</span></button>`).join("");
     }
-    window.sysAction = id => { const a = SYSTEM_APPS.find(x => x.id === id); if (a?.action) a.action(); };
+    window.sysAction = id => SYSTEM_APPS.find(x => x.id === id)?.action?.();
 
-    /* Real App Store with Download Spinner */
     function renderStore() {
       const q = ($("store-search")?.value || "").trim().toLowerCase();
-      const installed = getInstalledStoreApps();
-      $("store-list").innerHTML = STORE_CATALOG
-        .filter(a => !q || `${a.name} ${a.dev}`.toLowerCase().includes(q))
-        .map(a => {
-          const isInst = installed.has(a.id);
-          return `
-            <div class="store-card">
-              <div class="store-icon">${ICONS[a.id]}</div>
-              <div style="flex:1;">
-                <b style="font-size:15px;">${esc(a.name)}</b>
-                <div class="sub">${esc(a.dev)}</div>
-                <div class="sub" style="font-size:11px;">${a.rating}</div>
-              </div>
-              <button class="store-get ${isInst ? "installed" : ""}" id="dl-btn-${a.id}" onclick="handleStoreDownload('${a.id}')">
-                ${isInst ? "فتح" : "تنزيل"}
-              </button>
-            </div>
-          `;
-        }).join("");
+      const inst = getInst();
+      $("store-list").innerHTML = STORE_CATALOG.filter(a => !q || `${a.name} ${a.dev}`.toLowerCase().includes(q)).map(a => {
+        const isInst = inst.has(a.id);
+        return `<div class="store-card"><div class="store-icon">${ICONS[a.id]}</div><div style="flex:1;"><b>${esc(a.name)}</b><div class="sub">${esc(a.dev)}</div></div><button class="store-get ${isInst ? "installed" : ""}" id="dl-${a.id}" onclick="handleDownload('${a.id}')">${isInst ? "فتح" : "تنزيل"}</button></div>`;
+      }).join("");
     }
-
-    window.handleStoreDownload = id => {
-      const installed = getInstalledStoreApps();
-      if (installed.has(id)) return openApp(id);
-      const btn = $("dl-btn-" + id);
+    window.handleDownload = id => {
+      const inst = getInst();
+      if (inst.has(id)) return openApp(id);
+      const btn = $("dl-" + id);
       if (!btn || btn.dataset.loading === "1") return;
       btn.dataset.loading = "1";
       btn.innerHTML = `<span class="spin-ring"></span>`;
-      setTimeout(() => {
-        const next = getInstalledStoreApps();
-        next.add(id);
-        saveInstalledStoreApps(next);
-        notify("App Store", `تم تثبيت ${STORE_CATALOG.find(x => x.id === id)?.name} على الشاشة الرئيسية`);
-      }, 1200);
+      setTimeout(() => { const next = getInst(); next.add(id); saveInst(next); notify("App Store", "تم التثبيت"); }, 1100);
     };
 
     function notify(app, text) {
@@ -770,71 +627,28 @@
       $("banner-text").textContent = text;
       $("banner").classList.remove("hide");
       clearTimeout(bannerTimer);
-      bannerTimer = setTimeout(() => {
-        $("banner").classList.add("hide");
-        $("island").classList.remove("expanded");
-      }, 3800);
+      bannerTimer = setTimeout(() => { $("banner").classList.add("hide"); $("island").classList.remove("expanded"); }, 3500);
     }
 
-    /* Lock Screen & Swipe Up */
     const getPin = () => localStorage.getItem(PIN_KEY) || "";
-    function lockPhone() {
-      if (!me) return;
-      pinBuf = ""; renderDots();
-      $("pin-wrap").classList.add("hidden");
-      $("unlock-trigger").classList.remove("hidden");
-      $("lock-screen").classList.remove("unlocked", "hidden");
-    }
-    window.unlockAndOpen = id => {
-      $("lock-screen").classList.add("unlocked");
-      setTimeout(() => { $("lock-screen").classList.add("hidden"); openApp(id); }, 260);
-    };
-    $("unlock-trigger").onclick = () => {
-      if (!getPin()) {
-        $("lock-screen").classList.add("unlocked");
-        setTimeout(() => $("lock-screen").classList.add("hidden"), 260);
-      } else {
-        $("unlock-trigger").classList.add("hidden");
-        $("pin-wrap").classList.remove("hidden");
-      }
-    };
+    function lockPhone() { if (!me) return; pinBuf = ""; renderDots(); $("pin-wrap").classList.add("hidden"); $("unlock-trigger").classList.remove("hidden"); $("lock-screen").classList.remove("unlocked", "hidden"); }
+    window.unlockAndOpen = id => { $("lock-screen").classList.add("unlocked"); setTimeout(() => { $("lock-screen").classList.add("hidden"); openApp(id); }, 240); };
+    $("unlock-trigger").onclick = () => { if (!getPin()) { $("lock-screen").classList.add("unlocked"); setTimeout(() => $("lock-screen").classList.add("hidden"), 240); } else { $("unlock-trigger").classList.add("hidden"); $("pin-wrap").classList.remove("hidden"); } };
     function renderDots() { [...$("pin-dots").children].forEach((d,i) => d.classList.toggle("on", i < pinBuf.length)); }
-    document.querySelectorAll("[data-pin]").forEach(b => b.onclick = () => {
-      if (pinBuf.length >= 4) return;
-      pinBuf += b.dataset.pin; renderDots();
-      if (pinBuf.length === 4) {
-        if (pinBuf === getPin()) {
-          $("lock-screen").classList.add("unlocked");
-          setTimeout(() => $("lock-screen").classList.add("hidden"), 260);
-          pinBuf = ""; renderDots();
-        } else {
-          pinBuf = ""; renderDots(); notify("رمز الدخول", "الرمز غير صحيح");
-        }
-      }
-    });
+    document.querySelectorAll("[data-pin]").forEach(b => b.onclick = () => { if (pinBuf.length >= 4) return; pinBuf += b.dataset.pin; renderDots(); if (pinBuf.length === 4) { if (pinBuf === getPin()) { $("lock-screen").classList.add("unlocked"); setTimeout(() => $("lock-screen").classList.add("hidden"), 240); pinBuf = ""; renderDots(); } else { pinBuf = ""; renderDots(); notify("القفل", "رمز خاطئ"); } } });
 
-    let dragStartY = null;
-    $("lock-screen").addEventListener("pointerdown", e => { if (!e.target.closest("button")) dragStartY = e.clientY; });
-    window.addEventListener("pointermove", e => { if (dragStartY !== null) $("lock-screen").style.transform = `translateY(${Math.min(0, e.clientY - dragStartY)}px)`; });
-    window.addEventListener("pointerup", e => {
-      if (dragStartY === null) return;
-      const dy = e.clientY - dragStartY; dragStartY = null;
-      $("lock-screen").style.transform = "";
-      if (dy < -95) $("unlock-trigger").click();
-    });
+    let dragY = null;
+    $("lock-screen").addEventListener("pointerdown", e => { if (!e.target.closest("button")) dragY = e.clientY; });
+    window.addEventListener("pointermove", e => { if (dragY !== null) $("lock-screen").style.transform = `translateY(${Math.min(0, e.clientY - dragY)}px)`; });
+    window.addEventListener("pointerup", e => { if (dragY === null) return; const dy = e.clientY - dragY; dragY = null; $("lock-screen").style.transform = ""; if (dy < -95) $("unlock-trigger").click(); });
 
-    function tick() {
-      const t = nowTime();
-      $("status-time").textContent = t;
-      $("lock-clock").textContent = t;
-    }
+    function tick() { const t = nowTime(); $("status-time").textContent = t; $("lock-clock").textContent = t; }
     setInterval(tick, 1000); tick();
 
     function openApp(name) {
       if (!me && name !== "auth") name = "auth";
       $("phone-shell").classList.toggle("in-app", name !== "home" && name !== "auth");
-      ["auth","home","store","tiktok","x","phone","chat","bank","haraj","rpstore","bag","garage","gov","calc","notes","camera","settings"]
-        .forEach(k => $("app-" + k).classList.toggle("hidden", k !== name));
+      ["auth","home","store","tiktok","x","phone","chat","bank","haraj","rpstore","bag","garage","gov","calc","notes","camera","settings"].forEach(k => $("app-" + k).classList.toggle("hidden", k !== name));
       if (name === "store") renderStore();
       if (name === "tiktok") { setTTTab(ttTab); loadTT(); }
       if (name === "x") loadX();
@@ -849,374 +663,170 @@
       if (name === "chat") renderDMContacts();
     }
 
-    async function patchUser(phone, patch) {
-      await fetch(`${DB}/ntrp_users/${encodeURIComponent(phone)}.json`, {
-        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch)
-      });
-    }
-    async function getUser(p) {
-      const r = await fetch(`${DB}/ntrp_users/${encodeURIComponent(p)}.json`);
-      return r.ok ? r.json() : null;
-    }
-    function syncFooterPhone() {
-      $("footer-phone-bar").textContent = `رقم جوالك ${fmtPhone(me?.phone)}`;
-    }
+    async function patchUser(phone, patch) { await fetch(`${DB}/ntrp_users/${encodeURIComponent(phone)}.json`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) }); }
+    async function getUser(p) { const r = await fetch(`${DB}/ntrp_users/${encodeURIComponent(p)}.json`); return r.ok ? r.json() : null; }
+    function syncFooterPhone() { $("footer-phone-bar").textContent = `رقم جوالك ${fmtPhone(me?.phone)}`; }
 
     $("auth-submit").onclick = async () => {
-      const name = ($("auth-name").value || "").trim();
-      const phone = norm($("auth-phone").value);
-      const role = $("auth-role").value;
+      const name = ($("auth-name").value || "").trim(), phone = norm($("auth-phone").value), role = $("auth-role").value;
       if (!name || !phone) return notify("التفعيل", "أدخل الاسم ورقم 050");
       const ex = await getUser(phone);
-      const handle = "@" + name.replace(/\s+/g, "_").slice(0, 14);
-      me = ex ? { ...ex, name, role } : {
-        phone, name, role, balance: 5000, bag: {}, cars: {}, following: {}, followers: {},
-        dmContacts: {}, txHistory: [], ttHandle: handle, ttBio: "دعمكم لا يوقف احبكمم ♥️"
-      };
+      me = ex ? { ...ex, name, role } : { phone, name, role, balance: 5000, bag: {}, cars: {}, following: {}, followers: {}, dmContacts: {}, txHistory: [], ttHandle: "@" + name.replace(/\s+/g,"_").slice(0,14), ttBio: "للتقديم والاستفسار توجه خاص — 🔥 ." };
       await patchUser(phone, { name, role, balance: me.balance, ttHandle: me.ttHandle, ttBio: me.ttBio });
-      localStorage.setItem(S_KEY, phone);
-      syncFooterPhone();
-      renderHome();
-      openApp("home");
-      notify("NT Telecom", `تم تفعيل شريحتك ${fmtPhone(phone)}`);
+      localStorage.setItem(S_KEY, phone); syncFooterPhone(); renderHome(); openApp("home");
     };
 
-    /* Real TikTok Logic */
+    /* TikTok */
     window.setTTTab = tab => {
       ttTab = tab;
-      ["profile","feed","accounts"].forEach(k => $("tt-view-" + k).classList.toggle("hidden", k !== tab));
-      $("tt-b-prof").classList.toggle("on", tab === "profile");
+      ["inbox","dm","feed","accounts","profile"].forEach(k => $("tt-view-" + k).classList.toggle("hidden", k !== tab));
+      $("tt-b-inbox").classList.toggle("on", tab === "inbox" || tab === "dm");
       $("tt-b-feed").classList.toggle("on", tab === "feed");
       $("tt-b-acc").classList.toggle("on", tab === "accounts");
+      $("tt-b-prof").classList.toggle("on", tab === "profile");
       if (tab === "accounts") renderTTFriends();
+      if (tab === "dm") loadTTDM();
       loadTT();
     };
-    window.triggerTTAvatar = () => { $("tt-edit-box").classList.remove("hidden"); $("tt-file-ava").click(); };
+    window.openTTDM = (phone, title) => { dmPeer = phone; $("tt-dm-title").textContent = title; setTTTab("dm"); };
     window.saveTTProfile = () => {
       const f = $("tt-file-ava").files?.[0];
-      const finish = async imgData => {
-        const patch = {
-          name: ($("tt-inp-name").value || me.name).trim(),
-          ttHandle: ($("tt-inp-handle").value || me.ttHandle).trim(),
-          ttBio: ($("tt-inp-bio").value || me.ttBio).trim()
-        };
-        if (imgData) patch.ttAvatar = imgData;
-        Object.assign(me, patch);
-        await patchUser(me.phone, patch);
-        $("tt-edit-box").classList.add("hidden");
-        loadTT();
+      const finish = async img => {
+        const patch = { name: ($("tt-inp-name").value || me.name).trim(), ttHandle: ($("tt-inp-handle").value || me.ttHandle).trim(), ttBio: ($("tt-inp-bio").value || me.ttBio).trim() };
+        if (img) patch.ttAvatar = img;
+        Object.assign(me, patch); await patchUser(me.phone, patch); $("tt-edit-box").classList.add("hidden"); loadTT();
       };
-      if (f) { const r = new FileReader(); r.onload = () => finish(String(r.result)); r.readAsDataURL(f); }
-      else finish("");
+      if (f) { const r = new FileReader(); r.onload = () => finish(String(r.result)); r.readAsDataURL(f); } else finish("");
     };
     async function renderTTFriends() {
       const r = await fetch(`${DB}/ntrp_users.json`).catch(() => null);
       const users = r && r.ok ? Object.values((await r.json()) || {}).filter(u => u && u.phone !== me?.phone) : [];
-      const following = me?.following || {};
-      $("tt-friends-list").innerHTML = users.map(u => `
-        <div class="card-box between" style="flex-direction:row;">
-          <div><b>${esc(u.name)}</b><div class="sub">${esc(u.ttHandle || u.phone)}</div></div>
-          <button class="sm ${following[u.phone] ? "ghost" : "danger"}" onclick="toggleFollow('${esc(u.phone)}')">
-            ${following[u.phone] ? "أتابعه" : "متابعة"}
-          </button>
-        </div>
-      `).join("") || `<div class="sub">لا يوجد لاعبون آخرون حالياً</div>`;
+      const fol = me?.following || {};
+      $("tt-friends-list").innerHTML = users.map(u => `<div class="card-box between" style="flex-direction:row;"><div><b>${esc(u.name)}</b><div class="sub">${esc(u.ttHandle || u.phone)}</div></div><button class="sm ${fol[u.phone] ? "ghost" : "danger"}" onclick="toggleFollow('${esc(u.phone)}')">${fol[u.phone] ? "أتابعه" : "متابعة"}</button></div>`).join("") || `<div class="sub">لا يوجد لاعبون آخرون</div>`;
     }
     window.toggleFollow = async target => {
-      if (!me) return;
       me.following = { ...(me.following || {}) };
-      if (me.following[target]) {
-        delete me.following[target];
-        await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`, { method: "DELETE" });
-      } else {
-        me.following[target] = true;
-        await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`, { method: "PUT", body: "true" });
-      }
-      await patchUser(me.phone, { following: me.following });
-      renderTTFriends();
-      loadTT();
+      if (me.following[target]) { delete me.following[target]; await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`, { method: "DELETE" }); }
+      else { me.following[target] = true; await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`, { method: "PUT", body: "true" }); }
+      await patchUser(me.phone, { following: me.following }); renderTTFriends(); loadTT();
+    };
+    async function loadTTDM() {
+      if (!me || !dmPeer) return;
+      const room = [me.phone, dmPeer].sort().join("_");
+      const r = await fetch(`${DB}/ntrp_tt_dm/${room}.json`).catch(() => null);
+      const msgs = r && r.ok ? Object.values((await r.json()) || {}).sort((a,b) => a.ts - b.ts) : [];
+      $("tt-dm-box").innerHTML = msgs.map(m => `<div class="tt-msg ${m.phone === me.phone ? "me" : ""}">${esc(m.text)}</div>`).join("");
+    }
+    $("tt-dm-form").onsubmit = async e => {
+      e.preventDefault(); const text = $("tt-dm-input").value.trim(); if (!text || !me || !dmPeer) return; $("tt-dm-input").value = "";
+      const room = [me.phone, dmPeer].sort().join("_");
+      await fetch(`${DB}/ntrp_tt_dm/${room}.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: me.name, phone: me.phone, text, ts: Date.now() }) });
+      loadTTDM();
     };
     async function loadTT() {
       if (!me) return;
-      $("tt-top-title").textContent = `${me.name} ⌄`;
-      $("tt-handle").textContent = me.ttHandle || ("@" + me.name);
-      $("tt-bio-txt").textContent = me.ttBio || "دعمكم لا يوقف احبكمم ♥️";
-      $("tt-inp-name").value = me.name;
-      $("tt-inp-handle").value = me.ttHandle || "";
-      $("tt-inp-bio").value = me.ttBio || "";
-      if (me.ttAvatar) { $("tt-ava-img").src = me.ttAvatar; $("tt-ava-img").classList.remove("hidden"); $("tt-ava-text").classList.add("hidden"); }
-      else { $("tt-ava-text").textContent = me.name.slice(0,1); $("tt-ava-img").classList.add("hidden"); $("tt-ava-text").classList.remove("hidden"); }
+      const stories = [
+        { n:"قصتك", b:"أخبرنا ماذا حدث", p:me.phone, ava:me.ttAvatar },
+        { n:"NTRP¹", b:"", p:"0500000001", ava:"" },
+        { n:"AlSharif", b:"", p:"0500000002", ava:"" },
+        { n:"ليون تاون", b:"", p:"0500000003", ava:"" }
+      ];
+      $("tt-stories-row").innerHTML = stories.map(s => `<div class="tt-story-item" onclick="openTTDM('${s.p}','${esc(s.n)}')">${s.b ? `<span class="tt-story-bubble">${esc(s.b)}</span>` : ""}<div class="tt-story-ring"><div class="tt-story-ava">${s.ava ? `<img src="${esc(s.ava)}" alt=""/>` : esc(s.n.slice(0,2))}</div></div><span>${esc(s.n)}</span></div>`).join("");
+
+      const ur = await fetch(`${DB}/ntrp_users.json`).catch(() => null);
+      const users = ur && ur.ok ? Object.values((await ur.json()) || {}).filter(u => u && u.phone !== me.phone) : [];
+      $("tt-inbox-list").innerHTML = [
+        { name:"النشاط والمتابعون الجدد", sub:"أجاب على تعليقك في نايت تاون", phone:"0500000001", badge:"3", online:false },
+        ...users.map((u,i) => ({ name:`10 🔥 ${u.name}`, sub:"نشط الآن", phone:u.phone, badge:i===0?"1":"", online:true }))
+      ].map(row => `<div class="tt-inbox-row" onclick="openTTDM('${esc(row.phone)}','${esc(row.name)}')"><div class="row"><div class="tt-inbox-ava">${esc(row.name.slice(-2))}${row.online ? `<span class="tt-online-dot"></span>` : ""}</div><div><b>${esc(row.name)}</b><div class="sub">${esc(row.sub)}</div></div></div>${row.badge ? `<span class="tt-red-badge">${row.badge}</span>` : ""}</div>`).join("");
+
+      $("tt-prof-top-name").textContent = me.name; $("tt-handle").textContent = me.ttHandle || ("@" + me.name); $("tt-bio-txt").textContent = me.ttBio || "";
+      $("tt-inp-name").value = me.name; $("tt-inp-handle").value = me.ttHandle || ""; $("tt-inp-bio").value = me.ttBio || "";
+      if (me.ttAvatar) { $("tt-ava-img").src = me.ttAvatar; $("tt-ava-img").classList.remove("hidden"); $("tt-ava-text").classList.add("hidden"); } else { $("tt-ava-text").textContent = me.name.slice(0,1); }
 
       const r = await fetch(`${DB}/ntrp_tiktok.json`).catch(() => null);
       const all = r && r.ok ? Object.entries((await r.json()) || {}).reverse() : [];
-      const mine = all.filter(([, p]) => p.phone === me.phone);
+      const mine = all.filter(([,p]) => p.phone === me.phone);
       $("tt-cnt-following").textContent = Object.keys(me.following || {}).length;
       $("tt-cnt-followers").textContent = Object.keys(me.followers || {}).length;
-      $("tt-cnt-likes").textContent = mine.reduce((s, [, p]) => s + Number(p.likes || 0), 0);
-
-      $("tt-my-grid").innerHTML = mine.map(([, p]) => `
-        <div class="tt-thumb">▶ ${Number(p.likes || 0)} • ${esc(p.caption.slice(0,14))}</div>
-      `).join("") || `<div class="sub" style="grid-column:span 3;text-align:center;padding:18px;">انشر أول مقطع لك من تبويب الرئيسية (+)</div>`;
-
-      $("tt-feed-list").innerHTML = all.map(([k, p]) => `
-        <div class="card-box">
-          <div class="between"><b>@${esc(p.name)}</b><span class="sub">${esc(p.time || "")}</span></div>
-          <div>${esc(p.caption)}</div>
-          ${p.video ? `<video src="${esc(p.video)}" controls playsinline style="width:100%;border-radius:12px;max-height:260px;"></video>` : ""}
-          <div class="row">
-            <button class="sm ghost" onclick="ttLike('${k}',${Number(p.likes || 0)})">♥ ${Number(p.likes || 0)}</button>
-          </div>
-        </div>
-      `).join("");
+      $("tt-cnt-likes").textContent = mine.reduce((s,[,p]) => s + Number(p.likes || 0), 0);
+      $("tt-my-grid").innerHTML = mine.map(([,p]) => `<div class="tt-thumb">${p.video ? `<video src="${esc(p.video)}" muted playsinline></video>` : ""}<span>▷ ${Number(p.likes || 0)}</span></div>`).join("") || `<div class="sub" style="grid-column:span 3;text-align:center;padding:16px;">لا توجد مقاطع بعد</div>`;
+      $("tt-feed-list").innerHTML = all.map(([k,p]) => `<div class="card-box"><div class="between"><b>@${esc(p.name)}</b><span class="sub">${esc(p.time || "")}</span></div><div>${esc(p.caption)}</div>${p.video ? `<video src="${esc(p.video)}" controls playsinline style="width:100%;border-radius:12px;max-height:260px;"></video>` : ""}<div class="row"><button class="sm ghost" onclick="ttLike('${k}',${Number(p.likes||0)})">♥ ${Number(p.likes||0)}</button></div></div>`).join("");
     }
-    window.ttLike = async (k, l) => {
-      await fetch(`${DB}/ntrp_tiktok/${k}/likes.json`, { method: "PUT", body: JSON.stringify(l + 1) });
-      loadTT();
-    };
+    window.ttLike = async (k,l) => { await fetch(`${DB}/ntrp_tiktok/${k}/likes.json`, { method: "PUT", body: JSON.stringify(l+1) }); loadTT(); };
     $("tt-post-form").onsubmit = async e => {
-      e.preventDefault();
-      if (!me) return;
-      const cap = $("tt-post-cap").value.trim();
-      const video = $("tt-post-url").value.trim();
-      if (!cap) return;
+      e.preventDefault(); const cap = $("tt-post-cap").value.trim(), video = $("tt-post-url").value.trim(); if (!cap || !me) return;
       $("tt-post-cap").value = ""; $("tt-post-url").value = "";
-      await fetch(`${DB}/ntrp_tiktok.json`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: me.name, phone: me.phone, caption: cap, video, likes: 0, time: nowTime(), ts: Date.now() })
-      });
+      await fetch(`${DB}/ntrp_tiktok.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: me.name, phone: me.phone, caption: cap, video, likes: 0, time: nowTime(), ts: Date.now() }) });
       loadTT();
     };
 
-    /* Real X Feed */
+    /* X (Twitter) */
+    window.setXMode = m => { xMode = m; $("x-t-all").classList.toggle("on",m==="all"); $("x-t-fol").classList.toggle("on",m==="following"); $("x-t-me").classList.toggle("on",m==="mine"); loadX(); };
     async function loadX() {
       if (!me) return;
       $("x-me-tag").textContent = `${me.name} • ${fmtPhone(me.phone)}`;
       const r = await fetch(`${DB}/ntrp_social/x.json`).catch(() => null);
-      const list = r && r.ok ? Object.entries((await r.json()) || {}).reverse() : [];
-      $("x-list").innerHTML = list.map(([k, p]) => `
-        <div class="card-box">
-          <div class="between"><b>${esc(p.name)} <span style="color:#1d9bf0;">✓</span></b><span class="sub">${esc(p.time || "")}</span></div>
-          <div>${esc(p.text)}</div>
-          <div class="row"><button class="sm ghost" onclick="xLike('${k}',${Number(p.likes || 0)})">♥ ${Number(p.likes || 0)}</button></div>
-        </div>
-      `).join("");
+      let list = r && r.ok ? Object.entries((await r.json()) || {}).reverse() : [];
+      const fol = me.following || {};
+      if (xMode === "mine") list = list.filter(([,p]) => p.phone === me.phone);
+      else if (xMode === "following") list = list.filter(([,p]) => !!fol[p.phone]);
+      $("x-list").innerHTML = list.map(([k,p]) => {
+        const likes = Number(p.likes || 0), reps = Number(p.reposts || 0), liked = likedX.has(k);
+        return `<div class="x-tweet"><div class="x-ava">𝕏</div><div style="flex:1;"><div class="between"><b>${esc(p.name)} <span style="color:#1d9bf0;">✓</span></b><span class="sub">${esc(p.time || "")}</span></div><div style="margin:3px 0;">${esc(p.text)}</div><div class="x-actions"><span>💬</span><span onclick="xRep('${k}',${reps})">↻ ${reps}</span><span class="${liked?"liked":""}" onclick="xLike('${k}',${likes})">♥ ${likes}</span></div></div></div>`;
+      }).join("");
     }
-    window.xLike = async (k, l) => {
-      await fetch(`${DB}/ntrp_social/x/${k}/likes.json`, { method: "PUT", body: JSON.stringify(l + 1) });
-      loadX();
-    };
+    window.xLike = async (k,l) => { const next = likedX.has(k) ? Math.max(0,l-1) : l+1; likedX.has(k) ? likedX.delete(k) : likedX.add(k); await fetch(`${DB}/ntrp_social/x/${k}/likes.json`, { method: "PUT", body: JSON.stringify(next) }); loadX(); };
+    window.xRep = async (k,rp) => { await fetch(`${DB}/ntrp_social/x/${k}/reposts.json`, { method: "PUT", body: JSON.stringify(rp+1) }); loadX(); };
     $("x-form").onsubmit = async e => {
-      e.preventDefault();
-      if (!me) return;
-      const text = $("x-msg").value.trim();
-      if (!text) return;
-      $("x-msg").value = "";
-      await fetch(`${DB}/ntrp_social/x.json`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: me.name, phone: me.phone, text, likes: 0, time: nowTime(), ts: Date.now() })
-      });
+      e.preventDefault(); const text = $("x-msg").value.trim(); if (!text || !me) return;
+      $("x-msg").value = ""; $("x-cnt").textContent = "280";
+      await fetch(`${DB}/ntrp_social/x.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: me.name, phone: me.phone, text, likes: 0, reposts: 0, time: nowTime(), ts: Date.now() }) });
       loadX();
     };
 
-    /* Phone & Calls */
-    window.pressDial = k => { $("dial-input").value = ($("dial-input").value || "") + k; };
-    window.backDial = () => { $("dial-input").value = ($("dial-input").value || "").slice(0, -1); };
-    window.startCall = async raw => {
-      if (!me) return;
-      const to = norm(raw); if (!to) return;
-      const tgt = await getUser(to);
-      activeCallId = "call_" + Date.now();
-      await fetch(`${DB}/ntrp_calls/${encodeURIComponent(to)}.json`, {
-        method: "PUT", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: activeCallId, fromPhone: me.phone, fromName: me.name, status: "ringing", ts: Date.now() })
-      });
-      $("phone-keypad-view").classList.add("hidden");
-      $("call-active-view").classList.remove("hidden");
-      $("call-target-name").textContent = tgt?.name || fmtPhone(to);
-    };
-    window.acceptCall = () => {
-      if (!incomingCallObj) return;
-      $("incoming-call").classList.add("hidden");
-      openApp("phone");
-      $("phone-keypad-view").classList.add("hidden");
-      $("call-active-view").classList.remove("hidden");
-      $("call-target-name").textContent = incomingCallObj.fromName;
-    };
-    window.rejectCall = async () => {
-      $("incoming-call").classList.add("hidden");
-      if (me) await fetch(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`, { method: "DELETE" });
-      incomingCallObj = null;
-    };
-    window.endCall = async () => {
-      $("call-active-view").classList.add("hidden");
-      $("phone-keypad-view").classList.remove("hidden");
-      if (me) await fetch(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`, { method: "DELETE" });
-    };
+    /* Phone, Chat, Bank, Haraj, RP Store, Gov, Calc */
+    window.pressDial = k => $("dial-input").value = ($("dial-input").value || "") + k;
+    window.backDial = () => $("dial-input").value = ($("dial-input").value || "").slice(0,-1);
+    window.startCall = async raw => { const to = norm(raw); if (!to || !me) return; const tgt = await getUser(to); await fetch(`${DB}/ntrp_calls/${encodeURIComponent(to)}.json`, { method: "PUT", body: JSON.stringify({ id: "c_"+Date.now(), fromPhone: me.phone, fromName: me.name, status: "ringing" }) }); $("phone-keypad-view").classList.add("hidden"); $("call-active-view").classList.remove("hidden"); $("call-target-name").textContent = tgt?.name || fmtPhone(to); };
+    window.acceptCall = () => { $("incoming-call").classList.add("hidden"); openApp("phone"); $("phone-keypad-view").classList.add("hidden"); $("call-active-view").classList.remove("hidden"); $("call-target-name").textContent = incomingCallObj.fromName; };
+    window.rejectCall = async () => { $("incoming-call").classList.add("hidden"); if (me) await fetch(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`, { method: "DELETE" }); };
+    window.endCall = async () => { $("call-active-view").classList.add("hidden"); $("phone-keypad-view").classList.remove("hidden"); if (me) await fetch(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`, { method: "DELETE" }); };
 
-    /* Messages / Chat */
-    function renderDMContacts() {
-      const c = me?.dmContacts || {};
-      $("dm-contacts").innerHTML = Object.entries(c).map(([p, n]) => `
-        <button class="ghost" style="text-align:right;" onclick="openDM('${esc(p)}')">💬 ${esc(n)} (${fmtPhone(p)})</button>
-      `).join("");
-    }
-    window.openDMByInput = async () => {
-      const p = norm($("dm-new-phone").value);
-      if (!p || !me) return;
-      const u = await getUser(p);
-      me.dmContacts = { ...(me.dmContacts || {}), [p]: u?.name || fmtPhone(p) };
-      await patchUser(me.phone, { dmContacts: me.dmContacts });
-      renderDMContacts();
-      openDM(p);
-    };
+    function renderDMContacts() { $("dm-contacts").innerHTML = Object.entries(me?.dmContacts || {}).map(([p,n]) => `<button class="ghost" style="text-align:right;" onclick="openDM('${esc(p)}')">💬 ${esc(n)} (${fmtPhone(p)})</button>`).join(""); }
+    window.openDMByInput = async () => { const p = norm($("dm-new-phone").value); if (!p || !me) return; const u = await getUser(p); me.dmContacts = { ...(me.dmContacts||{}), [p]: u?.name || fmtPhone(p) }; await patchUser(me.phone, { dmContacts: me.dmContacts }); renderDMContacts(); openDM(p); };
     window.openDM = p => { dmPeer = p; loadChat(); };
-    async function loadChat() {
-      if (!me || !dmPeer) return;
-      const room = [me.phone, dmPeer].sort().join("_");
-      const r = await fetch(`${DB}/ntrp_dm/${room}.json`).catch(() => null);
-      const msgs = r && r.ok ? Object.values((await r.json()) || {}).sort((a,b) => a.ts - b.ts) : [];
-      $("chat-box").innerHTML = msgs.map(m => `<div class="msg ${m.phone === me.phone ? "me" : ""}"><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`).join("");
-    }
-    $("chat-form").onsubmit = async e => {
-      e.preventDefault();
-      const text = $("chat-input").value.trim();
-      if (!me || !dmPeer || !text) return;
-      $("chat-input").value = "";
-      const room = [me.phone, dmPeer].sort().join("_");
-      await fetch(`${DB}/ntrp_dm/${room}.json`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: me.name, phone: me.phone, text, ts: Date.now() })
-      });
-      loadChat();
-    };
+    async function loadChat() { if (!me || !dmPeer) return; const r = await fetch(`${DB}/ntrp_dm/${[me.phone,dmPeer].sort().join("_")}.json`).catch(() => null); const msgs = r && r.ok ? Object.values((await r.json()) || {}).sort((a,b) => a.ts - b.ts) : []; $("chat-box").innerHTML = msgs.map(m => `<div class="msg ${m.phone===me.phone?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`).join(""); }
+    $("chat-form").onsubmit = async e => { e.preventDefault(); const text = $("chat-input").value.trim(); if (!text || !me || !dmPeer) return; $("chat-input").value = ""; await fetch(`${DB}/ntrp_dm/${[me.phone,dmPeer].sort().join("_")}.json`, { method: "POST", body: JSON.stringify({ name: me.name, phone: me.phone, text, ts: Date.now() }) }); loadChat(); };
 
-    /* Bank, Haraj, RP Store, Gov, Calculator */
-    function renderBank() {
-      if (!me) return;
-      $("bank-bal").textContent = `$${Number(me.balance || 0).toLocaleString()}`;
-      $("bank-card-num").textContent = fmtPhone(me.phone);
-      $("tx-history").innerHTML = (me.txHistory || []).slice().reverse().map(t => `<div class="card-box"><b>إلى ${fmtPhone(t.to)} — $${t.amt}</b></div>`).join("");
-    }
-    $("tx-send").onclick = async () => {
-      const to = norm($("tx-to").value), amt = Number($("tx-amt").value || 0);
-      if (!me || !to || amt <= 0 || Number(me.balance || 0) < amt) return notify("المحفظة", "تحقق من الرقم والرصيد");
-      const tgt = await getUser(to); if (!tgt) return notify("المحفظة", "الرقم غير مسجل");
-      me.balance = Number(me.balance) - amt;
-      me.txHistory = [...(me.txHistory || []), { to, amt }];
-      await Promise.all([
-        patchUser(me.phone, { balance: me.balance, txHistory: me.txHistory }),
-        patchUser(to, { balance: Number(tgt.balance || 0) + amt })
-      ]);
-      renderBank();
-      notify("المحفظة", `تم تحويل $${amt}`);
-    };
-
-    async function loadHaraj() {
-      const r = await fetch(`${DB}/ntrp_haraj.json`).catch(() => null);
-      const list = r && r.ok ? Object.values((await r.json()) || {}).reverse() : [];
-      $("haraj-list").innerHTML = list.map(p => `<div class="card-box"><b>${esc(p.title)}</b><div class="sub">$${esc(p.price)} • ${esc(p.by)}</div></div>`).join("");
-    }
-    $("haraj-form").onsubmit = async e => {
-      e.preventDefault();
-      if (!me) return;
-      await fetch(`${DB}/ntrp_haraj.json`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title: $("haraj-title").value.trim(), price: $("haraj-price").value.trim(), by: me.name, ts: Date.now() })
-      });
-      $("haraj-title").value = ""; $("haraj-price").value = "";
-      loadHaraj();
-    };
-
-    function renderRPStore() {
-      $("rpstore-list").innerHTML = RP_ITEMS.map(it => `
-        <div class="card-box between" style="flex-direction:row;">
-          <b>${esc(it.name)} (${it.price === 0 ? "مجاني" : "$" + it.price})</b>
-          <button class="sm" onclick="buyRP('${it.id}')">استلام</button>
-        </div>
-      `).join("");
-    }
-    window.buyRP = async id => {
-      const it = RP_ITEMS.find(x => x.id === id);
-      if (!me || !it || Number(me.balance || 0) < it.price) return notify("متجر RP", "الرصيد لا يكفي");
-      me.balance -= it.price;
-      if (it.car) me.cars = { ...(me.cars || {}), [id]: it.name };
-      else me.bag = { ...(me.bag || {}), [it.name]: Number(me.bag?.[it.name] || 0) + 1 };
-      await patchUser(me.phone, { balance: me.balance, cars: me.cars, bag: me.bag });
-      notify("متجر RP", `تمت إضافة ${it.name}`);
-    };
-    function renderBag() {
-      $("bag-list").innerHTML = Object.entries(me?.bag || {}).map(([k, v]) => `<div class="card-box"><b>${esc(k)} ×${v}</b></div>`).join("") || `<div class="sub">الحقيبة فارغة</div>`;
-    }
-    function renderGarage() {
-      $("garage-list").innerHTML = Object.values(me?.cars || {}).map(c => `<div class="card-box"><b>🚗 ${esc(c)}</b></div>`).join("") || `<div class="sub">لا توجد سيارات</div>`;
-    }
-    function renderRobbery() {
-      $("robbery-list").innerHTML = ROBBERIES.map(r => `<div class="between"><span>${r}</span><button class="sm danger" onclick="sendRobbery('${r}')">بلاغ</button></div>`).join("");
-    }
-    window.sendRobbery = async place => {
-      if (!me) return;
-      await fetch(`${DB}/ntrp_alerts.json`, { method: "POST", body: JSON.stringify({ place, by: me.name, phone: me.phone, ts: Date.now() }) });
-      notify("الحكومة", `تم إرسال بلاغ: ${place}`);
-    };
-    window.submitMilitaryApp = async () => {
-      if (!me) return;
-      await fetch(`${DB}/ntrp_job_apps.json`, { method: "POST", body: JSON.stringify({ name: me.name, exp: $("mil-exp").value, phone: me.phone, ts: Date.now() }) });
-      notify("الحكومة", "تم رفع طلب التقديم للعسكرية");
-    };
-    $("absher-save").onclick = async () => {
-      const n = $("absher-name").value.trim();
-      if (!me || !n) return;
-      me.name = n;
-      await patchUser(me.phone, { name: n });
-      notify("أبشر", "تم تحديث الاسم");
-    };
-    window.calcKey = k => {
-      if (k === "C") calcExpr = "";
-      else if (k === "=") { try { calcExpr = String(Function("return " + calcExpr)()); } catch { calcExpr = "0"; } }
-      else calcExpr += k;
-      $("calc-disp").textContent = calcExpr || "0";
-    };
-
-    $("save-settings").onclick = () => {
-      const p = ($("set-pin").value || "").replace(/\D/g, "");
-      if (p.length === 4) localStorage.setItem(PIN_KEY, p);
-      else localStorage.removeItem(PIN_KEY);
-      notify("الإعدادات", "تم حفظ إعدادات الآيفون");
-    };
+    function renderBank() { if (!me) return; $("bank-bal").textContent = `$${Number(me.balance||0).toLocaleString()}`; $("bank-card-num").textContent = fmtPhone(me.phone); $("tx-history").innerHTML = (me.txHistory||[]).slice().reverse().map(t => `<div class="card-box"><b>إلى ${fmtPhone(t.to)} — $${t.amt}</b></div>`).join(""); }
+    $("tx-send").onclick = async () => { const to = norm($("tx-to").value), amt = Number($("tx-amt").value||0); if (!me || !to || amt <= 0 || Number(me.balance||0) < amt) return; const tgt = await getUser(to); if (!tgt) return; me.balance -= amt; me.txHistory = [...(me.txHistory||[]), { to, amt }]; await Promise.all([patchUser(me.phone, { balance: me.balance, txHistory: me.txHistory }), patchUser(to, { balance: Number(tgt.balance||0)+amt })]); renderBank(); notify("المحفظة", `تم تحويل $${amt}`); };
+    async function loadHaraj() { const r = await fetch(`${DB}/ntrp_haraj.json`).catch(() => null); const list = r && r.ok ? Object.values((await r.json()) || {}).reverse() : []; $("haraj-list").innerHTML = list.map(p => `<div class="card-box"><b>${esc(p.title)}</b><div class="sub">$${esc(p.price)} • ${esc(p.by)}</div></div>`).join(""); }
+    $("haraj-form").onsubmit = async e => { e.preventDefault(); if (!me) return; await fetch(`${DB}/ntrp_haraj.json`, { method: "POST", body: JSON.stringify({ title: $("haraj-title").value.trim(), price: $("haraj-price").value.trim(), by: me.name, ts: Date.now() }) }); $("haraj-title").value = ""; $("haraj-price").value = ""; loadHaraj(); };
+    function renderRPStore() { $("rpstore-list").innerHTML = RP_ITEMS.map(it => `<div class="card-box between" style="flex-direction:row;"><b>${esc(it.name)} (${it.price===0?"مجاني":"$"+it.price})</b><button class="sm" onclick="buyRP('${it.id}')">استلام</button></div>`).join(""); }
+    window.buyRP = async id => { const it = RP_ITEMS.find(x => x.id === id); if (!me || !it || Number(me.balance||0) < it.price) return; me.balance -= it.price; if (it.car) me.cars = { ...(me.cars||{}), [id]: it.name }; else me.bag = { ...(me.bag||{}), [it.name]: Number(me.bag?.[it.name]||0)+1 }; await patchUser(me.phone, { balance: me.balance, cars: me.cars, bag: me.bag }); notify("متجر RP", `تمت إضافة ${it.name}`); };
+    function renderBag() { $("bag-list").innerHTML = Object.entries(me?.bag||{}).map(([k,v]) => `<div class="card-box"><b>${esc(k)} ×${v}</b></div>`).join("") || `<div class="sub">فارغة</div>`; }
+    function renderGarage() { $("garage-list").innerHTML = Object.values(me?.cars||{}).map(c => `<div class="card-box"><b>🚗 ${esc(c)}</b></div>`).join("") || `<div class="sub">لا توجد سيارات</div>`; }
+    function renderRobbery() { $("robbery-list").innerHTML = ROBBERIES.map(r => `<div class="between"><span>${r}</span><button class="sm danger" onclick="sendRobbery('${r}')">بلاغ</button></div>`).join(""); }
+    window.sendRobbery = async place => { if (!me) return; await fetch(`${DB}/ntrp_alerts.json`, { method: "POST", body: JSON.stringify({ place, by: me.name, phone: me.phone, ts: Date.now() }) }); notify("الحكومة", `بلاغ: ${place}`); };
+    window.submitMilitaryApp = async () => { if (!me) return; await fetch(`${DB}/ntrp_job_apps.json`, { method: "POST", body: JSON.stringify({ name: me.name, exp: $("mil-exp").value, phone: me.phone, ts: Date.now() }) }); notify("الحكومة", "تم الإرسال"); };
+    $("absher-save").onclick = async () => { const n = $("absher-name").value.trim(); if (!n || !me) return; me.name = n; await patchUser(me.phone, { name: n }); notify("أبشر", "تم التحديث"); };
+    window.calcKey = k => { if (k === "C") calcExpr = ""; else if (k === "=") { try { calcExpr = String(Function("return " + calcExpr)()); } catch { calcExpr = "0"; } } else calcExpr += k; $("calc-disp").textContent = calcExpr || "0"; };
+    $("save-settings").onclick = () => { const p = ($("set-pin").value||"").replace(/\D/g,""); p.length===4 ? localStorage.setItem(PIN_KEY,p) : localStorage.removeItem(PIN_KEY); notify("الإعدادات", "تم الحفظ"); };
     $("logout-btn").onclick = () => { localStorage.removeItem(S_KEY); me = null; openApp("auth"); };
     document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openApp(b.dataset.open));
 
-    /* Live Sync Polling */
     setInterval(async () => {
       if (!me) return;
-      const [u, callRes] = await Promise.all([
-        getUser(me.phone).catch(() => null),
-        fetch(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`).then(r => r.ok ? r.json() : null).catch(() => null)
-      ]);
+      const [u, callRes] = await Promise.all([getUser(me.phone).catch(()=>null), fetch(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`).then(r=>r.ok?r.json():null).catch(()=>null)]);
       if (u) { me = { ...me, ...u }; syncFooterPhone(); }
-      if (callRes && callRes.status === "ringing" && callRes.id !== seenCallId) {
-        seenCallId = callRes.id;
-        incomingCallObj = callRes;
-        $("inc-caller").textContent = `${callRes.fromName} (${fmtPhone(callRes.fromPhone)})`;
-        $("incoming-call").classList.remove("hidden");
-      }
+      if (callRes && callRes.status === "ringing" && callRes.id !== seenCallId) { seenCallId = callRes.id; incomingCallObj = callRes; $("inc-caller").textContent = `${callRes.fromName} (${fmtPhone(callRes.fromPhone)})`; $("incoming-call").classList.remove("hidden"); }
     }, 2000);
 
     (async function init() {
-      renderMiniCalendar();
-      renderHome();
+      renderMiniCalendar(); renderHome();
       const sp = localStorage.getItem(S_KEY);
-      if (sp) {
-        const u = await getUser(sp);
-        if (u) {
-          me = u;
-          syncFooterPhone();
-          renderHome();
-          if (getPin()) lockPhone();
-          openApp("home");
-          return;
-        }
-      }
+      if (sp) { const u = await getUser(sp); if (u) { me = u; syncFooterPhone(); renderHome(); if (getPin()) lockPhone(); openApp("home"); return; } }
       openApp("auth");
     })();
   </script>
