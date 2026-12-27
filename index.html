@@ -6,20 +6,20 @@
   <title>¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP — iPhone 18 Pro Max</title>
   <style>
     :root {
-      --glass: rgba(20, 20, 24, 0.88);
-      --glass-2: rgba(34, 34, 40, 0.96);
+      --glass: rgba(24, 24, 28, 0.86);
+      --glass-2: rgba(38, 38, 44, 0.96);
       --text: #ffffff;
       --muted: rgba(255,255,255,.72);
       --accent: #0a84ff;
       --danger: #ff3b30;
-      --border: rgba(255,255,255,.15);
+      --border: rgba(255,255,255,.16);
       --brightness: 1;
       --wp: #000000;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; min-height: 100dvh;
-      background: #000000;
+      background: radial-gradient(circle at 50% 0%, #1c1d24, #000000 72%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Tahoma, sans-serif;
       display: flex; justify-content: center; align-items: center; padding: 0;
@@ -27,8 +27,12 @@
     .phone {
       position: relative; width: 100%; max-width: 438px; height: min(1260px, 100dvh);
       background: var(--wp); background-size: cover; background-position: center;
-      border-radius: 56px; padding: 8px 12px 10px;
-      box-shadow: 0 0 0 2px #3f3f46, 0 0 0 5px #09090b, 0 34px 100px rgba(0,0,0,.98);
+      border-radius: 58px; padding: 8px 12px 10px;
+      box-shadow:
+        inset 0 0 0 2px #52525b,
+        0 0 0 2px #27272a,
+        0 0 0 5px #09090b,
+        0 38px 110px rgba(0,0,0,.98);
       overflow: hidden; display: flex; flex-direction: column;
       filter: brightness(var(--brightness));
     }
@@ -38,34 +42,62 @@
     .phone.light-theme .app-home-bar span { background: #09090b; }
     .phone.in-app .dock,
     .phone.in-app > .home-bar { display: none !important; }
-    .status-ios { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 8px; font-size: 14px; font-weight: 700; position: relative; z-index: 50; }
-    .status-icons { display: flex; align-items: center; gap: 6px; font-size: 12px; }
-    .bat-pill { background: #fff; color: #000; border-radius: 7px; padding: 1px 6px; font-size: 11px; font-weight: 800; }
-    .island { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 124px; height: 33px; background: #000; border-radius: 999px; display: flex; align-items: center; justify-content: flex-end; padding: 0 11px; z-index: 55; }
-    .cam { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2563eb, #090d16 72%); }
 
-    .banner { position: absolute; top: 54px; left: 12px; right: 12px; z-index: 75; background: rgba(28, 28, 32, 0.97); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.2); border-radius: 22px; padding: 11px 14px; color: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.85); transition: transform .22s ease, opacity .22s ease; }
+    /* Hardware side buttons visual hints */
+    .phone::before {
+      content: ""; position: absolute; left: -3px; top: 185px; width: 3px; height: 120px;
+      border-radius: 4px 0 0 4px; background: linear-gradient(180deg,#71717a,#27272a);
+      box-shadow: 0 148px 0 #3f3f46; pointer-events: none;
+    }
+    .phone::after {
+      content: ""; position: absolute; right: -3px; top: 235px; width: 3px; height: 86px;
+      border-radius: 0 4px 4px 0; background: linear-gradient(180deg,#71717a,#27272a);
+      pointer-events: none;
+    }
+
+    .status-ios { display: flex; justify-content: space-between; align-items: center; padding: 11px 18px 8px; font-size: 14px; font-weight: 700; position: relative; z-index: 62; }
+    .status-icons { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+    .bat-pill { position: relative; background: #fff; color: #000; border-radius: 7px; padding: 1px 6px; font-size: 11px; font-weight: 800; }
+    .bat-pill::after { content: ""; position: absolute; right: -3px; top: 50%; transform: translateY(-50%); width: 2px; height: 7px; background: rgba(255,255,255,.7); border-radius: 0 2px 2px 0; }
+
+    /* Interactive Dynamic Island */
+    .island {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      width: 126px; height: 34px; background: #000; border-radius: 999px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 11px;
+      z-index: 68; transition: width .28s cubic-bezier(.22,1,.36,1), height .28s cubic-bezier(.22,1,.36,1), border-radius .28s ease;
+      cursor: pointer; box-shadow: 0 0 0 1px rgba(255,255,255,.08);
+    }
+    .island.expanded { width: 320px; height: 58px; border-radius: 28px; }
+    .island-live { font-size: 11px; font-weight: 700; color: #34d399; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; display: none; }
+    .island.expanded .island-live { display: block; }
+    .cam { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2563eb, #090d16 72%); flex-shrink: 0; margin-inline-start: auto; }
+
+    .banner { position: absolute; top: 56px; left: 12px; right: 12px; z-index: 78; background: rgba(28, 28, 32, 0.97); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.2); border-radius: 22px; padding: 11px 14px; color: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.85); transition: transform .22s ease, opacity .22s ease; }
     .banner.alert { border-color: #f59e0b; background: rgba(74, 56, 18, 0.98); }
     .banner.hide { opacity: 0; transform: translateY(-24px); pointer-events: none; }
     .banner-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #fde68a; font-weight: 800; }
 
-    .incoming-call { position: absolute; top: 54px; left: 12px; right: 12px; z-index: 82; background: rgba(15, 23, 42, 0.98); border: 1px solid rgba(52, 211, 153, .55); border-radius: 24px; padding: 14px; color: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.92); }
+    .incoming-call { position: absolute; top: 56px; left: 12px; right: 12px; z-index: 84; background: rgba(15, 23, 42, 0.98); border: 1px solid rgba(52, 211, 153, .55); border-radius: 24px; padding: 14px; color: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.92); }
 
-    /* Lock Screen — NEXA RP Curves + Clean Hierarchy */
-    .lock-screen { position: absolute; inset: 0; z-index: 60; background: var(--wp); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 94px 22px 28px; text-align: center; }
-    .lock-screen::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.36); z-index: 0; }
-    .lock-curves { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: .78; }
+    /* Real iOS Lock Screen */
+    .lock-screen { position: absolute; inset: 0; z-index: 60; background: var(--wp); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 98px 22px 26px; text-align: center; transition: transform .32s cubic-bezier(.22,1,.36,1), opacity .28s ease; }
+    .lock-screen.unlocked-anim { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .lock-screen::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,.22) 50%, rgba(0,0,0,.55) 100%); z-index: 0; }
+    .lock-curves { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: .75; }
     .lock-screen > :not(.lock-curves) { position: relative; z-index: 2; }
-    .lock-clock { font-size: 64px; font-weight: 800; letter-spacing: -2px; line-height: 1.02; }
-    .lock-bottom-row { width: 100%; max-width: 310px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .lock-circle-btn { width: 52px; height: 52px; border-radius: 999px; border: 1px solid rgba(255,255,255,.26); background: rgba(24,24,28,.75); color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; }
-    .arrow-unlock { width: 64px; height: 64px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.16); color: #fff; font-size: 26px; cursor: pointer; }
+    .lock-padlock { font-size: 18px; margin-bottom: 6px; opacity: .9; }
+    .lock-clock { font-size: 74px; font-weight: 800; letter-spacing: -2.5px; line-height: 1; text-shadow: 0 6px 24px rgba(0,0,0,.45); }
+    .lock-bottom-row { width: 100%; max-width: 320px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .lock-circle-btn { width: 52px; height: 52px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(24,24,28,.72); backdrop-filter: blur(14px); color: #fff; font-size: 19px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .lock-swipe-hint { font-size: 12px; font-weight: 700; letter-spacing: .3px; color: rgba(255,255,255,.92); cursor: pointer; padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
+    .lock-home-indicator { width: 138px; height: 5px; border-radius: 999px; background: #fff; margin-top: 12px; opacity: .92; cursor: pointer; }
     .pin-box { width: 100%; max-width: 280px; }
     .pin-dots { display: flex; gap: 14px; justify-content: center; margin: 12px 0; }
     .pin-dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #fff; }
     .pin-dot.on { background: #fff; }
     .pin-pad { display: grid; grid-template-columns: repeat(3, 68px); gap: 12px; justify-content: center; direction: ltr; }
-    .pin-btn { width: 68px; height: 68px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.14); color: #fff; font-size: 24px; font-weight: 600; cursor: pointer; }
+    .pin-btn { width: 68px; height: 68px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.16); color: #fff; font-size: 24px; font-weight: 600; cursor: pointer; }
 
     .screens { position: relative; flex: 1; overflow: hidden; display: flex; flex-direction: column; z-index: 2; }
     #app-home { display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; padding: 6px 4px; }
@@ -130,7 +162,7 @@
     .list-item { display: flex; flex-direction: column; gap: 6px; padding: 11px; border-radius: 16px; background: var(--glass-2); border: 1px solid var(--border); font-size: 13px; }
     .rob-gap { height: 14px; }
     .list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .link-name { background: none; border: none; padding: 0; width: auto; color: #3b82f6; font-weight: 800; font-size: 13px; }
+    .link-name { background: none; border: none; padding: 0; width: auto; color: #e4e4e7; font-weight: 800; font-size: 13px; }
     .contact-btn { width: 100%; text-align: right; padding: 11px; border-radius: 16px; background: var(--glass-2); color: var(--text); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .ava { width: 44px; height: 44px; border-radius: 999px; object-fit: cover; background: #262936; color: #fff; border: 1px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; overflow: hidden; }
     .ava img { width: 100%; height: 100%; object-fit: cover; }
@@ -142,13 +174,19 @@
     .wa-search { background: #1f2c34; border-radius: 999px; padding: 9px 14px; font-size: 13px; color: #e2e8f0; border: none; }
     .wa-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11px; text-align: center; }
 
-    /* X / NexTweet Style */
-    .x-shell { background: #090a0d; color: #f4f4f5; }
-    .x-pill-bar { display: flex; gap: 6px; background: rgba(255,255,255,.06); padding: 4px; border-radius: 14px; margin-bottom: 8px; }
-    .x-pill-bar button { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
-    .x-tweet-card { display: flex; flex-direction: column; gap: 7px; padding: 12px; border-radius: 18px; background: #14161c; border: 1px solid rgba(255,255,255,.1); font-size: 13px; }
-    .x-media-img { width: 100%; max-height: 190px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); }
-    .x-actions-bar { display: flex; justify-content: space-between; font-size: 11px; color: #a1a1aa; padding-top: 4px; border-top: 1px solid rgba(255,255,255,.07); }
+    /* Authentic X / Twitter Feed Details */
+    .x-shell { background: #000000; color: #e7e9ea; padding-top: 0; }
+    .x-sticky-head { position: sticky; top: 0; z-index: 20; background: rgba(0,0,0,.84); backdrop-filter: blur(14px); border-bottom: 1px solid #2f3336; padding: 10px 4px 0; }
+    .x-nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 13px; font-weight: 700; margin-top: 8px; }
+    .x-nav-tabs span { padding: 10px 4px; cursor: pointer; color: #71767b; border-bottom: 3px solid transparent; }
+    .x-nav-tabs span.on { color: #e7e9ea; border-bottom-color: #1d9bf0; }
+    .x-verified { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 999px; background: #1d9bf0; color: #fff; font-size: 9px; margin-inline-start: 3px; }
+    .x-tweet-card { display: flex; gap: 10px; padding: 12px 4px; border-bottom: 1px solid #2f3336; font-size: 13.5px; }
+    .x-tweet-body { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .x-media-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 16px; border: 1px solid #2f3336; }
+    .x-actions-bar { display: flex; justify-content: space-between; font-size: 12px; color: #71767b; padding-top: 4px; }
+    .x-actions-bar span { cursor: pointer; }
+    .x-counter { font-size: 11px; color: #71767b; }
 
     /* TikTok Shell + Fixed Bars + Real Stage */
     .tt-shell { background: #000; color: #fff; border-radius: 30px; padding: 0 10px 8px; border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 8px; height: 100%; overflow: hidden; }
@@ -182,7 +220,7 @@
     .tt-plus { width: 42px; height: 28px; border-radius: 9px; background: #fff; color: #000; font-size: 18px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; border-left: 3px solid #00f2ea; border-right: 3px solid #fe2c55; }
     .inbox-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px; border-radius: 14px; background: rgba(255,255,255,.04); cursor: pointer; }
     .badge-red { background: #fe2c55; color: #fff; border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 800; }
-    .reply-box { display: flex; flex-direction: column; gap: 4px; padding-right: 10px; border-right: 2px solid var(--border); }
+    .reply-box { display: flex; flex-direction: column; gap: 4px; padding-right: 10px; border-right: 2px solid #2f3336; }
     .wp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 6px; }
     .wp-tile { height: 78px; border-radius: 16px; border: 1px solid var(--border); display: flex; align-items: flex-end; padding: 8px; font-size: 12px; font-weight: 800; cursor: pointer; background-size: cover; background-position: center; }
     .ios-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(120,120,128,.16); padding: 5px; border-radius: 16px; }
@@ -193,7 +231,10 @@
 <body>
   <div class="phone">
     <audio id="remote-audio" autoplay playsinline></audio>
-    <div class="island"><span class="cam"></span></div>
+    <div class="island" id="island" onclick="toggleIsland()">
+      <span class="island-live" id="island-live">Night Town • 5G</span>
+      <span class="cam"></span>
+    </div>
     <div class="status-ios">
       <span id="clock">--:-- AM</span>
       <div class="status-icons">
@@ -228,6 +269,7 @@
         <circle cx="219" cy="840" r="96" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.6"/>
       </svg>
       <div>
+        <div class="lock-padlock" id="lock-padlock">🔒</div>
         <div class="sub" style="color:#fff;font-weight:700;">السبت • Night Town RP</div>
         <div class="lock-clock" id="lock-clock">--:-- AM</div>
         <div class="sub" id="lock-user-hint" style="color:#e4e4e7;">¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP</div>
@@ -241,10 +283,13 @@
           <button class="pin-btn" id="pin-clear" style="font-size:13px;">مسح</button><button class="pin-btn" data-pin="0">0</button><button class="pin-btn" id="pin-back" style="font-size:13px;">⌫</button>
         </div>
       </div>
-      <div class="lock-bottom-row">
-        <button type="button" class="lock-circle-btn" onclick="notify('Flashlight','تم تشغيل كشاف الجوال')">🔦</button>
-        <button id="arrow-unlock" class="arrow-unlock">↑</button>
-        <button type="button" class="lock-circle-btn" onclick="openApp('tiktok')">📷</button>
+      <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="lock-bottom-row">
+          <button type="button" class="lock-circle-btn" onclick="notify('Flashlight','تم تشغيل كشاف الجوال')">🔦</button>
+          <button id="arrow-unlock" class="lock-swipe-hint">↑ اسحب أو اضغط للفتح</button>
+          <button type="button" class="lock-circle-btn" onclick="unlockAndOpenApp('tiktok')">📷</button>
+        </div>
+        <div class="lock-home-indicator" onclick="$('arrow-unlock').click()"></div>
       </div>
     </div>
 
@@ -582,33 +627,39 @@
       </section>
 
       <section id="app-x" class="card full-app x-shell hidden">
-        <div class="row" style="justify-content:space-between;margin-bottom:4px;">
-          <div class="title">𝕏 NexTweet • Night Town</div>
-          <button class="sm ghost" data-open="home">رجوع</button>
+        <div class="x-sticky-head">
+          <div class="row" style="justify-content:space-between;">
+            <div class="title" style="font-size:20px;font-weight:900;">𝕏</div>
+            <div class="sub" style="margin:0;">⏱️ حذف بعد 15 ساعة</div>
+            <button class="sm ghost" data-open="home">رجوع</button>
+          </div>
+          <div class="x-nav-tabs">
+            <span id="x-tab-foryou" class="on" onclick="setXFeedMode('all')">لك</span>
+            <span id="x-tab-following" onclick="setXFeedMode('following')">المتابَعون</span>
+            <span id="x-tab-profile" onclick="setXTab('profile')">ملفي</span>
+          </div>
         </div>
-        <div class="x-pill-bar">
-          <button type="button" id="x-btn-feed" onclick="setXTab('feed')">الخط الزمني</button>
-          <button type="button" class="ghost" id="x-btn-profile" onclick="setXTab('profile')">ملفي</button>
-        </div>
-        <div class="sub" style="margin-bottom:4px;">⏱️ يتم حذف التغريدات تلقائياً بعد 15 ساعة</div>
-        <div id="x-peer-card" class="list-item hidden" style="margin-bottom:8px;border-color:#93c5fd;">
+
+        <div id="x-peer-card" class="list-item hidden" style="margin-top:8px;border-color:#1d9bf0;background:#0b1118;">
           <div class="list-head"><div class="row"><div class="ava" id="x-peer-ava">X</div><div><b id="x-peer-name"></b><div class="sub" id="x-peer-meta"></div><div class="sub" id="x-peer-stats"></div></div></div><div class="row" style="width:auto;"><button class="sm" id="x-peer-follow" onclick="togglePeerFollow()"></button><button class="sm ghost" onclick="closePeerProfile()">إغلاق</button></div></div>
           <div id="x-peer-bio" class="sub"></div>
           <div id="x-peer-tweets" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;"></div>
         </div>
-        <div id="x-profile-card" class="list-item" style="margin-bottom:6px;">
-          <div class="list-head"><div class="row"><div class="ava" id="x-prof-ava">X</div><div><b id="x-prof-name">حسابي</b><div class="sub" id="x-prof-meta">050 • مواطن</div><div class="sub" id="x-prof-stats">0 متابع • 0 متابَع</div></div></div><button class="sm ghost" onclick="setXTab('profile')">تعديل</button></div>
+
+        <div id="x-profile-card" class="list-item" style="margin-top:8px;background:#0b0d10;border-color:#2f3336;">
+          <div class="list-head"><div class="row"><div class="ava" id="x-prof-ava">X</div><div><b id="x-prof-name">حسابي <span class="x-verified">✓</span></b><div class="sub" id="x-prof-meta">050 • مواطن</div><div class="sub" id="x-prof-stats">0 متابع • 0 متابَع</div></div></div><button class="sm ghost" onclick="setXTab('profile')">تعديل</button></div>
           <div id="x-prof-bio-view" class="sub"></div>
           <div id="x-edit-box" class="hidden" style="margin-top:6px;">
             <input id="x-edit-bio" placeholder="اكتب البايو..." style="margin-bottom:6px;" /><input id="x-photo-url" placeholder="رابط صورة X..." style="margin-bottom:6px;" />
             <div class="row"><input type="file" accept="image/*" id="x-photo-file" style="padding:5px;font-size:11px;" /><button class="sm" onclick="saveXProfile()">حفظ الملف التعريفي</button></div>
           </div>
         </div>
-        <form id="x-form" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;">
-          <div class="row"><input id="x-msg" placeholder="وش في بالك في نايت تاون؟" required /><button type="submit" style="width:76px;background:#1d9bf0;">نشر</button></div>
+
+        <form id="x-form" style="display:flex;flex-direction:column;gap:6px;padding-bottom:8px;border-bottom:1px solid #2f3336;">
+          <div class="row"><input id="x-msg" maxlength="280" placeholder="ماذا يحدث في نايت تاون؟" oninput="$('x-char-cnt').textContent=(280-this.value.length)" required /><span class="x-counter" id="x-char-cnt">280</span><button type="submit" style="width:78px;background:#1d9bf0;border-radius:999px;">نشر</button></div>
           <div class="row"><input id="x-img-url" placeholder="رابط صورة مرفقة (اختياري)" /><input type="file" accept="image/*" id="x-img-file" style="padding:5px;font-size:11px;" /></div>
         </form>
-        <div id="x-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div id="x-list" style="display:flex;flex-direction:column;"></div>
         <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
       </section>
 
@@ -725,13 +776,14 @@
       { name:"بطران الخالد", phone:"0500000002", caption:"مداهمة أمنية سريعة 🚔", likes:29, video:"", theme:"#00f2ea" }
     ];
 
-    let me=null, pinBuf="", chatTab="dm", xTab="feed", ttTab="feed", ttTopTab="feed", dmPeer="", phoneTab="keypad", ctxAppId="", peerPhone="", robUntil=0, lastIdle=Date.now(), bannerTimer=null, audioCtx=null, lastSmartKey="", animTimers={};
+    let me=null, pinBuf="", chatTab="dm", xTab="feed", xFeedMode="all", ttTab="feed", ttTopTab="feed", dmPeer="", phoneTab="keypad", ctxAppId="", peerPhone="", robUntil=0, lastIdle=Date.now(), bannerTimer=null, audioCtx=null, lastSmartKey="", animTimers={};
     let selectedGroupMembers = new Set(), allPlayersCache = [];
     let seenAlertTs=0, seenTweetTs=0, seenTxTs=0, seenHarajTs=0, seenTTTs=0, seenCallId="", seededNotifs=false;
     let activeCallId="", callTimerInt=null, callSecs=0, muted=false, speaker=false, incomingCallObj=null;
     let pc=null, localStream=null, rtcPoll=null, sentIce=new Set(), rtcStarted=false;
     const RTC_CFG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
 
+    window.toggleIsland = () => $("island").classList.toggle("expanded");
     const simOn = () => (localStorage.getItem(SIM_KEY) || "on") === "on";
     const isCommander = u => u && ["بطران الخالد","بطران خالد","سداح المداح"].includes(String(u.name||"").replace(/\s+/g," ").trim());
     const isMilitaryUser = u => u && u.role === "عسكري";
@@ -746,7 +798,7 @@
     function unlockAudio(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();}catch{}}
     document.addEventListener("pointerdown",unlockAudio,{passive:true});
     window.playAlertSound=style=>{const mode=style||localStorage.getItem(SND_KEY)||"ios";if(mode==="mute")return;try{unlockAudio();if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=mode==="sharp"?"square":"sine";o.frequency.setValueAtTime(mode==="soft"?660:880,audioCtx.currentTime);g.gain.setValueAtTime(0.22,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.34);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.36);}catch{}};
-    function notify(app,text,isAlert=false){if(!simOn())return;const key=`${app}|${text}`,list=getSmartInbox();if(key!==lastSmartKey||!list.length){lastSmartKey=key;list.push({app,text,time:nowTime(),ts:Date.now()});saveSmartInbox(list);}$("banner-app").textContent=`🔔 ${app}`;$("banner-time").textContent=nowTime();$("banner-text").textContent=text;$("banner").classList.toggle("alert",isAlert);$("banner").classList.remove("hide");playAlertSound();clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>$("banner").classList.add("hide"),5000);}
+    function notify(app,text,isAlert=false){if(!simOn())return;const key=`${app}|${text}`,list=getSmartInbox();if(key!==lastSmartKey||!list.length){lastSmartKey=key;list.push({app,text,time:nowTime(),ts:Date.now()});saveSmartInbox(list);}$("island-live").textContent=`${app}: ${text}`;$("island").classList.add("expanded");$("banner-app").textContent=`🔔 ${app}`;$("banner-time").textContent=nowTime();$("banner-text").textContent=text;$("banner").classList.toggle("alert",isAlert);$("banner").classList.remove("hide");playAlertSound();clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>{$("banner").classList.add("hide");$("island").classList.remove("expanded");},5000);}
     window.setNotifStyle=v=>{localStorage.setItem(NSTYLE_KEY,v);$("set-notif-style").textContent=v;notify("Settings",`Notifications: ${v}`);};
     window.resetInstalledApps=()=>{saveInst(new Set(DEFAULT_INSTALLED));notify("Settings","تمت استعادة التطبيقات");};
     window.clearLocalAlerts=()=>{if(me)patchUser(me.phone,{waDataAlerts:[]});saveSmartInbox([]);notify("Settings","تم مسح التنبيهات");};
@@ -754,7 +806,8 @@
     function setAva(el,url,fallback){if(!el)return;el.innerHTML=url?`<img src="${esc(url)}" alt="" onerror="this.remove()"/>`:esc((fallback||"F").slice(0,2));}
     function readFileAsDataUrl(input,cb){const f=input?.files?.[0];if(!f)return cb("");const r=new FileReader();r.onload=()=>cb(String(r.result||""));r.readAsDataURL(f);}
     const getPin=()=>localStorage.getItem(PIN_KEY)||"";
-    function lockPhone(){if(!me||!getPin())return;pinBuf="";renderDots();$("pin-box").classList.add("hidden");$("arrow-unlock").classList.remove("hidden");$("lock-screen").classList.remove("hidden");}
+    function lockPhone(){if(!me||!getPin())return;pinBuf="";renderDots();$("pin-box").classList.add("hidden");$("arrow-unlock").classList.remove("hidden");$("lock-screen").classList.remove("unlocked-anim");$("lock-screen").classList.remove("hidden");}
+    window.unlockAndOpenApp=appId=>{$("lock-screen").classList.add("unlocked-anim");setTimeout(()=>{$("lock-screen").classList.add("hidden");openApp(appId);},260);};
     ["pointerdown","keydown","touchstart","mousemove"].forEach(ev=>document.addEventListener(ev,()=>{lastIdle=Date.now();},{passive:true}));
     function tick(){const t=nowTime();$("clock").textContent=t;$("lock-clock").textContent=t;const rem=Math.max(0,robUntil-Date.now());$("rob-lock-status").textContent=rem>0?`🔒 مغلق — باقي ${String(Math.floor(rem/60000)).padStart(2,"0")}:${String(Math.floor((rem%60000)/1000)).padStart(2,"0")}`:"متاح للسرقة (مواطن ومجرم فقط)";if(me&&getPin()&&$("lock-screen").classList.contains("hidden")&&Date.now()-lastIdle>=10000)lockPhone();if(!$("app-jobs").classList.contains("hidden")&&!$("job-view-taxi").classList.contains("hidden"))loadTaxiRides();}
     setInterval(tick,1500);tick();
@@ -765,7 +818,7 @@
     $("brightness-range").oninput=e=>{localStorage.setItem(BR_KEY,e.target.value);applyBrightness();};
     $("arrow-unlock").onclick=()=>{$("arrow-unlock").classList.add("hidden");$("pin-box").classList.remove("hidden");};
     function renderDots(){[...$("pin-dots").children].forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length));}
-    document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{if(pinBuf.length>=4)return;pinBuf+=b.dataset.pin;renderDots();if(pinBuf.length===4){if(pinBuf===getPin()){$("lock-screen").classList.add("hidden");lastIdle=Date.now();pinBuf="";renderDots();}else{pinBuf="";renderDots();notify("Lock","Wrong PIN",true);}}});
+    document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{if(pinBuf.length>=4)return;pinBuf+=b.dataset.pin;renderDots();if(pinBuf.length===4){if(pinBuf===getPin()){$("lock-padlock").textContent="🔓";$("lock-screen").classList.add("unlocked-anim");setTimeout(()=>{$("lock-screen").classList.add("hidden");$("lock-padlock").textContent="🔒";},260);lastIdle=Date.now();pinBuf="";renderDots();}else{pinBuf="";renderDots();notify("Lock","Wrong PIN",true);}}});
     $("pin-clear").onclick=()=>{pinBuf="";renderDots();};$("pin-back").onclick=()=>{pinBuf=pinBuf.slice(0,-1);renderDots();};
     $("lock-now").onclick=()=>lockPhone();
     $("home-bar").onclick=()=>openApp(me?"home":"auth");
@@ -912,17 +965,19 @@
     window.ttDel=async k=>{await fetch(`${DB}/ntrp_tiktok/${k}.json`,{method:"DELETE"});loadTT();};
     $("tt-form").onsubmit=async e=>{e.preventDefault();if(!me||!simOn())return;const cap=$("tt-cap").value.trim();if(!cap)return;const f=$("tt-vid-file").files?.[0];let vid=($("tt-vid").value||"").trim();if(f)vid=f.size>4*1024*1024?URL.createObjectURL(f):await new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result||""));r.readAsDataURL(f);});$("tt-cap").value="";$("tt-vid").value="";$("tt-vid-file").value="";await fetch(`${DB}/ntrp_tiktok.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.ttName||me.name,phone:me.phone,caption:cap,video:vid,likes:0,theme:"#22d3ee",ts:Date.now()})});loadTT();};
 
-    /* X / NexTweet Functions */
-    window.setXTab=tab=>{xTab=tab;$("x-edit-box").classList.toggle("hidden",tab!=="profile");$("x-btn-feed").classList.toggle("ghost",tab!=="feed");$("x-btn-profile").classList.toggle("ghost",tab!=="profile");loadX();};
+    /* Authentic X / Twitter Functions */
+    window.setXFeedMode=mode=>{xFeedMode=mode;xTab="feed";$("x-edit-box").classList.add("hidden");$("x-tab-foryou").classList.toggle("on",mode==="all");$("x-tab-following").classList.toggle("on",mode==="following");$("x-tab-profile").classList.remove("on");loadX();};
+    window.setXTab=tab=>{xTab=tab;$("x-edit-box").classList.toggle("hidden",tab!=="profile");$("x-tab-foryou").classList.remove("on");$("x-tab-following").classList.remove("on");$("x-tab-profile").classList.toggle("on",tab==="profile");loadX();};
     window.closePeerProfile=()=>{peerPhone="";$("x-peer-card").classList.add("hidden");};
     window.openPeerProfile=async phone=>{if(!phone)return;peerPhone=phone;const[u,xr]=await Promise.all([getUser(phone),fetch(`${DB}/ntrp_social/x.json`)]);const now=Date.now();const allTweets=xr.ok?Object.values((await xr.json())||{}).filter(p=>p.phone===phone&&(now-Number(p.ts||0))<X_TTL_MS).reverse():[];$("x-peer-card").classList.remove("hidden");$("x-peer-name").textContent=u?.name||phone;$("x-peer-meta").textContent=`${phone} • ${u?.role||"مواطن"}`;$("x-peer-stats").textContent=`${Object.keys(u?.followers||{}).length} متابع • ${Object.keys(u?.following||{}).length} متابَع`;$("x-peer-bio").textContent=u?.bio||"";setAva($("x-peer-ava"),u?.xAvatar,u?.name||phone);$("x-peer-follow").textContent=me?.following?.[phone]?"متابَع":"متابعة";$("x-peer-tweets").innerHTML=allTweets.map(t=>`<div class="sub">${esc(t.text)}</div>`).join("");};
     window.togglePeerFollow=async()=>{if(!peerPhone)return;await xFollow(peerPhone);openPeerProfile(peerPhone);};
     window.saveXProfile=()=>readFileAsDataUrl($("x-photo-file"),async fileUrl=>{if(!me)return;const bio=($("x-edit-bio").value||"").trim(),url=fileUrl||($("x-photo-url").value||"").trim();const patch={bio};if(url)patch.xAvatar=url;Object.assign(me,patch);await patchUser(me.phone,patch);$("x-edit-box").classList.add("hidden");loadX();});
-    async function loadX(){const r=await fetch(`${DB}/ntrp_social/x.json`);const now=Date.now();const entries=r.ok?Object.entries((await r.json())||{}).filter(([,p])=>(now-Number(p.ts||0))<X_TTL_MS).reverse():[];const following=me?.following||{},followers=me?.followers||{};$("x-prof-name").textContent=me?.name||"حسابي";$("x-prof-meta").textContent=`${me?.phone||""} • ${me?.role||""}`;$("x-prof-stats").textContent=`${Object.keys(followers).length} متابع • ${Object.keys(following).length} متابَع`;$("x-prof-bio-view").textContent=me?.bio||"";setAva($("x-prof-ava"),me?.xAvatar,me?.name||"X");const list=xTab==="profile"?entries.filter(([,p])=>me&&p.phone===me.phone):entries;$("x-list").innerHTML=list.map(([k,p])=>{const reps=p.replies?Object.values(p.replies):[];const isF=!!following[p.phone];const likes=Number(p.likes||0);return `<div class="x-tweet-card"><div class="list-head"><button class="link-name" onclick="openPeerProfile('${esc(p.phone)}')">@${esc(p.name)}</button>${me&&p.phone!==me.phone?`<button class="sm ${isF?"ghost":""}" onclick="xFollow('${esc(p.phone)}')">${isF?"متابَع":"متابعة"}</button>`:`<span class="sub">${esc(p.time||"")}</span>`}</div><div>${esc(p.text)}</div>${p.img?`<img class="x-media-img" src="${esc(p.img)}" alt=""/>`:""}<div class="x-actions-bar"><span style="cursor:pointer;" onclick="xLike('${k}',${likes})">♥ ${likes}</span><span>💬 ${reps.length}</span><span>↻ ${Number(p.reposts||0)}</span></div><form class="row" onsubmit="event.preventDefault();xReply('${k}');"><input id="rep-${k}" placeholder="رد..." style="padding:6px 9px;font-size:12px;" /><button type="submit" class="sm">رد</button></form>${reps.length?`<div class="reply-box">${reps.map(x=>`<div class="sub"><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`).join("")}</div>`:""}</div>`;}).join("");}
+    async function loadX(){const r=await fetch(`${DB}/ntrp_social/x.json`);const now=Date.now();const entries=r.ok?Object.entries((await r.json())||{}).filter(([,p])=>(now-Number(p.ts||0))<X_TTL_MS).reverse():[];const following=me?.following||{},followers=me?.followers||{};$("x-prof-name").innerHTML=`${esc(me?.name||"حسابي")} <span class="x-verified">✓</span>`;$("x-prof-meta").textContent=`${me?.phone||""} • ${me?.role||""}`;$("x-prof-stats").textContent=`${Object.keys(followers).length} متابع • ${Object.keys(following).length} متابَع`;$("x-prof-bio-view").textContent=me?.bio||"";setAva($("x-prof-ava"),me?.xAvatar,me?.name||"X");let list=entries;if(xTab==="profile")list=entries.filter(([,p])=>me&&p.phone===me.phone);else if(xFeedMode==="following")list=entries.filter(([,p])=>!!following[p.phone]);$("x-list").innerHTML=list.map(([k,p])=>{const reps=p.replies?Object.values(p.replies):[];const isF=!!following[p.phone];const likes=Number(p.likes||0);const reposts=Number(p.reposts||0);return `<div class="x-tweet-card"><div class="ava">X</div><div class="x-tweet-body"><div class="list-head"><button class="link-name" onclick="openPeerProfile('${esc(p.phone)}')">${esc(p.name)} <span class="x-verified">✓</span> <span class="sub" style="font-weight:400;">@${esc((p.phone||"").slice(-6))} • ${esc(p.time||"")}</span></button>${me&&p.phone!==me.phone?`<button class="sm ${isF?"ghost":""}" style="border-radius:999px;" onclick="xFollow('${esc(p.phone)}')">${isF?"متابَع":"متابعة"}</button>`:""}</div><div>${esc(p.text)}</div>${p.img?`<img class="x-media-img" src="${esc(p.img)}" alt=""/>`:""}<div class="x-actions-bar"><span>💬 ${reps.length}</span><span onclick="xRepost('${k}',${reposts})">↻ ${reposts}</span><span onclick="xLike('${k}',${likes})">♥ ${likes}</span><span onclick="notify('𝕏','تم نسخ رابط التغريدة')">↗</span></div><form class="row" onsubmit="event.preventDefault();xReply('${k}');"><input id="rep-${k}" placeholder="انشر ردك..." style="padding:6px 9px;font-size:12px;background:#111317;border-color:#2f3336;" /><button type="submit" class="sm" style="background:#1d9bf0;border-radius:999px;">رد</button></form>${reps.length?`<div class="reply-box">${reps.map(x=>`<div class="sub"><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`).join("")}</div>`:""}</div></div>`;}).join("");}
     window.xLike=async(k,l)=>{await fetch(`${DB}/ntrp_social/x/${k}/likes.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(l+1)});loadX();};
+    window.xRepost=async(k,rp)=>{await fetch(`${DB}/ntrp_social/x/${k}/reposts.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(rp+1)});loadX();};
     window.xFollow=async target=>{if(!me||!target)return;me.following={...(me.following||{})};if(me.following[target]){delete me.following[target];await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"DELETE"});}else{me.following[target]=true;await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:"true"});}await patchUser(me.phone,{following:me.following});loadX();};
     window.xReply=async k=>{const inp=$("rep-"+k);const text=(inp?.value||"").trim();if(!text||!me)return;inp.value="";await fetch(`${DB}/ntrp_social/x/${k}/replies.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,text,ts:Date.now()})});loadX();};
-    $("x-form").onsubmit=async e=>{e.preventDefault();const text=$("x-msg").value.trim();if(!text||!me)return;const f=$("x-img-file").files?.[0];let img=($("x-img-url").value||"").trim();if(f)img=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result||""));r.readAsDataURL(f);});$("x-msg").value="";$("x-img-url").value="";$("x-img-file").value="";await fetch(`${DB}/ntrp_social/x.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text,img,likes:0,reposts:0,time:nowTime(),ts:Date.now()})});loadX();};
+    $("x-form").onsubmit=async e=>{e.preventDefault();const text=$("x-msg").value.trim();if(!text||!me)return;const f=$("x-img-file").files?.[0];let img=($("x-img-url").value||"").trim();if(f)img=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result||""));r.readAsDataURL(f);});$("x-msg").value="";$("x-img-url").value="";$("x-img-file").value="";$("x-char-cnt").textContent="280";await fetch(`${DB}/ntrp_social/x.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text,img,likes:0,reposts:0,time:nowTime(),ts:Date.now()})});loadX();};
 
     function renderRobbery(){const locked=Date.now()<robUntil,ok=me&&(me.role==="مواطن"||me.role==="إجرامي");$("robbery-list").innerHTML=ROBBERIES.map(r=>`<div class="list-item"><div class="list-head"><b>${r} | بلاغ</b><button class="sm danger" ${(locked||!ok)?"disabled":""} onclick="sendAlert('${r}')">${!ok?"مواطن/مجرم فقط":(locked?"مغلق":"بلاغ")}</button></div></div><div class="rob-gap"></div>`).join("");}
     window.sendAlert=async place=>{if(!me||!(me.role==="مواطن"||me.role==="إجرامي")||Date.now()<robUntil||!simOn())return;const ts=Date.now();await Promise.all([fetch(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place,by:me.name,phone:me.phone,robStatus:"pending",ts})}),fetch(`${DB}/ntrp_rob_lock.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({until:ts+ROB_MS})})]);robUntil=ts+ROB_MS;renderRobbery();notify("السرقة",`${place} — ${me.name}`,true);};
