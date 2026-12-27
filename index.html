@@ -17,7 +17,7 @@
       --spring: cubic-bezier(0.22, 1.18, 0.36, 1);
       --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100dvh;
       background: #000000; color: var(--text);
@@ -40,11 +40,11 @@
     .phone.light-theme .app-home-bar span { background: #09090b; }
     .phone.in-app .dock, .phone.in-app > .home-bar { display: none !important; }
 
-    .status-ios { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 6px; font-size: 13px; font-weight: 800; z-index: 95; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
-    .status-icons { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+    .status-ios { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 6px; font-size: 13px; font-weight: 800; z-index: 95; text-shadow: 0 1px 6px rgba(0,0,0,.45); pointer-events: none; }
+    .status-icons { display: flex; align-items: center; gap: 6px; font-size: 11px; pointer-events: auto; }
     .bat-pill { background: #fff; color: #000; border-radius: 7px; padding: 1px 6px; font-size: 10.5px; font-weight: 800; }
 
-    .island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 118px; height: 32px; background: #000; border-radius: 999px; display: flex; align-items: center; justify-content: space-between; padding: 0 11px; z-index: 100; transition: width 0.25s var(--spring), height 0.25s var(--spring); box-shadow: 0 6px 20px rgba(0,0,0,.6); }
+    .island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 118px; height: 32px; background: #000; border-radius: 999px; display: flex; align-items: center; justify-content: space-between; padding: 0 11px; z-index: 100; transition: width 0.25s var(--spring), height 0.25s var(--spring); box-shadow: 0 6px 20px rgba(0,0,0,.6); pointer-events: none; }
     .island.expanded { width: 276px; height: 44px; border-radius: 26px; }
     .island-txt { font-size: 11px; font-weight: 700; color: #fff; opacity: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .island.expanded .island-txt { opacity: 1; }
@@ -108,7 +108,8 @@
 
     .full-app {
       position: absolute; inset: 0; width: 100%; height: 100%; z-index: 40;
-      overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 52px 14px 16px;
+      overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+      padding: 52px 14px 16px;
       background: #0a0a0f; display: flex; flex-direction: column; gap: 10px;
       animation: iosAppEnter 0.30s var(--ease-ios) both;
     }
@@ -122,9 +123,9 @@
         radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.28), transparent 42%),
         radial-gradient(circle at 12% 35%, rgba(16, 185, 129, 0.16), transparent 45%),
         linear-gradient(180deg, #0b0b0e 0%, #000000 100%) !important;
-      color: #fff !important; gap: 12px !important;
+      color: #fff !important; gap: 12px !important; padding-bottom: 36px !important;
     }
-    .ios-set-group { background: rgba(28, 28, 30, 0.92); border: 0.5px solid rgba(255, 255, 255, 0.12); border-radius: 14px; overflow: hidden; }
+    .ios-set-group { background: rgba(28, 28, 30, 0.92); border: 0.5px solid rgba(255, 255, 255, 0.12); border-radius: 14px; overflow: hidden; flex-shrink: 0; }
     .ios-set-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 13px; border-bottom: 0.5px solid rgba(255, 255, 255, 0.1); font-size: 13.5px; }
     .ios-set-row:last-child { border-bottom: none; }
     .ios-set-badge { width: 28px; height: 28px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: #fff; flex-shrink: 0; }
@@ -132,16 +133,16 @@
     .ios-set-title-hdr { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin: 2px 0 4px; }
     .ios-set-sec-lbl { font-size: 11.5px; color: #8e8e93; font-weight: 700; padding: 0 4px; margin-bottom: 4px; }
 
-    /* ===== CALCULATOR iOS ===== */
-    #app-calc { padding: 48px 14px 12px !important; background: #000 !important; color: #fff !important; justify-content: space-between; }
-    .calc-hist-bar { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #a1a1aa; padding: 2px 6px; }
-    .calc-expr { font-size: 16px; color: #a1a1aa; text-align: left; direction: ltr; min-height: 22px; padding: 0 8px; }
-    .calc-display { font-size: 56px; font-weight: 300; text-align: left; direction: ltr; padding: 0 8px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .calc-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; direction: ltr; }
-    .calc-btn { height: 64px; border-radius: 999px; font-size: 24px; font-weight: 500; border: none; display: flex; align-items: center; justify-content: center; background: #333336; color: #fff; }
-    .calc-btn.fn { background: #a5a5a5; color: #000; font-weight: 700; font-size: 18px; }
-    .calc-btn.op { background: #ff9f0a; color: #fff; font-size: 28px; font-weight: 600; }
-    .calc-btn.span2 { grid-column: span 2; justify-content: flex-start; padding-left: 26px; }
+    /* ===== CALCULATOR iOS (مطابق للصورة) ===== */
+    #app-calc { padding: 50px 14px 14px !important; background: #000 !important; color: #fff !important; justify-content: space-between; overflow: hidden !important; }
+    .calc-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .calc-hist-txt { font-size: 11.5px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .calc-expr { font-size: 15px; color: #a1a1aa; text-align: left; direction: ltr; min-height: 20px; padding: 0 8px; }
+    .calc-display { font-size: 62px; font-weight: 300; text-align: left; direction: ltr; padding: 2px 8px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.05; }
+    .calc-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; direction: ltr; }
+    .calc-btn { height: 70px; border-radius: 999px; font-size: 28px; font-weight: 400; border: none; display: flex; align-items: center; justify-content: center; background: #333336; color: #fff; }
+    .calc-btn.fn { background: #a5a5a5; color: #000; font-weight: 600; font-size: 21px; }
+    .calc-btn.op { background: #ff9f0a; color: #fff; font-size: 32px; font-weight: 500; }
 
     #app-absher { background: linear-gradient(180deg, #047857 0%, #064e3b 52%, #071310 100%) !important; color: #fff !important; }
     #app-chat { padding: 0 !important; background: #0b141a !important; color: #fff !important; gap: 0 !important; overflow: hidden !important; }
@@ -251,16 +252,20 @@
     .x-bottom-bar { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #2f3336; background: #000; padding: 8px 0 6px; text-align: center; font-size: 11px; color: #71767b; }
     .x-bottom-bar .on { color: #fff; font-weight: 800; }
 
-    /* ===== WHATSAPP & PHONE ===== */
+    /* ===== WHATSAPP (مطابق للصورة) ===== */
     .wa-shell { display: flex; flex-direction: column; height: 100%; background: #0b141a; color: #e9edef; }
-    .wa-top-header { padding: 48px 14px 10px; background: #111b21; border-bottom: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 8px; }
-    .wa-scroll-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 12px 16px; display: flex; flex-direction: column; gap: 8px; }
-    .wa-chat-row { display: flex; align-items: center; gap: 10px; padding: 9px 6px; border-bottom: 1px solid rgba(255,255,255,.06); cursor: pointer; background: transparent; border-left: none; border-right: none; border-top: none; width: 100%; text-align: right; color: #e9edef; }
-    .wa-bubble-wrap { display: flex; flex-direction: column; gap: 6px; padding: 10px; background: #0b141a; background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 0); background-size: 18px 18px; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); height: 260px; overflow-y: auto; }
-    .wa-msg { max-width: 82%; padding: 8px 11px; border-radius: 14px; background: #202c33; color: #e9edef; font-size: 13px; position: relative; }
+    .wa-top-header { padding: 48px 14px 10px; background: #0b141a; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; flex-direction: column; gap: 10px; }
+    .wa-circle-icon { width: 34px; height: 34px; border-radius: 999px; background: #202c33; color: #e9edef; border: none; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; padding: 0; width: auto; }
+    .wa-circle-icon.green { background: #25d366; color: #0b141a; font-size: 20px; }
+    .wa-scroll-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+    .wa-chat-row { display: flex; align-items: center; gap: 12px; padding: 11px 6px; border-bottom: 1px solid rgba(255,255,255,.06); cursor: pointer; background: transparent; border-left: none; border-right: none; border-top: none; width: 100%; text-align: right; color: #e9edef; }
+    .wa-thread-hdr { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: #111b21; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); }
+    .wa-encrypt-note { text-align: center; background: #182229; color: #fcd34d; font-size: 11px; line-height: 1.5; padding: 9px 12px; border-radius: 12px; margin-bottom: 4px; }
+    .wa-bubble-wrap { flex: 1; min-height: 240px; display: flex; flex-direction: column; gap: 7px; padding: 10px; background: #0b141a; background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 0); background-size: 18px 18px; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); overflow-y: auto; }
+    .wa-msg { max-width: 82%; padding: 8px 12px; border-radius: 14px; background: #202c33; color: #e9edef; font-size: 13px; position: relative; }
     .wa-msg.me { align-self: flex-start; background: #005c4b; color: #e9edef; border-top-right-radius: 4px; }
     .wa-ticks { font-size: 10px; color: #53bdeb; margin-right: 6px; font-weight: 800; }
-    .wa-composer { display: flex; gap: 6px; align-items: center; padding: 8px 10px; background: #111b21; border-top: 1px solid rgba(255,255,255,.08); }
+    .wa-composer { display: flex; gap: 6px; align-items: center; padding: 8px 10px; background: #0b141a; border-top: 1px solid rgba(255,255,255,.08); }
 
     .ph-shell { display: flex; flex-direction: column; height: 100%; background: #000; color: #fff; }
     .ph-top-bar { padding: 48px 16px 8px; display: flex; justify-content: space-between; align-items: center; }
@@ -275,7 +280,7 @@
     .list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .link-name { background: none; border: none; padding: 0; width: auto; color: #1d9bf0; font-weight: 800; font-size: 13px; }
     .contact-btn { width: 100%; text-align: right; padding: 11px; border-radius: 16px; background: var(--glass-2); color: var(--text); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .ava { width: 42px; height: 42px; border-radius: 999px; background: #262936; color: #fff; border: 1px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; overflow: hidden; cursor: pointer; }
+    .ava { width: 44px; height: 44px; border-radius: 999px; background: #262936; color: #fff; border: 1px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; overflow: hidden; cursor: pointer; }
     .ava img { width: 100%; height: 100%; object-fit: cover; }
     .chat-box { height: 240px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: rgba(0,0,0,.35); border-radius: 16px; border: 1px solid var(--border); }
     .msg { max-width: 86%; padding: 9px 12px; border-radius: 16px; background: var(--glass-2); font-size: 13px; }
@@ -289,7 +294,7 @@
     .dial-key small { font-size: 9px; color: var(--muted); }
     .phone-bottom-nav { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px 10px 4px; border-top: 1px solid rgba(255,255,255,.12); background: #0c0c0e; }
     .wa-search { background: #1f2c34; border-radius: 999px; padding: 9px 14px; font-size: 13px; color: #e2e8f0; border: none; }
-    .wa-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 0 6px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11px; text-align: center; background: #111b21; }
+    .wa-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 9px 0 6px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11px; text-align: center; background: #111b21; }
     .ctx-backdrop { position: fixed; inset: 0; z-index: 150; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 18px; }
     .ctx-menu { width: 100%; max-width: 300px; background: rgba(38, 38, 42, 0.96); border: 1px solid rgba(255,255,255,.18); border-radius: 20px; overflow: hidden; }
     .ctx-item { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,.1); background: transparent; border-radius: 0; font-size: 13px; color: #fff; }
@@ -445,9 +450,9 @@
       <!-- ===== CALCULATOR ===== -->
       <section id="app-calc" class="full-app hidden">
         <div>
-          <div class="calc-hist-bar">
+          <div class="calc-top-bar">
             <button class="sm ghost" data-open="home">رجوع</button>
-            <span id="calc-hist-txt">السجل الذكي: جاهز</span>
+            <span class="calc-hist-txt" id="calc-hist-txt">السجل الذكي: جاهز</span>
           </div>
           <div class="calc-expr" id="calc-expr"></div>
           <div class="calc-display" id="calc-display">0</div>
@@ -656,10 +661,15 @@
             </select>
           </div>
           <div class="row">
+            <input id="mil-manual-phone" placeholder="إضافة رقم جوال يدوي (05...)" dir="ltr" style="flex:1;" />
+            <button class="sm" onclick="addManualMilitaryNumber()">إضافة</button>
+          </div>
+          <div class="row">
             <button class="sm ok" id="mil-btn-grant" onclick="assignMilitaryRank(true)">منح الصلاحية + الرتبة</button>
             <button class="sm danger" id="mil-btn-revoke" onclick="revokeMilitaryAccess()">سحب الصلاحية</button>
           </div>
           <div class="sub" id="mil-roster-summary">الجوالات المسجلة: 0</div>
+          <div id="mil-roster-list" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;"></div>
         </div>
         <div class="list-item">
           <b>متابعة السرقات — تحديد المبلغ وتحويله تلقائياً للسارق</b>
@@ -755,20 +765,24 @@
         <div class="wa-shell">
           <div class="wa-top-header">
             <div class="row" style="justify-content:space-between;">
-              <div class="title" style="color:#25d366;font-size:20px;">الدردشات</div>
-              <div class="row" style="width:auto;"><button class="sm ghost" onclick="toggleWaProfile()" style="background:#202c33;color:#e9edef;border-color:rgba(255,255,255,.1);">ملفي</button><button class="sm ghost" data-open="home" style="background:#202c33;color:#e9edef;border-color:rgba(255,255,255,.1);">رجوع</button></div>
+              <div class="row" style="width:auto;gap:6px;">
+                <button class="wa-circle-icon green" onclick="focusWaAdd()" title="دردشة جديدة">+</button>
+                <button class="wa-circle-icon" onclick="toggleWaProfile()" title="ملفي">◉</button>
+                <button class="wa-circle-icon" data-open="home" title="رجوع">↩</button>
+              </div>
+              <div class="title" style="color:#fff;font-size:24px;font-weight:800;">الدردشات</div>
             </div>
-            <input id="wa-search-inp" class="wa-search" placeholder="ابحث في الدردشات..." oninput="filterWaList()" />
-            <div class="tabs" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;"><button id="tab-dm" onclick="setChatTab('dm')" style="background:#00a884;">خاصة</button><button class="ghost" id="tab-group" onclick="setChatTab('group')" style="background:#202c33;color:#e9edef;border-color:rgba(255,255,255,.1);">قروبات</button></div>
+            <input id="wa-search-inp" class="wa-search" placeholder="اسأل أو ابحث في الدردشات..." oninput="filterWaList()" />
+            <div class="tabs" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;"><button id="tab-dm" onclick="setChatTab('dm')" style="background:#202c33;color:#25d366;">الدردشات</button><button class="ghost" id="tab-group" onclick="setChatTab('group')" style="background:#202c33;color:#e9edef;border-color:rgba(255,255,255,.1);">القروبات</button></div>
           </div>
           <div class="wa-scroll-body">
             <div id="wa-profile-card" class="list-item hidden" style="background:#111b21;"><div class="row"><div class="ava" id="wa-prof-ava">W</div><div style="flex:1;"><b id="wa-prof-name"></b><div class="sub" id="wa-prof-phone"></div><input id="wa-photo-url" placeholder="رابط صورة..." style="background:#202c33;color:#fff;" /><div class="row" style="margin-top:6px;"><input type="file" accept="image/*" id="wa-photo-file" style="padding:5px;font-size:11px;background:#202c33;color:#fff;" /><button class="sm" onclick="saveWaAvatar()">حفظ</button></div></div></div></div>
-            <div id="dm-contacts-view"><div class="row" style="margin-bottom:8px;"><input id="dm-new-phone" placeholder="رقم الجوال" style="background:#202c33;color:#fff;" /><button class="sm" onclick="addDMContact()" style="background:#00a884;">إضافة</button></div><div id="dm-contacts" style="display:flex;flex-direction:column;"></div></div>
-            <div id="dm-thread-view" class="hidden"><div class="row" style="justify-content:space-between;padding:4px 0;"><b id="dm-thread-title">محادثة</b><button class="sm ghost" onclick="backToContacts()" style="background:#202c33;color:#fff;">الأسماء</button></div></div>
+            <div id="dm-contacts-view"><div class="row" style="margin-bottom:8px;"><input id="dm-new-phone" placeholder="إضافة رقم جوال للدردشة..." style="background:#1f2c34;color:#fff;border-radius:999px;" /><button class="sm" onclick="addDMContact()" style="background:#25d366;color:#0b141a;border-radius:999px;">إضافة</button></div><div id="dm-contacts" style="display:flex;flex-direction:column;"></div></div>
+            <div id="dm-thread-view" class="hidden"><div class="wa-thread-hdr"><div class="row" style="width:auto;gap:8px;"><button class="wa-circle-icon" onclick="backToContacts()">›</button><b id="dm-thread-title">محادثة</b></div><div class="row" style="width:auto;gap:6px;"><button class="wa-circle-icon" onclick="callWaPeer()">☎</button><button class="wa-circle-icon" onclick="openApp('phone')">🎥</button></div></div><div class="wa-encrypt-note" style="margin-top:8px;">الرسائل والمكالمات مشفرة داخل نايت تاون RP</div></div>
             <div id="group-bar" class="hidden"><div class="list-item" style="background:#111b21;"><input id="grp-name" placeholder="اسم القروب" style="background:#202c33;color:#fff;" /><input id="grp-members-inp" placeholder="أرقام الجوال" style="background:#202c33;color:#fff;" /><div id="grp-buddies-picker" style="display:flex;flex-wrap:wrap;gap:6px;"></div><button class="sm ok" onclick="createGroup()">إنشاء</button></div><div id="grp-list" style="display:flex;flex-direction:column;gap:6px;margin-top:6px;"></div><select id="grp-select" onchange="loadChat()" class="hidden"></select></div>
             <div id="chat-box" class="wa-bubble-wrap hidden"></div>
           </div>
-          <form id="chat-form" class="wa-composer hidden"><input id="chat-input" placeholder="اكتب رسالة..." required style="background:#2a3942;color:#fff;border:none;border-radius:999px;" /><button type="submit" style="width:70px;background:#00a884;border-radius:999px;">إرسال</button></form>
+          <form id="chat-form" class="wa-composer hidden"><button type="button" class="wa-circle-icon" onclick="backToContacts()">+</button><input id="chat-input" placeholder="اكتب رسالة..." required style="background:#202c33;color:#fff;border:none;border-radius:999px;" /><button type="submit" class="wa-circle-icon green" title="إرسال">➤</button></form>
           <div class="wa-nav"><span onclick="setChatTab('dm')" style="color:#25d366;font-weight:700;">الدردشات</span><span onclick="setChatTab('group')">القروبات</span><span onclick="openApp('phone')">المكالمات</span></div>
           <div class="app-home-bar" style="background:#111b21;" onclick="openApp('home')"><span></span></div>
         </div>
@@ -801,7 +815,7 @@
 
       <section id="app-robbery" class="full-app hidden"><div class="row" style="justify-content:space-between;"><div class="title" style="color:#f87171;">السرقة</div><button class="sm ghost" data-open="home">رجوع</button></div><div class="sub" id="rob-lock-status">متاح</div><div id="robbery-list"></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
 
-      <!-- ===== iOS SETTINGS ===== -->
+      <!-- ===== iOS SETTINGS (مرتب + قابل للتمرير بالكامل) ===== -->
       <section id="app-settings" class="full-app hidden">
         <div class="row" style="justify-content:space-between;">
           <button class="sm ghost" data-open="home" style="background:rgba(28,28,30,.8);border-color:rgba(255,255,255,.14);">رجوع</button>
@@ -817,15 +831,7 @@
             <span class="sub">›</span>
           </div>
         </div>
-        <div class="ios-set-sec-lbl">الشاشة والخلفيات (رسومات آيفون)</div>
-        <div class="ios-set-group" style="padding:10px;">
-          <div class="wp-grid" id="wp-gallery"></div>
-          <div class="ios-set-row" style="padding:10px 2px 2px;border:none;">
-            <span>الإضاءة</span>
-            <input id="brightness-range" type="range" min="0.35" max="1.15" step="0.05" value="1" style="width:58%;" />
-          </div>
-        </div>
-        <div class="ios-set-sec-lbl">النظام والشبكة والصوت والأمان</div>
+        <div class="ios-set-sec-lbl">النظام والشبكة واللغة</div>
         <div class="ios-set-group">
           <div class="ios-set-row">
             <div class="row" style="width:auto;"><span class="ios-set-badge" style="background:#0a84ff;">AR</span><span>اللغة</span></div>
@@ -835,6 +841,13 @@
             <div class="row" style="width:auto;"><span class="ios-set-badge" style="background:#30d158;">5G</span><span>الشريحة (SIM)</span></div>
             <select id="set-sim" class="ios-set-control"><option value="on">مفعلة</option><option value="off">وضع الطيران</option></select>
           </div>
+          <div class="ios-set-row">
+            <div class="row" style="width:auto;"><span class="ios-set-badge" style="background:#64d2ff;">NET</span><span>إعادة ضبط الشبكة</span></div>
+            <button class="sm ghost" onclick="resetNetworkState()">إعادة ضبط</button>
+          </div>
+        </div>
+        <div class="ios-set-sec-lbl">الصوت والأمان والإشعارات</div>
+        <div class="ios-set-group">
           <div class="ios-set-row">
             <div class="row" style="width:auto;"><span class="ios-set-badge" style="background:#ff9f0a;">SND</span><span>صوت التنبيه</span></div>
             <select id="set-sound" class="ios-set-control"><option value="ios">نغمة iOS</option><option value="sharp">حاد</option><option value="soft">ناعم</option><option value="mute">صامت</option></select>
@@ -847,9 +860,13 @@
             <div class="row" style="width:auto;"><span class="ios-set-badge" style="background:#5e5ce6;">NT</span><span>الإشعارات الذكية</span></div>
             <button class="sm ghost" onclick="openJobsAlerts()">فتح السجل</button>
           </div>
-          <div class="ios-set-row">
-            <div class="row" style="width:auto;"><span class="ios-set-badge" style="background:#64d2ff;">NET</span><span>إعادة ضبط الشبكة</span></div>
-            <button class="sm ghost" onclick="resetNetworkState()">إعادة ضبط</button>
+        </div>
+        <div class="ios-set-sec-lbl">الشاشة والخلفيات (رسومات آيفون)</div>
+        <div class="ios-set-group" style="padding:10px;">
+          <div class="wp-grid" id="wp-gallery"></div>
+          <div class="ios-set-row" style="padding:10px 2px 2px;border:none;">
+            <span>الإضاءة</span>
+            <input id="brightness-range" type="range" min="0.35" max="1.15" step="0.05" value="1" style="width:58%;" />
           </div>
         </div>
         <div class="row" style="margin-top:4px;">
@@ -1141,7 +1158,7 @@
         if (!el) return;
         const hide = k !== name;
         el.classList.toggle("hidden", hide);
-        if (!hide) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
+        if (!hide) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; el.scrollTop = 0; }
       });
       if(name==="home") SmartBadge.renderAll();
       if(name==="calc") renderCalc();
@@ -1167,7 +1184,45 @@
     function renderAlertApp(){const ok=canTriggerAlert(me);$("alert-perm-box").innerHTML=ok?`<b style="color:#4ade80;">مصرح لك بإطلاق الإنذار</b>`:`<b style="color:#fca5a5;">غير مصرح (خاص ببطران الخالد 0557455780)</b>`;$("btn-trigger-warn").disabled=!ok;$("btn-trigger-clear").disabled=!ok;}
     async function patchUser(phone,patch){const safePatch={...patch};if(safePatch.balance===Infinity||!Number.isFinite(Number(safePatch.balance)))delete safePatch.balance;return await safeJson(`${DB}/ntrp_users/${encodeURIComponent(phone)}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(safePatch)});}
     async function getUser(p){return await safeJson(`${DB}/ntrp_users/${encodeURIComponent(p)}.json`);}
-    async function refreshPlayersCache(){const d=(await safeJson(`${DB}/ntrp_users.json`))||{};allPlayersCache=Object.values(d).filter(u=>u&&u.phone);}
+
+    async function refreshPlayersCache(){
+      const [usersObj, dmObj, callsObj, alertsObj] = await Promise.all([
+        safeJson(`${DB}/ntrp_users.json`),
+        safeJson(`${DB}/ntrp_dm.json`),
+        safeJson(`${DB}/ntrp_calls.json`),
+        safeJson(`${DB}/ntrp_alerts.json`)
+      ]);
+      const map = new Map();
+      const upsert = (phone, info = {}) => {
+        const p = norm(phone);
+        if (!p || p.length < 4) return;
+        const prev = map.get(p) || { phone: p, name: `جوال ${p}`, role: "مواطن", milRank: "", milAccess: false };
+        map.set(p, {
+          ...prev,
+          ...info,
+          phone: p,
+          name: info.name || prev.name,
+          role: info.role || prev.role,
+          milRank: info.milRank || prev.milRank,
+          milAccess: info.milAccess === true || prev.milAccess === true
+        });
+      };
+      if (usersObj && typeof usersObj === "object") Object.values(usersObj).forEach(u => { if (u && u.phone) upsert(u.phone, u); });
+      if (dmObj && typeof dmObj === "object") Object.entries(dmObj).forEach(([room, msgs]) => {
+        String(room).split("_").forEach(part => upsert(part));
+        if (msgs && typeof msgs === "object") Object.values(msgs).forEach(m => { if (m?.phone) upsert(m.phone, { name: m.name }); });
+      });
+      if (callsObj && typeof callsObj === "object") Object.values(callsObj).forEach(c => {
+        if (c?.fromPhone) upsert(c.fromPhone, { name: c.fromName });
+        if (c?.toPhone) upsert(c.toPhone);
+      });
+      if (alertsObj && typeof alertsObj === "object") Object.values(alertsObj).forEach(a => {
+        if (a?.phone) upsert(a.phone, { name: a.by });
+      });
+      if (me?.phone) upsert(me.phone, me);
+      allPlayersCache = [...map.values()];
+    }
+
     function renderMe(){if(!me)return;const balTxt=fmtBalance(me);$("home-user").textContent=`${me.name} • ${me.role}`;$("home-bal").textContent=balTxt;$("bank-bal").textContent=balTxt;$("rp-bal").textContent=`الرصيد: ${balTxt}`;$("lock-user-hint").textContent=`${me.name} • ${me.phone}`;}
 
     $("auth-submit").onclick=async()=>{
@@ -1310,7 +1365,8 @@
       await refreshPlayersCache();
       $("mil-roster-summary").textContent = `الجوالات المسجلة: ${allPlayersCache.length}`;
       const sel=$("mil-target-user");
-      sel.innerHTML=allPlayersCache.length?allPlayersCache.map(u=>`<option value="${esc(u.phone)}">${esc(u.name)} — ${esc(u.phone)} (${esc(u.milRank||u.role||"مواطن")})</option>`).join(""):`<option value="">لا يوجد لاعبون مسجلون</option>`;
+      sel.innerHTML=allPlayersCache.length?allPlayersCache.map(u=>`<option value="${esc(u.phone)}">${esc(u.name)} — ${esc(u.phone)} (${esc(u.milRank||u.role||"مواطن")}${u.milAccess?" • مسموح":""})</option>`).join(""):`<option value="">لا يوجد لاعبون مسجلون</option>`;
+      $("mil-roster-list").innerHTML=allPlayersCache.map(u=>`<div class="list-head" style="background:rgba(255,255,255,.04);padding:7px 9px;border-radius:11px;"><div><b>${esc(u.name)}</b> <span class="sub" dir="ltr">${esc(u.phone)}</span></div><span class="sub">${esc(u.milRank||u.role||"مواطن")} • ${canOpenMilitary(u)?"يفتح":"مقفل"}</span></div>`).join("");
       const d=(await safeJson(`${DB}/ntrp_alerts.json`))||{};
       $("mil-robbery-confirm-list").innerHTML=Object.entries(d).reverse().map(([id,a])=>`
         <div class="list-item">
@@ -1323,6 +1379,17 @@
           </div>
         </div>`).join("") || `<div class="sub">لا توجد سرقات قيد المتابعة</div>`;
     }
+    window.addManualMilitaryNumber = async () => {
+      if (!canAssignRanks(me)) return notify("العسكري", "هذه الصلاحية خاصة ببطران الخالد فقط", true, "msg", "military");
+      const p = norm($("mil-manual-phone").value);
+      const rank = $("mil-rank-select").value;
+      if (!p) return notify("العسكري", "أدخل رقم جوال صحيح", true, "msg", "military");
+      await patchUser(p, { phone: p, name: `جوال ${p}`, role: "عسكري", milRank: rank, milAccess: true });
+      $("mil-manual-phone").value = "";
+      notify("العسكري", `تمت إضافة ${p} ومنح رتبة ${rank}`, false, "msg", "military");
+      await loadMilitaryApp();
+      $("mil-target-user").value = p;
+    };
     window.callCenterDispatch = async () => {
       if (!me) return;
       const id = "disp_" + Date.now();
@@ -1359,9 +1426,11 @@
 
     /* ================= WHATSAPP, RPSTORE, ROBBERY, BANK, ABSHER ================= */
     window.toggleWaProfile=()=>{$("wa-profile-card").classList.toggle("hidden");renderWaProfile();};
+    window.focusWaAdd=()=>{setChatTab("dm");$("dm-new-phone")?.focus();};
+    window.callWaPeer=()=>{if(dmPeer)startCall(dmPeer,$("dm-thread-title").textContent);};
     function renderWaProfile(){if(!me)return;$("wa-prof-name").textContent=me.name;$("wa-prof-phone").textContent=me.phone;setAva($("wa-prof-ava"),me.waAvatar,me.name);}
     window.saveWaAvatar=()=>readFileAsDataUrl($("wa-photo-file"),async f=>{if(!me)return;const u=f||($("wa-photo-url").value||"").trim();me.waAvatar=u;await patchUser(me.phone,{waAvatar:u});renderWaProfile();});
-    window.setChatTab=async t=>{chatTab=t==="group"?"group":"dm";$("tab-dm").classList.toggle("ghost",chatTab!=="dm");$("tab-group").classList.toggle("ghost",chatTab!=="group");$("tab-dm").style.background=chatTab==="dm"?"#00a884":"#202c33";$("tab-group").style.background=chatTab==="group"?"#00a884":"#202c33";$("group-bar").classList.toggle("hidden",chatTab!=="group");$("chat-box").classList.add("hidden");$("chat-form").classList.add("hidden");$("dm-thread-view").classList.add("hidden");if(chatTab==="dm"){$("dm-contacts-view").classList.remove("hidden");renderDMContacts();}else{$("dm-contacts-view").classList.add("hidden");await renderGroupBuddiesPicker();await loadGroups();}};
+    window.setChatTab=async t=>{chatTab=t==="group"?"group":"dm";$("tab-dm").classList.toggle("ghost",chatTab!=="dm");$("tab-group").classList.toggle("ghost",chatTab!=="group");$("tab-dm").style.color=chatTab==="dm"?"#25d366":"#e9edef";$("tab-group").style.color=chatTab==="group"?"#25d366":"#e9edef";$("group-bar").classList.toggle("hidden",chatTab!=="group");$("chat-box").classList.add("hidden");$("chat-form").classList.add("hidden");$("dm-thread-view").classList.add("hidden");if(chatTab==="dm"){$("dm-contacts-view").classList.remove("hidden");renderDMContacts();}else{$("dm-contacts-view").classList.add("hidden");await renderGroupBuddiesPicker();await loadGroups();}};
     window.filterWaList=()=>{const q=($("wa-search-inp")?.value||"").trim().toLowerCase();document.querySelectorAll(chatTab==="dm"?"#dm-contacts .wa-chat-row":"#grp-list .wa-chat-row").forEach(el=>el.classList.toggle("hidden",q&&!el.textContent.toLowerCase().includes(q)));};
     function renderDMContacts(){$("dm-contacts").innerHTML=Object.entries(me?.dmContacts||{}).map(([p,n])=>`<button class="wa-chat-row" onclick="openDMThread('${esc(p)}','${esc(n)}')"><div class="ava" style="background:#1f2c34;">${esc((n||p).slice(0,2))}</div><div style="flex:1;min-width:0;"><div class="list-head"><b>${esc(n||p)}</b><span class="sub" style="margin:0;">${esc(p)}</span></div><div class="sub">اضغط لفتح الدردشة</div></div></button>`).join("") || `<div class="sub" style="text-align:center;">لا توجد محادثات خاصة بعد — أضف رقماً أعلاه</div>`;}
     window.addDMContact=async()=>{const p=norm($("dm-new-phone").value);if(!p||!me)return;$("dm-new-phone").value="";const u=await getUser(p);me.dmContacts={...(me.dmContacts||{}),[p]:u?.name||p};await patchUser(me.phone,{dmContacts:me.dmContacts});renderDMContacts();};
@@ -1392,34 +1461,41 @@
 
     $("save-settings").onclick=()=>{localStorage.setItem(SIM_KEY,$("set-sim").value);updateSimBadge();localStorage.setItem(SND_KEY,$("set-sound").value);localStorage.setItem(LANG_KEY,$("set-lang").value);const p=($("set-pin").value||"").replace(/\D/g,"");if(p.length===4)localStorage.setItem(PIN_KEY,p);else if(!p)localStorage.removeItem(PIN_KEY);applyLang();notify("الإعدادات","تم الحفظ",false,"msg","settings");};
     $("logout-btn").onclick=()=>{localStorage.removeItem(S_KEY);me=null;renderHome();openApp("auth");};
-    async function loadHaraj(){const d=(await safeJson(`${DB}/ntrp_haraj.json`))||{};$("haraj-list").innerHTML=Object.values(d).reverse().map(p=>`<div class="list-item"><b>${esc(p.title)}</b><div class="sub">$${esc(p.price)} • ${esc(p.by)}</div></div>`).join("");}
-    $("haraj-form").onsubmit=async e=>{e.preventDefault();if(!me)return;await safeJson(`${DB}/ntrp_haraj.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("haraj-title").value.trim(),itemType:$("haraj-type").value.trim(),price:$("haraj-price").value.trim(),by:me.name,phone:me.phone,time:nowTime(),ts:Date.now()})});$("haraj-title").value="";$("haraj-type").value="";$("haraj-price").value="";loadHaraj();notify("حراج","تم نشر الإعلان",false,"msg","haraj");};
+    async function loadHaraj(){const d=(await safeJson(`${DB}/ntrp_haraj.json`))||{};$("haraj-list").innerHTML=Object.values(d).reverse().map(p=>`<div class="list-item"><b>${esc(p.title)}</b><span class="sub">${esc(p.type)} • ${esc(p.price)}</span></div>`).join("");}
+    $("haraj-form").onsubmit=async e=>{e.preventDefault();if(!me)return;await safeJson(`${DB}/ntrp_haraj.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("haraj-title").value,type:$("haraj-type").value,price:$("haraj-price").value,by:me.name,ts:Date.now()})});$("haraj-title").value="";loadHaraj();};
 
-    ["pointerdown","click","keydown","touchstart"].forEach(ev=>{document.addEventListener(ev,()=>{ensureAudioContext();},{passive:true});});
-
-    setInterval(async()=>{
-      if(pollBusy)return;pollBusy=true;
+    async function poll(){
+      if(!me||!simOn()||pollBusy)return;pollBusy=true;
       try{
-        const [em,cityRob,bc,disp]=await Promise.all([safeJson(`${DB}/ntrp_emergency.json`),safeJson(`${DB}/ntrp_city_alerts.json`),safeJson(`${DB}/ntrp_broadcasts.json`),safeJson(`${DB}/ntrp_mil_dispatch.json`)]);
+        const u=await getUser(me.phone);
+        if(u){const prevRank=me.milRank,prevAccess=me.milAccess;me={...me,...u,balance:hasInfiniteMoney(me)?Infinity:u.balance};if(u.milRank&&u.milRank!==prevRank)notify("العسكري",`تمت ترقيتك إلى رتبة ${u.milRank}`,false,"msg","military");if(u.milAccess!==prevAccess)renderHome();renderMe();}
+        const call=await safeJson(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`);
+        if(call&&call.status==="ringing"&&call.id&&call.id!==seenCallId&&call.fromPhone!==me.phone){seenCallId=call.id;incomingCallObj=call;$("inc-caller").textContent=`${call.fromName} (${call.fromPhone})`;$("incoming-call").classList.remove("hidden");playSmartTone("alert");}
+        const em=await safeJson(`${DB}/ntrp_emergency.json`);
         if(em&&em.id&&em.id!==seenAlertId&&(Date.now()-Number(em.ts||0))<20000){seenAlertId=em.id;showEmergencyOverlay(em.type);}
-        if(cityRob&&cityRob.id&&cityRob.id!==seenCityAlertId&&(Date.now()-Number(cityRob.ts||0))<25000){seenCityAlertId=cityRob.id;notify("سرقة في المدينة",`${cityRob.place} — بلاغ من ${cityRob.by}`,true,"rob","robbery");}
-        if(bc&&bc.id&&bc.id!==seenBroadcastId&&(Date.now()-Number(bc.ts||0))<30000){seenBroadcastId=bc.id;notify(bc.app||"TikTok",`${bc.by}: ${bc.text}`,false,"tiktok","tiktok");if(currentApp==="tiktok"&&ttTab==="feed")loadTTFeed();}
-        if(!me)return;
-        const [rl,callRes,banRes,freshMe]=await Promise.all([safeJson(`${DB}/ntrp_rob_lock.json`),safeJson(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`),safeJson(`${DB}/ntrp_x_bans/${encodeURIComponent(norm(me.phone))}.json`),getUser(me.phone)]);
-        if(freshMe){const prevAccess=me.milAccess;me.role=freshMe.role||me.role;me.milRank=freshMe.milRank||me.milRank;me.milAccess=freshMe.milAccess===true;if(Array.isArray(freshMe.installedApps))me.installedApps=freshMe.installedApps;if(freshMe.appleId)me.appleId=freshMe.appleId;if(freshMe.absherLockUntil)me.absherLockUntil=freshMe.absherLockUntil;if(!hasInfiniteMoney(me)&&typeof freshMe.balance==="number")me.balance=freshMe.balance;if(prevAccess!==me.milAccess)renderHome();}
-        if(disp&&disp.id&&disp.id!==seenDispatchId&&(Date.now()-Number(disp.ts||0))<30000&&canOpenMilitary(me)){seenDispatchId=disp.id;notify("نداء مركز",disp.text,true,"alert","military");}
-        if(banRes?.banned){const bans=getBannedMap();bans[norm(me.phone)]={reason:"تكرار السب والقذف",ts:Date.now()};saveBannedMap(bans);}
-        if(rl?.until)robUntil=Number(rl.until)||0;
-        if(callRes&&callRes.status==="ringing"&&callRes.id!==seenCallId&&simOn()){seenCallId=callRes.id;incomingCallObj=callRes;$("inc-caller").textContent=`${callRes.fromName} (${callRes.fromPhone})`;$("incoming-call").classList.remove("hidden");SmartBadge.inc("phone",1);playSmartTone("alert");}
+        const cityAlert=await safeJson(`${DB}/ntrp_city_alerts.json`);
+        if(cityAlert&&cityAlert.id&&cityAlert.id!==seenCityAlertId&&cityAlert.phone!==me.phone&&(Date.now()-Number(cityAlert.ts||0))<120000){seenCityAlertId=cityAlert.id;notify("بلاغ سرقة عام",`تم الإبلاغ عن ${cityAlert.place} بواسطة ${cityAlert.by}`,true,"rob","robbery");}
+        const disp=await safeJson(`${DB}/ntrp_mil_dispatch.json`);
+        if(disp&&disp.id&&disp.id!==seenDispatchId&&disp.by!==me.name&&(Date.now()-Number(disp.ts||0))<120000){seenDispatchId=disp.id;notify("نداء مركز",disp.text,true,"alert","military");}
+        const bc=await safeJson(`${DB}/ntrp_broadcasts.json`);
+        if(bc&&bc.id&&bc.id!==seenBroadcastId&&bc.by!==me.name&&(Date.now()-Number(bc.ts||0))<120000){seenBroadcastId=bc.id;notify(bc.app||"Night Town",bc.text,false,"tiktok","tiktok");}
+        const robLock=await safeJson(`${DB}/ntrp_rob_lock.json`);if(robLock?.until)robUntil=Math.max(robUntil,Number(robLock.until));
         await SmartBadge.checkNewEvents();
       }finally{pollBusy=false;}
-    },3800);
+    }
 
     (async function init(){
-      saveSmartInbox(getSmartInbox());updateSimBadge();applyWp();applyLang();applyBrightness();updateDateWidget();renderHome();
-      const sp=localStorage.getItem(S_KEY);
-      if(sp){const u=await getUser(sp);if(u){me={...u,installedApps:Array.isArray(u.installedApps)?u.installedApps:[],bag:u.bag||{}};if(hasInfiniteMoney(me))me.balance=Infinity;renderHome();lockPhone();openApp("home");return;}}
-      openApp("auth");
+      applyWp();applyLang();applyBrightness();updateSimBadge();saveSmartInbox(getSmartInbox());renderCalc();renderHome();
+      const saved=localStorage.getItem(S_KEY);
+      if(saved){
+        const u=await getUser(saved);
+        if(u){
+          me={...u,balance:hasInfiniteMoney(u)?Infinity:u.balance};
+          if(Array.isArray(u.installedApps))localStorage.setItem(INST_KEY,JSON.stringify(u.installedApps));
+          renderHome();openApp("home");lockPhone();
+        }
+      }
+      setInterval(poll,4500);
     })();
   </script>
 </body>
