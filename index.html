@@ -79,7 +79,6 @@
     .island.expanded .island-txt { opacity: 1; }
     .cam { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2563eb, #090d16 72%); flex-shrink: 0; }
 
-    /* بنر الإنذار الرسمي (15 ثانية ثم يختفي) */
     .emergency-alert-overlay {
       position: absolute; top: 50px; left: 10px; right: 10px; z-index: 210;
       border-radius: 24px; padding: 14px; color: #fff;
@@ -96,7 +95,6 @@
     .ea-ar { font-size: 12.5px; line-height: 1.5; font-weight: 700; }
     .ea-en { font-size: 11px; line-height: 1.4; opacity: .9; margin-top: 6px; direction: ltr; text-align: left; }
 
-    /* بنر أوقات الصلاة (يبقى دقيقة كاملة ثم يختفي) */
     .prayer-banner {
       position: absolute; top: 52px; left: 12px; right: 12px; z-index: 190;
       background: linear-gradient(155deg, rgba(6,78,59,.97), rgba(15,23,42,.97));
@@ -228,7 +226,6 @@
     .dock-app svg { width: 60px; height: 60px; border-radius: 16px; display: block; }
     .home-bar { width: 140px; height: 5px; background: currentColor; opacity: .9; border-radius: 999px; margin: 2px auto 8px; cursor: pointer; z-index: 5; }
 
-    /* ================= TIKTOK ================= */
     #app-tiktok { padding: 0 !important; background: #000 !important; overflow: hidden !important; gap: 0 !important; }
     .tt-wrap { position: relative; width: 100%; height: 100%; background: #000; color: #fff; overflow: hidden; }
     .tt-top-bar { position: absolute; top: 44px; left: 0; right: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; padding: 6px 14px; font-size: 14px; font-weight: 800; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
@@ -319,7 +316,6 @@
       </div>
     </div>
 
-    <!-- بنر أوقات الصلاة (يبقى دقيقة كاملة ثم يختفي) -->
     <div id="prayer-banner" class="prayer-banner hidden">
       <div class="row" style="justify-content:space-between;margin-bottom:4px;">
         <b id="prayer-title" style="font-size:15px;color:#6ee7b7;">🕌 صلاة الفجر</b>
@@ -328,7 +324,6 @@
       <div id="prayer-body" style="font-size:13px;line-height:1.55;font-weight:700;"></div>
     </div>
 
-    <!-- بنر الإنذار الرسمي (يظهر 15 ثانية مع صوت إنذار ثم يختفي) -->
     <div id="emergency-banner" class="emergency-alert-overlay hidden">
       <div class="ea-title" id="ea-title">تحذير — Warning</div>
       <div class="ea-ar" id="ea-ar"></div>
@@ -421,7 +416,6 @@
         <div class="search-pill" onclick="openApp('store', event)">🔍 بحث</div>
       </section>
 
-      <!-- تطبيق الإنذار (حصري لبطران الخالد 0557455780 عسكري) -->
       <section id="app-alert" class="full-app hidden">
         <div class="row" style="justify-content:space-between;"><div class="title" style="color:#fca5a5;">🚨 تطبيق الإنذار</div><button class="sm ghost" data-open="home">رجوع</button></div>
         <div class="list-item" id="alert-perm-box"></div>
@@ -438,7 +432,6 @@
         <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
       </section>
 
-      <!-- TikTok -->
       <section id="app-tiktok" class="full-app hidden">
         <div class="tt-wrap">
           <div class="tt-top-bar" id="tt-top-bar">
@@ -559,7 +552,6 @@
         </div>
       </section>
 
-      <!-- تويتر X -->
       <section id="app-x" class="full-app hidden">
         <div class="row" style="justify-content:space-between;margin-bottom:4px;">
           <div class="title">𝕏 / X</div>
@@ -569,7 +561,8 @@
             <button class="sm ghost" data-open="home">رجوع</button>
           </div>
         </div>
-        <div class="sub">⏱️ يتم حذف التغريدات تلقائياً بعد 15 ساعة</div>
+        <div class="sub">⏱️ يتم حذف التغريدات تلقائياً بعد 15 ساعة • يمنع السب والقذف (المخالفة الثانية = قفل نهائي)</div>
+        <div id="x-ban-banner" class="list-item hidden" style="border-color:#ff3b30;background:rgba(127,29,29,.45);color:#fecaca;"></div>
         <div id="x-peer-card" class="list-item hidden" style="border-color:#93c5fd;">
           <div class="list-head"><div class="row"><div class="ava" id="x-peer-ava">X</div><div><b id="x-peer-name"></b><div class="sub" id="x-peer-meta"></div><div class="sub" id="x-peer-stats"></div></div></div><div class="row" style="width:auto;"><button class="sm" id="x-peer-follow" onclick="togglePeerFollow()"></button><button class="sm ghost" onclick="closePeerProfile()">إغلاق</button></div></div>
           <div id="x-peer-bio" class="sub"></div>
@@ -582,12 +575,11 @@
             <div class="row"><input type="file" accept="image/*" id="x-photo-file" style="padding:5px;font-size:11px;" /><button class="sm" onclick="saveXProfile()">حفظ</button></div>
           </div>
         </div>
-        <form id="x-form" class="row"><input id="x-msg" placeholder="وش في بالك؟" required /><button type="submit" style="width:76px;background:#1d9bf0;">نشر</button></form>
+        <form id="x-form" class="row"><input id="x-msg" placeholder="وش في بالك؟" required /><button type="submit" id="x-submit-btn" style="width:76px;background:#1d9bf0;">نشر</button></form>
         <div id="x-list" style="display:flex;flex-direction:column;gap:8px;padding-bottom:10px;"></div>
         <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
       </section>
 
-      <!-- باقي التطبيقات -->
       <section id="app-military" class="full-app hidden">
         <div class="row" style="justify-content:space-between;"><div class="title" style="color:#38bdf8;">🛡️ التطبيق العسكري</div><button class="sm ghost" data-open="home">رجوع</button></div>
         <div class="list-item">
@@ -684,12 +676,58 @@
   <script>
     const DB = "https://night-ef791-default-rtdb.firebaseio.com";
     const ROB_MS = 4 * 60 * 1000, X_TTL_MS = 15 * 60 * 60 * 1000;
-    const S_KEY="ntrp_v27_u", PIN_KEY="ntrp_v27_p", INST_KEY="ntrp_v27_i", BR_KEY="ntrp_v27_b", LANG_KEY="ntrp_v27_l", WP_KEY="ntrp_v27_wp", SIM_KEY="ntrp_v27_sim", SND_KEY="ntrp_v27_snd", SMART_KEY="ntrp_v27_smart", PURGE_KEY="ntrp_v28_purged_x_dm", READ_KEY="ntrp_v28_smart_read";
+    const S_KEY="ntrp_v27_u", PIN_KEY="ntrp_v27_p", INST_KEY="ntrp_v27_i", BR_KEY="ntrp_v27_b", LANG_KEY="ntrp_v27_l", WP_KEY="ntrp_v27_wp", SIM_KEY="ntrp_v27_sim", SND_KEY="ntrp_v27_snd", SMART_KEY="ntrp_v27_smart", READ_KEY="ntrp_v28_smart_read";
+    const X_LOCAL_KEY="ntrp_x_local_v1", TT_LOCAL_KEY="ntrp_tt_local_v1", X_STRIKES_KEY="ntrp_x_strikes_v1", X_BANNED_KEY="ntrp_x_banned_v1";
     const $ = id => document.getElementById(id);
     const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const norm = r => String(r || "").replace(/\D/g, "");
     const nowTime = () => new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hour12:true});
     const svgWp = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+
+    /* ================= PROFANITY & SLUR SYSTEM ================= */
+    const PROFANITY_LIST = [
+      "زق","خرا","خراء","تبن","كلب","حمار","قحبه","شرموط","عرص","متناك","منيك","يلعن","لعنه",
+      "ابن الكلب","يلعنك","قذر","وسخ","تافه","غبي","احمق","سافل","نجس","مخنث","ديوث","خول","طيز",
+      "كس","زب","عير","شرموطه","عاهر","قواد","زبال","نذل","حقير","خنزير","بهيمه","سخيف",
+      "fuck","shit","bitch","asshole","dick","bastard","slut","whore","idiot","moron"
+    ];
+    function hasProfanity(text) {
+      const clean = String(text || "")
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/(.)\1{2,}/g, "$1");
+      return PROFANITY_LIST.some(w => clean.includes(w.toLowerCase()));
+    }
+    function getStrikesMap() { try { return JSON.parse(localStorage.getItem(X_STRIKES_KEY) || "{}"); } catch { return {}; } }
+    function saveStrikesMap(m) { try { localStorage.setItem(X_STRIKES_KEY, JSON.stringify(m)); } catch {} }
+    function getBannedMap() { try { return JSON.parse(localStorage.getItem(X_BANNED_KEY) || "{}"); } catch { return {}; } }
+    function saveBannedMap(m) { try { localStorage.setItem(X_BANNED_KEY, JSON.stringify(m)); } catch {} }
+    function isXBanned(phone) {
+      const p = norm(phone);
+      return !!(p && getBannedMap()[p]);
+    }
+    async function recordProfanityViolation(phone, name) {
+      const p = norm(phone) || "guest";
+      const strikes = getStrikesMap();
+      const count = (Number(strikes[p]) || 0) + 1;
+      strikes[p] = count;
+      saveStrikesMap(strikes);
+      await safeJson(`${DB}/ntrp_x_strikes/${encodeURIComponent(p)}.json`, {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ count, name: name || p, ts: Date.now() })
+      });
+      if (count >= 2) {
+        const bans = getBannedMap();
+        bans[p] = { reason: "تكرار السب والقذف في تويتر", ts: Date.now() };
+        saveBannedMap(bans);
+        await safeJson(`${DB}/ntrp_x_bans/${encodeURIComponent(p)}.json`, {
+          method: "PUT", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ banned: true, name: name || p, ts: Date.now() })
+        });
+        return { banned: true, count };
+      }
+      return { banned: false, count };
+    }
 
     const WALLPAPERS = [
       { id: "dyn_teal", name: "ديناميكي فيروزي", light: false, css: svgWp(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 960"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#051336"/><stop offset="100%" stop-color="#022c4f"/></linearGradient><radialGradient id="g1" cx="70%" cy="22%" r="55%"><stop offset="0%" stop-color="#93c5fd"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#0b1f54"/></radialGradient><radialGradient id="g2" cx="25%" cy="55%" r="55%"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="65%" stop-color="#0d9488"/><stop offset="100%" stop-color="#042f2e"/></radialGradient></defs><rect width="420" height="960" fill="url(#b)"/><ellipse cx="300" cy="210" rx="220" ry="270" fill="url(#g1)"/><ellipse cx="70" cy="560" rx="270" ry="300" fill="url(#g2)"/></svg>`) },
@@ -734,9 +772,9 @@
     const ROBBERIES = ["سرقة بقالة جنوب","سرقة بقالة شمال","بقالة الغرب","محل أسلحة عامة","أسلحة الشمال","أسلحة الغرب","محل ملابس جنوب","بنك مركزي","كهرب لوس"];
     const SENIOR_RANKS = ["ملازم","نقيب","رائد","مقدم","عقيد","عميد","لواء","فريق"];
     const DEMO_TT = [
-      { name:"NTRP¹", phone:"0500000001", caption:"لكل مشكلة حل في شوارع نايت تاون 🔥 #نايت_تاون #RP", sound:"الصوت الأصلي - NTRP¹", theme:"#1d4ed8", video:"" },
-      { name:"بطران الخالد", phone:"0557455780", caption:"مداهمة أمنية ليلية في وسط المدينة 🚔 #شرطة #نايت_تاون", sound:"الصوت الأصلي - الدوريات", theme:"#be123c", video:"" },
-      { name:"سداح المداح", phone:"0500000003", caption:"مطاردة سولتن معدلة وقت الفجر ⚡ #تطعيس #هجولة", sound:"الصوت الأصلي - سداح", theme:"#0f766e", video:"" }
+      { id:"demo_0", name:"NTRP¹", phone:"0500000001", caption:"لكل مشكلة حل في شوارع نايت تاون 🔥 #نايت_تاون #RP", sound:"الصوت الأصلي - NTRP¹", theme:"#1d4ed8", video:"" },
+      { id:"demo_1", name:"بطران الخالد", phone:"0557455780", caption:"مداهمة أمنية ليلية في وسط المدينة 🚔 #شرطة #نايت_تاون", sound:"الصوت الأصلي - الدوريات", theme:"#be123c", video:"" },
+      { id:"demo_2", name:"سداح المداح", phone:"0500000003", caption:"مطاردة سولتن معدلة وقت الفجر ⚡ #تطعيس #هجولة", sound:"الصوت الأصلي - سداح", theme:"#0f766e", video:"" }
     ];
 
     const PRAYER_SCHEDULE = [
@@ -760,7 +798,24 @@
     let selectedGroupMembers = new Set(), allPlayersCache = [], seenCallId="", alertTimer=null, seenAlertId="", sirenTimer=null, prayerTimer=null, prayerInterval=null, firedPrayers=new Set();
     let activeCallId="", callTimerInt=null, callSecs=0, muted=false, speaker=false, incomingCallObj=null, pc=null, localStream=null, rtcPoll=null, sentIce=new Set(), rtcStarted=false, xLoading=false;
 
-    /* ================= SMART BADGE SYSTEM (1, 2, 3...) ================= */
+    /* ================= LOCAL CACHE HELPERS ================= */
+    function readLocalMap(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; }
+    }
+    function writeLocalMap(key, map) {
+      try { localStorage.setItem(key, JSON.stringify(map)); } catch {}
+    }
+    function pruneExpiredXLocal() {
+      const map = readLocalMap(X_LOCAL_KEY);
+      const now = Date.now();
+      let changed = false;
+      Object.entries(map).forEach(([k, v]) => {
+        if (!v || (now - Number(v.ts || 0)) >= X_TTL_MS) { delete map[k]; changed = true; }
+      });
+      if (changed) writeLocalMap(X_LOCAL_KEY, map);
+      return map;
+    }
+
     const SmartBadge = {
       counts: { chat: 0, x: 0, tiktok: 0 },
       readMap: (() => { try { return JSON.parse(localStorage.getItem(READ_KEY) || "{}"); } catch { return {}; } })(),
@@ -797,8 +852,6 @@
             safeJson(`${DB}/ntrp_tt_dm.json`),
             safeJson(`${DB}/ntrp_social/x.json`)
           ]);
-
-          // 1) واتساب (خاصة + قروبات)
           const waRead = this.getSet("chat");
           let waUnread = 0;
           if (dmAll && typeof dmAll === "object") {
@@ -806,8 +859,7 @@
               if (!room.includes(myP) || !msgs || typeof msgs !== "object") return;
               Object.entries(msgs).forEach(([mid, m]) => {
                 if (!m || norm(m.phone) === myP) return;
-                const key = `dm:${room}:${mid}`;
-                if (!waRead.has(key)) waUnread++;
+                if (!waRead.has(`dm:${room}:${mid}`)) waUnread++;
               });
             });
           }
@@ -818,14 +870,12 @@
               if (!msgs || typeof msgs !== "object") return;
               Object.entries(msgs).forEach(([mid, m]) => {
                 if (!m || norm(m.phone) === myP) return;
-                const key = `grp:${gid}:${mid}`;
-                if (!waRead.has(key)) waUnread++;
+                if (!waRead.has(`grp:${gid}:${mid}`)) waUnread++;
               });
             });
           }
           this.setCount("chat", waUnread);
 
-          // 2) رسائل تيك توك الخاصة
           const ttRead = this.getSet("tiktok");
           let ttUnread = 0;
           if (ttDmAll && typeof ttDmAll === "object") {
@@ -833,24 +883,20 @@
               if (!room.includes(myP) || !msgs || typeof msgs !== "object") return;
               Object.entries(msgs).forEach(([mid, m]) => {
                 if (!m || norm(m.phone) === myP) return;
-                const key = `ttdm:${room}:${mid}`;
-                if (!ttRead.has(key)) ttUnread++;
+                if (!ttRead.has(`ttdm:${room}:${mid}`)) ttUnread++;
               });
             });
           }
           this.setCount("tiktok", ttUnread);
 
-          // 3) تغريدات تويتر X الجديدة (آخر 15 ساعة)
           const xRead = this.getSet("x");
           const now = Date.now();
+          const mergedX = { ...pruneExpiredXLocal(), ...(xData && typeof xData === "object" ? xData : {}) };
           let xUnread = 0;
-          if (xData && typeof xData === "object") {
-            Object.entries(xData).forEach(([pid, p]) => {
-              if (!p || (now - Number(p.ts || 0)) >= X_TTL_MS || norm(p.phone) === myP) return;
-              const key = `x:${pid}`;
-              if (!xRead.has(key)) xUnread++;
-            });
-          }
+          Object.entries(mergedX).forEach(([pid, p]) => {
+            if (!p || (now - Number(p.ts || 0)) >= X_TTL_MS || norm(p.phone) === myP) return;
+            if (!xRead.has(`x:${pid}`)) xUnread++;
+          });
           this.setCount("x", xUnread);
         } catch {}
       }
@@ -962,7 +1008,6 @@
     function tick(){const t=nowTime();$("clock").textContent=t;$("lock-clock").textContent=t.replace(/\s?(AM|PM)/i,"");updateDateWidget();checkPrayerTimes();const rem=Math.max(0,robUntil-Date.now());$("rob-lock-status").textContent=rem>0?`🔒 مغلق — باقي ${Math.floor(rem/60000)}:${String(Math.floor((rem%60000)/1000)).padStart(2,"0")}`:"متاح للسرقة";}
     setInterval(tick,2000);tick();
 
-    /* الرسائل الدورية المطلوبة */
     setInterval(() => notify("تذكير", "الرجاء منك التأكد من الخريطه", true), 2 * 60 * 1000);
     setInterval(() => notify("نايت تاون", "عزيزي العضو باقتك من ( نايت تاون ) وش الانتهاء"), 5 * 60 * 1000);
     let factIdx = 0;
@@ -1076,7 +1121,7 @@
       const feed = $("tt-snap-feed"); if (!feed) return;
       const slides = [...feed.querySelectorAll(".tt-slide")];
       const top = feed.scrollTop, h = feed.clientHeight || 1;
-      slides.forEach((sl, idx) => {
+      slides.forEach(sl => {
         const v = sl.querySelector("video"); if (!v) return;
         const active = Math.abs(sl.offsetTop - top) < h * 0.45;
         if (active) { v.muted = !ttSoundOn; v.play().catch(()=>{}); }
@@ -1160,13 +1205,17 @@
         : `<div class="sub" style="text-align:center;padding:12px;">لا يوجد أعضاء آخرون بعد</div>`;
       SmartBadge.markRead("tiktok", readIds);
     }
+    function getMergedTikTokMap(dbObj) {
+      const localObj = readLocalMap(TT_LOCAL_KEY);
+      return { ...localObj, ...(dbObj && typeof dbObj === "object" ? dbObj : {}) };
+    }
     async function renderTTSearch(){
       const q = ($("tt-search-inp")?.value || "").trim().toLowerCase();
       $("tt-search-users").innerHTML = allPlayersCache.filter(u=>!q||`${u.name||""} ${u.phone}`.toLowerCase().includes(q)).map(u=>{
         const isF = !!me?.following?.[norm(u.phone)];
         return `<div class="list-item"><div class="list-head"><div><b>${esc(u.name)}</b><div class="sub">${esc(u.phone)}</div></div><div class="row" style="width:auto;">${norm(u.phone)!==norm(me?.phone)?`<button class="sm ${isF?"ghost":""}" onclick="ttToggleFollow('${esc(u.phone)}')">${isF?"متابَع":"متابعة"}</button>`:""}<button class="sm ghost" onclick="openTTDM('${esc(u.phone)}','${esc(u.name)}')">خاص</button></div></div></div>`;
       }).join("");
-      const d = (await safeJson(`${DB}/ntrp_tiktok.json`)) || {};
+      const d = getMergedTikTokMap(await safeJson(`${DB}/ntrp_tiktok.json`));
       const posts = Object.entries(d).filter(([,p])=>p && (!q || `${p.caption||""} ${p.name||""}`.toLowerCase().includes(q)));
       $("tt-search-posts").innerHTML = posts.map(([,p])=>`<div class="list-item" onclick="setTTTab('feed')"><b>${esc(p.name)}</b><div class="sub">${esc(p.caption)}</div></div>`).join("");
     }
@@ -1199,7 +1248,7 @@
       setAva($("tt-prof-pic"), me.ttAvatar, "F");
       $("tt-c-following").textContent = Object.keys(me.following||{}).length;
       $("tt-c-followers").textContent = Object.keys(me.followers||{}).length;
-      const d = (await safeJson(`${DB}/ntrp_tiktok.json`)) || {};
+      const d = getMergedTikTokMap(await safeJson(`${DB}/ntrp_tiktok.json`));
       const mine = Object.entries(d).filter(([,p])=>p && norm(p.phone)===norm(me.phone));
       let likesSum = 0; mine.forEach(([,p])=> likesSum += p.likes ? Object.keys(p.likes).length : 0);
       $("tt-c-likes").textContent = likesSum;
@@ -1212,15 +1261,38 @@
     }
     async function loadTTFeed(){
       muteAllTTVideos();
-      const d = (await safeJson(`${DB}/ntrp_tiktok.json`)) || {};
-      let dbList = Object.entries(d).reverse().map(([k,p])=>({k,...p}));
-      if(ttTop==="following") dbList = dbList.filter(p=>me?.following?.[norm(p.phone)]);
-      const items = [...dbList, ...DEMO_TT.map((x,i)=>({k:"demo_"+i,...x}))];
-      $("tt-snap-feed").innerHTML = items.map((p,i)=>{
+      const d = getMergedTikTokMap(await safeJson(`${DB}/ntrp_tiktok.json`));
+      const seenKeys = new Set();
+      let dbList = Object.entries(d)
+        .sort((a,b) => Number(b[1]?.ts||0) - Number(a[1]?.ts||0))
+        .map(([k,p])=>({k,...p}))
+        .filter(p => {
+          const sig = `${norm(p.phone)}|${(p.caption||"").trim()}|${(p.video||"").slice(0,60)}`;
+          if (seenKeys.has(sig)) return false;
+          seenKeys.add(sig);
+          return true;
+        });
+
+      const followingSet = new Set(Object.keys(me?.following || {}).map(norm));
+      if (ttTop === "following") {
+        dbList = dbList.filter(p => followingSet.has(norm(p.phone)));
+      } else if (ttTop === "feed") {
+        // في تبويب "لك" لا نكرر مقاطع من تتابعهم إذا ظهرت في أتابعه
+        const nonFollowed = dbList.filter(p => !followingSet.has(norm(p.phone)));
+        dbList = nonFollowed.length ? nonFollowed : dbList;
+      }
+
+      const demoFiltered = DEMO_TT.filter(x => {
+        const sig = `${norm(x.phone)}|${x.caption.trim()}|`;
+        return !seenKeys.has(sig);
+      });
+      const items = ttTop === "following" ? dbList : [...dbList, ...demoFiltered.map(x=>({k:x.id,...x}))];
+
+      $("tt-snap-feed").innerHTML = items.length ? items.map((p,i)=>{
         const hasVid = p.video && (p.video.startsWith("http")||p.video.startsWith("data:")||p.video.startsWith("blob:"));
         const likesCount = p.likes && typeof p.likes === "object" ? Object.keys(p.likes).length : 0;
         const commentsCount = p.comments && typeof p.comments === "object" ? Object.keys(p.comments).length : 0;
-        const isF = !!me?.following?.[norm(p.phone)];
+        const isF = followingSet.has(norm(p.phone));
         return `<div class="tt-slide">
           ${hasVid?`<video src="${esc(p.video)}" loop muted playsinline></video>`:`<canvas id="ttcv_${i}" width="420" height="860"></canvas>`}
           <div class="tt-slide-grad"></div>
@@ -1237,7 +1309,7 @@
             <div class="tt-sound-row">♫ ${esc(p.sound || "الصوت الأصلي - " + p.name)}</div>
           </div>
         </div>`;
-      }).join("");
+      }).join("") : `<div class="tt-slide" style="display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;">لا توجد مقاطع من متابعيك حالياً</div>`;
       items.forEach((p,i)=>{ if(!(p.video&&(p.video.startsWith("http")||p.video.startsWith("data:")||p.video.startsWith("blob:")))) startTTCanvas("ttcv_"+i, p.caption, p.theme||"#fe2c55"); });
       syncActiveTTVideo();
     }
@@ -1259,23 +1331,34 @@
       const btn=$("tt-up-submit");
       const f=$("tt-up-file").files?.[0];
       let vid=($("tt-up-url").value||"").trim();
-      if(f) vid=URL.createObjectURL(f);
+      if(f) {
+        if (f.size <= 2.2 * 1024 * 1024) {
+          vid = await new Promise(res => readFileAsDataUrl($("tt-up-file"), res));
+        } else {
+          vid = URL.createObjectURL(f);
+        }
+      }
+      const id = "tt_" + Date.now();
       const payload={name:me.ttName||me.name,phone:me.phone,caption:cap,video:vid,theme:"#7c3aed",ts:Date.now()};
+      const localMap = readLocalMap(TT_LOCAL_KEY);
+      localMap[id] = payload;
+      writeLocalMap(TT_LOCAL_KEY, localMap);
+
       btn.disabled=true; btn.textContent="جاري النشر...";
       try {
-        await safeJson(`${DB}/ntrp_tiktok.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+        await safeJson(`${DB}/ntrp_tiktok/${id}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
         $("tt-up-cap").value=""; $("tt-up-url").value=""; $("tt-up-file").value="";
-        notify("TikTok","تم نشر المقطع بنجاح");
+        notify("TikTok","تم حفظ ونشر المقطع في الإكسبلور");
         setTTTab("feed");
       } catch {
-        notify("TikTok","تعذر الرفع — تم الحفظ مؤقتاً",true);
+        notify("TikTok","تم حفظ المقطع محلياً في الإكسبلور",true);
         setTTTab("feed");
       } finally {
         btn.disabled=false; btn.textContent="نشر المقطع الآن";
       }
     };
 
-    /* ================= X ================= */
+    /* ================= X LOGIC (15h TTL + ANTI-PROFANITY BAN) ================= */
     window.setXTab = tab => { xTab=tab; $("x-edit-box").classList.toggle("hidden",tab!=="profile"); loadX(); };
     window.closePeerProfile = () => { peerPhone=""; $("x-peer-card").classList.add("hidden"); };
     window.openPeerProfile = async phone => {
@@ -1294,23 +1377,53 @@
       if(!me) return; const bio=($("x-edit-bio").value||"").trim(), url=fileUrl||($("x-photo-url").value||"").trim();
       const patch={bio}; if(url) patch.xAvatar=url; Object.assign(me,patch); await patchUser(me.phone,patch); $("x-edit-box").classList.add("hidden"); loadX();
     });
+    function renderXBanState() {
+      const banned = me && isXBanned(me.phone);
+      const box = $("x-ban-banner");
+      const inp = $("x-msg");
+      const btn = $("x-submit-btn");
+      if (banned) {
+        box.classList.remove("hidden");
+        box.innerHTML = `<b>⛔ تم قفل النشر في تويتر نهائياً</b><div class="sub">تم حظر حسابك بسبب تكرار السب والقذف.</div>`;
+        inp.disabled = true; btn.disabled = true;
+      } else {
+        box.classList.add("hidden");
+        inp.disabled = false; btn.disabled = false;
+      }
+    }
     async function loadX(){
       if(xLoading) return; xLoading=true;
       try {
+        renderXBanState();
         $("x-prof-name").textContent = me?.name || "حسابي";
         $("x-prof-meta").textContent = `${me?.phone||""} • ${me?.role||""}`;
         $("x-prof-stats").textContent = `${Object.keys(me?.followers||{}).length} متابع • ${Object.keys(me?.following||{}).length} متابَع`;
         $("x-prof-bio-view").textContent = me?.bio || "";
         setAva($("x-prof-ava"), me?.xAvatar, me?.name || "X");
-        const data = (await safeJson(`${DB}/ntrp_social/x.json`)) || {};
+        const localMap = pruneExpiredXLocal();
+        const remoteData = (await safeJson(`${DB}/ntrp_social/x.json`)) || {};
         const now = Date.now();
-        const entries = Object.entries(data).filter(([,p])=>p && (now-Number(p.ts||0))<X_TTL_MS).reverse();
+        const merged = { ...localMap };
+        Object.entries(remoteData).forEach(([k, p]) => {
+          if (!p) return;
+          if ((now - Number(p.ts || 0)) >= X_TTL_MS) {
+            safeJson(`${DB}/ntrp_social/x/${k}.json`, { method: "DELETE" });
+          } else {
+            merged[k] = p;
+          }
+        });
+        writeLocalMap(X_LOCAL_KEY, merged);
+
+        const entries = Object.entries(merged)
+          .filter(([,p])=>p && (now-Number(p.ts||0))<X_TTL_MS && !hasProfanity(p.text))
+          .sort((a,b) => Number(b[1]?.ts||0) - Number(a[1]?.ts||0));
         SmartBadge.markRead("x", entries.map(([k]) => `x:${k}`));
         const list = xTab==="profile" ? entries.filter(([,p])=>me&&p.phone===me.phone) : entries;
         $("x-list").innerHTML = list.map(([k,p])=>{
-          const reps = p.replies ? Object.values(p.replies) : [];
+          const reps = p.replies ? Object.values(p.replies).filter(r => !hasProfanity(r.text)) : [];
           const isF = !!me?.following?.[p.phone];
-          return `<div class="list-item"><div class="list-head"><button class="link-name" onclick="openPeerProfile('${esc(p.phone)}')">@${esc(p.name)}</button>${me&&p.phone!==me.phone?`<button class="sm ${isF?"ghost":""}" onclick="xFollow('${esc(p.phone)}')">${isF?"متابَع":"متابعة"}</button>`:""}</div><div>${esc(p.text)}</div><form class="row" onsubmit="event.preventDefault();xReply('${k}');"><input id="rep-${k}" placeholder="رد..." style="padding:6px 9px;font-size:12px;" /><button type="submit" class="sm">رد</button></form>${reps.length?`<div class="reply-box">${reps.map(x=>`<div class="sub"><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`).join("")}</div>`:""}</div>`;
+          const remHours = Math.max(1, Math.ceil((X_TTL_MS - (now - Number(p.ts||now))) / 3600000));
+          return `<div class="list-item"><div class="list-head"><button class="link-name" onclick="openPeerProfile('${esc(p.phone)}')">@${esc(p.name)}</button><span class="sub">⏳ ${remHours}س</span>${me&&p.phone!==me.phone?`<button class="sm ${isF?"ghost":""}" onclick="xFollow('${esc(p.phone)}')">${isF?"متابَع":"متابعة"}</button>`:""}</div><div>${esc(p.text)}</div><form class="row" onsubmit="event.preventDefault();xReply('${k}');"><input id="rep-${k}" placeholder="رد..." style="padding:6px 9px;font-size:12px;" /><button type="submit" class="sm">رد</button></form>${reps.length?`<div class="reply-box">${reps.map(x=>`<div class="sub"><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`).join("")}</div>`:""}</div>`;
         }).join("") || `<div class="sub" style="text-align:center;padding:18px;">لا توجد تغريدات حالياً — كن أول من ينشر</div>`;
       } finally { xLoading=false; }
     }
@@ -1320,8 +1433,37 @@
       else { me.following[target]=true; await safeJson(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:"true"}); }
       await patchUser(me.phone,{following:me.following}); loadX();
     };
-    window.xReply = async k => { const inp=$("rep-"+k), t=(inp?.value||"").trim(); if(!t||!me)return; inp.value=""; await safeJson(`${DB}/ntrp_social/x/${k}/replies.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,text:t,ts:Date.now()})}); loadX(); };
-    $("x-form").onsubmit = async e => { e.preventDefault(); const t=$("x-msg").value.trim(); if(!t||!me)return; $("x-msg").value=""; await safeJson(`${DB}/ntrp_social/x.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text:t,ts:Date.now()})}); loadX(); };
+    window.xReply = async k => {
+      const inp=$("rep-"+k), t=(inp?.value||"").trim(); if(!t||!me)return;
+      if (isXBanned(me.phone)) return notify("X", "حسابك مقفل بسبب السب والقذف", true);
+      if (hasProfanity(t)) {
+        const res = await recordProfanityViolation(me.phone, me.name);
+        renderXBanState();
+        return notify("X", res.banned ? "تم حذف الرد وقفل النشر نهائياً!" : "تم حذف الرد بسبب السب — المرة الثانية قفل نهائي", true);
+      }
+      inp.value="";
+      await safeJson(`${DB}/ntrp_social/x/${k}/replies.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,text:t,ts:Date.now()})});
+      loadX();
+    };
+    $("x-form").onsubmit = async e => {
+      e.preventDefault(); const t=$("x-msg").value.trim(); if(!t||!me)return;
+      if (isXBanned(me.phone)) { renderXBanState(); return notify("X", "حسابك مقفل بسبب السب والقذف", true); }
+      if (hasProfanity(t)) {
+        $("x-msg").value="";
+        const res = await recordProfanityViolation(me.phone, me.name);
+        renderXBanState();
+        notify("X", res.banned ? "تم حذف التغريدة وقفل النظام عليك نهائياً!" : "تم حذف التغريدة بسبب السب — المرة الثانية قفل نهائي", true);
+        return;
+      }
+      $("x-msg").value="";
+      const id = "x_" + Date.now();
+      const payload = {name:me.name,phone:me.phone,text:t,ts:Date.now()};
+      const localMap = pruneExpiredXLocal();
+      localMap[id] = payload;
+      writeLocalMap(X_LOCAL_KEY, localMap);
+      await safeJson(`${DB}/ntrp_social/x/${id}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      loadX();
+    };
 
     /* باقي الأنظمة */
     function cleanupRTC(){clearInterval(rtcPoll);rtcPoll=null;sentIce.clear();rtcStarted=false;if(pc){pc.close();pc=null;}if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null;}}
@@ -1396,18 +1538,16 @@
     async function loadHaraj(){const d=(await safeJson(`${DB}/ntrp_haraj.json`))||{};$("haraj-list").innerHTML=Object.values(d).reverse().map(p=>`<div class="list-item"><b>${esc(p.title)}</b><div class="sub">$${esc(p.price)} • ${esc(p.by)}</div></div>`).join("");}
     $("haraj-form").onsubmit=async e=>{e.preventDefault();if(!me)return;await safeJson(`${DB}/ntrp_haraj.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("haraj-title").value.trim(),itemType:$("haraj-type").value.trim(),price:$("haraj-price").value.trim(),by:me.name,phone:me.phone,time:nowTime(),ts:Date.now()})});$("haraj-title").value="";$("haraj-type").value="";$("haraj-price").value="";loadHaraj();};
 
-    async function purgeXAndDMsOnce(){
-      if(localStorage.getItem(PURGE_KEY)) return;
-      await Promise.all([safeJson(`${DB}/ntrp_social/x.json`,{method:"DELETE"}),safeJson(`${DB}/ntrp_dm.json`,{method:"DELETE"}),safeJson(`${DB}/ntrp_tt_dm.json`,{method:"DELETE"})]);
-      localStorage.setItem(PURGE_KEY,"1");
-    }
-
-    /* مزامنة المكالمات وقفل السرقة والإنذار العام والعداد الذكي */
     setInterval(async()=>{
       const em = await safeJson(`${DB}/ntrp_emergency.json`);
       if(em && em.id && em.id !== seenAlertId && (Date.now()-Number(em.ts||0)) < 20000){ seenAlertId = em.id; showEmergencyOverlay(em.type); }
       if(!me)return;
-      const [rl, callRes] = await Promise.all([safeJson(`${DB}/ntrp_rob_lock.json`), safeJson(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`)]);
+      const [rl, callRes, banRes] = await Promise.all([
+        safeJson(`${DB}/ntrp_rob_lock.json`),
+        safeJson(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`),
+        safeJson(`${DB}/ntrp_x_bans/${encodeURIComponent(norm(me.phone))}.json`)
+      ]);
+      if(banRes?.banned){ const bans=getBannedMap(); bans[norm(me.phone)]={reason:"تكرار السب والقذف",ts:Date.now()}; saveBannedMap(bans); }
       if(rl?.until) robUntil=Number(rl.until)||0;
       if(callRes&&callRes.status==="ringing"&&callRes.id!==seenCallId&&simOn()){seenCallId=callRes.id;incomingCallObj=callRes;$("inc-caller").textContent=`${callRes.fromName} (${callRes.fromPhone})`;$("incoming-call").classList.remove("hidden");}
       await SmartBadge.refreshFromDB();
@@ -1415,11 +1555,10 @@
 
     (async function init(){
       saveSmartInbox(getSmartInbox());updateSimBadge();applyWp();applyLang();applyBrightness();updateDateWidget();renderHome();
-      await purgeXAndDMsOnce();
       const sp=localStorage.getItem(S_KEY);
       if(sp){const u=await getUser(sp);if(u){me={...u,bag:u.bag||{},cars:u.cars||{}};if(hasInfiniteMoney(me))me.balance=Infinity;renderHome();await SmartBadge.refreshFromDB();if(getPin())lockPhone();openApp("home");return;}}
       openApp("auth");
     })();
   </script>
-</body>
+</body>https://github.com/a0566201243-bot/night-town-/edit/main/index.html
 </html>
