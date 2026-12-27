@@ -3,464 +3,1087 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP — iPhone</title>
+  <title>¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP — iPhone 18 Pro Max</title>
   <style>
     :root {
-      --blue: #0a84ff; --green: #30d158; --red: #ff453a; --xblue: #1d9bf0; --ttred: #fe2c55; --wa: #25d366;
-      --muted: #a1a1aa; --brightness: 1;
+      --glass: rgba(20, 20, 26, 0.78);
+      --glass-2: rgba(34, 34, 42, 0.88);
+      --text: #ffffff;
+      --muted: rgba(255,255,255,.74);
+      --accent: #0a84ff;
+      --danger: #ff3b30;
+      --border: rgba(255,255,255,.16);
+      --brightness: 1;
+      --wp: radial-gradient(circle at 20% 18%, #1d4ed8 0%, #312e81 36%, #09090f 85%);
+      --spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+      --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; min-height: 100dvh;
-      background: radial-gradient(circle at 50% 0%, #151e30 0%, #05070c 75%);
-      color: #fff; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Tahoma, sans-serif;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      padding: 8px 6px; gap: 8px;
+      background: #000000;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Tahoma, sans-serif;
+      display: flex; justify-content: center; align-items: center; padding: 0;
+      overflow: hidden;
     }
 
-    /* Keep exact tall, slim iPhone chassis */
-    .iphone-chassis {
-      position: relative; width: 100%; max-width: 390px; height: min(920px, 95dvh);
-      border-radius: 54px; padding: 10px;
-      background: linear-gradient(145deg, #d4d4d8 0%, #52525b 30%, #18181b 60%, #a1a1aa 88%, #3f3f46 100%);
-      box-shadow: 0 32px 95px rgba(0,0,0,.95); display: flex; flex-direction: column;
-    }
+    /* محيط جوال أطول بـ 100% — iPhone 18 Pro Max Tall Frame */
     .phone {
-      position: relative; flex: 1; width: 100%; height: 100%; border-radius: 44px; overflow: hidden;
-      background: #000; box-shadow: inset 0 0 0 2.5px #000; display: flex; flex-direction: column;
+      position: relative;
+      width: min(412px, 96vw);
+      height: min(1020px, 98dvh);
+      aspect-ratio: 9 / 22.3;
+      background: var(--wp);
+      background-size: cover;
+      background-position: center;
+      border-radius: 62px;
+      padding: 10px 12px 12px;
+      box-shadow:
+        0 0 0 2px #52525b,
+        0 0 0 5px #09090b,
+        0 0 0 7px #27272a,
+        0 38px 110px rgba(0,0,0,.98);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       filter: brightness(var(--brightness));
+      transition: background 0.55s var(--ease-ios), filter 0.25s ease;
     }
 
-    /* Full-screen app mode: hide chrome so app fills 100% of display */
-    .phone.app-fullscreen .status-ios,
-    .phone.app-fullscreen .island,
-    .phone.app-fullscreen .dock,
-    .phone.app-fullscreen > .home-bar { display: none !important; }
-
-    .ios-wallpaper {
-      background:
-        radial-gradient(circle at 80% 24%, rgba(56, 189, 248, 0.9) 0%, rgba(14, 116, 144, 0.42) 38%, transparent 66%),
-        radial-gradient(circle at 20% 74%, rgba(125, 211, 252, 0.92) 0%, rgba(2, 132, 199, 0.52) 42%, transparent 72%),
-        linear-gradient(165deg, #075985 0%, #0284c7 48%, #38bdf8 100%);
+    /* أزرار جانبية واقعية على محيط الجوال الطويل */
+    .phone::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 190px;
+      width: 4px;
+      height: 165px;
+      border-radius: 4px 0 0 4px;
+      background: linear-gradient(180deg, #52525b, #27272a, #52525b);
+      box-shadow: 0 55px 0 #3f3f46, 0 110px 0 #3f3f46;
+      pointer-events: none;
+    }
+    .phone::after {
+      content: "";
+      position: absolute;
+      right: -8px;
+      top: 255px;
+      width: 4px;
+      height: 92px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, #52525b, #27272a, #52525b);
+      pointer-events: none;
     }
 
-    .status-ios { display: flex; justify-content: space-between; align-items: center; padding: 13px 22px 7px; font-size: 13px; font-weight: 700; position: relative; z-index: 65; direction: ltr; }
-    .island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 112px; height: 28px; background: #000; border-radius: 999px; display: flex; align-items: center; justify-content: flex-end; padding: 0 9px; z-index: 70; cursor: pointer; transition: all .22s ease; }
-    .island.expanded { width: 294px; height: 48px; justify-content: space-between; }
-    .island-txt { display: none; font-size: 11px; font-weight: 700; color: #30d158; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 225px; }
-    .island.expanded .island-txt { display: block; }
-    .cam-lens { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2563eb, #090d16 70%); }
-
-    .banner { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); width: min(356px, 92vw); z-index: 95; background: rgba(24,24,28,.96); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.22); border-radius: 18px; padding: 9px 12px; transition: all .2s ease; }
-    .banner.hide { opacity: 0; transform: translate(-50%, -24px); pointer-events: none; }
-
-    .screens { position: relative; flex: 1; width: 100%; height: 100%; overflow: hidden; display: flex; flex-direction: column; }
-    #app-home { flex: 1; overflow-y: auto; padding: 8px 12px 4px; display: flex; flex-direction: column; gap: 14px; }
-    .widgets-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-    .ios-widget { border-radius: 22px; padding: 11px 12px; height: 138px; display: flex; flex-direction: column; justify-content: space-between; }
-    .widget-weather { background: linear-gradient(180deg, #1d63b8 0%, #4895ef 100%); }
-    .widget-cal { background: #f8fafc; color: #0f172a; text-align: center; padding: 9px 8px; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; font-size: 9px; font-weight: 700; }
-    .cal-today { background: #ef4444; color: #fff; border-radius: 999px; }
-    .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; }
-    .app-btn { background: transparent; border: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-size: 10.5px; cursor: pointer; }
-    .app-icon { width: 54px; height: 54px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.45); }
-    .app-icon svg { width: 100%; height: 100%; display: block; }
-    .search-pill { margin: auto auto 4px; padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 11px; font-weight: 600; cursor: pointer; }
-    .dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 10px 6px; padding: 10px 12px; border-radius: 28px; background: rgba(255,255,255,.22); backdrop-filter: blur(26px); }
-    .dock-app { width: 54px; height: 54px; margin: 0 auto; border-radius: 14px; border: none; padding: 0; background: transparent; cursor: pointer; }
-    .dock-app svg { width: 100%; height: 100%; border-radius: 14px; display: block; }
-    .home-bar { width: 130px; height: 5px; background: #fff; opacity: .92; border-radius: 999px; margin: 2px auto 6px; cursor: pointer; }
-
-    /* True Full-Bleed App Container */
-    .full-app {
-      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 40;
-      background: #000; color: #fff; overflow-y: auto;
-      display: flex; flex-direction: column;
+    .phone.light-theme {
+      --glass: rgba(248,248,252,.82);
+      --glass-2: rgba(255,255,255,.92);
+      --text: #09090b;
+      --muted: rgba(9,9,11,.72);
+      --border: rgba(0,0,0,.14);
     }
-    .app-top-notch {
-      position: sticky; top: 0; z-index: 30;
+    .phone.light-theme .full-app { background: rgba(246,247,250,.96); color: #09090b; }
+    .phone.light-theme .app-home-bar { background: linear-gradient(180deg, rgba(246,247,250,0) 0%, rgba(246,247,250,.95) 55%); }
+    .phone.light-theme .app-home-bar span { background: #09090b; }
+    .phone.in-app .dock,
+    .phone.in-app > .home-bar { display: none !important; }
+
+    .status-ios {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 14px 10px; background: rgba(0,0,0,.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid #1d1d24;
+      padding: 12px 20px 8px; font-size: 14px; font-weight: 700;
+      position: relative; z-index: 50;
     }
-    .app-body { flex: 1; overflow-y: auto; padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 9px; }
+    .status-icons { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+    .bat-pill { background: #fff; color: #000; border-radius: 7px; padding: 1px 6px; font-size: 11px; font-weight: 800; }
+
+    /* Dynamic Island التفاعلية */
+    .island {
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+      width: 126px; height: 34px; background: #000; border-radius: 999px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 11px;
+      z-index: 65; transition: width 0.45s var(--spring), height 0.45s var(--spring), border-radius 0.45s var(--spring);
+      box-shadow: 0 6px 20px rgba(0,0,0,.55);
+    }
+    .island.expanded { width: 290px; height: 48px; border-radius: 26px; }
+    .island-txt { font-size: 11px; font-weight: 700; color: #fff; opacity: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity 0.25s ease; }
+    .island.expanded .island-txt { opacity: 1; }
+    .cam { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2563eb, #090d16 72%); flex-shrink: 0; }
+
+    .banner {
+      position: absolute; top: 58px; left: 12px; right: 12px; z-index: 75;
+      background: rgba(26, 26, 32, 0.92); backdrop-filter: blur(26px);
+      border: 1px solid rgba(255,255,255,.22); border-radius: 24px; padding: 11px 14px;
+      color: #fff; box-shadow: 0 18px 44px rgba(0,0,0,.85);
+      transition: transform .42s var(--spring), opacity .28s ease;
+    }
+    .banner.alert { border-color: var(--danger); background: rgba(76, 14, 22, 0.96); }
+    .banner.hide { opacity: 0; transform: translateY(-28px) scale(0.94); pointer-events: none; }
+    .banner-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #a1a1aa; font-weight: 700; }
+
+    .incoming-call {
+      position: absolute; top: 58px; left: 12px; right: 12px; z-index: 82;
+      background: rgba(15, 23, 42, 0.97); backdrop-filter: blur(24px);
+      border: 1px solid rgba(52, 211, 153, .6); border-radius: 26px; padding: 14px;
+      color: #fff; box-shadow: 0 22px 54px rgba(0,0,0,.92);
+      animation: popIn 0.42s var(--spring);
+    }
+
+    /* شاشة القفل والرمز بحركات iOS */
+    .lock-screen {
+      position: absolute; inset: 0; z-index: 60;
+      background: var(--wp); background-size: cover; background-position: center;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      padding: 108px 22px 38px; text-align: center;
+      transition: transform 0.58s var(--ease-ios), opacity 0.42s ease, backdrop-filter 0.35s ease;
+    }
+    .lock-screen::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.28); z-index: 0; }
+    .lock-screen.unlocking { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .lock-screen.pin-mode::before { backdrop-filter: blur(24px); background: rgba(0, 0, 0, 0.52); }
+    .lock-screen > * { position: relative; z-index: 1; }
+    .lock-clock { font-size: 72px; font-weight: 800; letter-spacing: -2.5px; line-height: 1; text-shadow: 0 6px 24px rgba(0,0,0,.45); }
+    .arrow-unlock {
+      width: 66px; height: 66px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.16);
+      backdrop-filter: blur(16px); color: #fff; font-size: 26px; cursor: pointer;
+      transition: transform 0.3s var(--spring), background 0.2s ease;
+      animation: floatUp 2.2s ease-in-out infinite;
+    }
+    .arrow-unlock:active { transform: scale(0.88) translateY(-6px); }
+    @keyframes floatUp { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+
+    .pin-box { width: 100%; max-width: 280px; animation: popIn 0.36s var(--spring); }
+    .pin-dots { display: flex; gap: 14px; justify-content: center; margin: 14px 0 18px; }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; transition: transform 0.2s var(--spring), background 0.2s ease; }
+    .pin-dot.on { background: #fff; transform: scale(1.15); }
+    .pin-dots.shake { animation: shakeX 0.42s ease; }
+    @keyframes shakeX {
+      0%,100%{transform:translateX(0)} 20%{transform:translateX(-12px)} 40%{transform:translateX(12px)} 60%{transform:translateX(-8px)} 80%{transform:translateX(8px)}
+    }
+    .pin-pad { display: grid; grid-template-columns: repeat(3, 70px); gap: 13px; justify-content: center; direction: ltr; }
+    .pin-btn {
+      width: 70px; height: 70px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.16);
+      backdrop-filter: blur(14px); color: #fff; font-size: 25px; font-weight: 600; cursor: pointer;
+      transition: transform 0.2s var(--spring), background 0.2s ease;
+    }
+    .pin-btn:active { transform: scale(0.86); background: rgba(255,255,255,.38); }
+
+    .screens { position: relative; flex: 1; overflow: hidden; display: flex; flex-direction: column; z-index: 2; }
+    #app-home { display: flex; flex-direction: column; gap: 12px; flex: 1; overflow-y: auto; padding: 8px 4px; }
+
+    /* فتح وإغلاق التطبيقات بحركة Spring iOS */
+    .full-app {
+      position: absolute; inset: 0; z-index: 40;
+      overflow-y: auto; padding: 14px 14px 18px;
+      background: rgba(10, 10, 15, 0.96); backdrop-filter: blur(30px);
+      border-radius: 40px; border: 1px solid rgba(255,255,255,.14);
+      display: flex; flex-direction: column; gap: 10px;
+      transform-origin: var(--ox, 50%) var(--oy, 50%);
+      animation: appOpenSpring 0.44s var(--spring) both;
+    }
+    @keyframes appOpenSpring {
+      0% { opacity: 0; transform: scale(0.28); border-radius: 56px; }
+      100% { opacity: 1; transform: scale(1); border-radius: 40px; }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
     .app-home-bar {
-      position: sticky; bottom: 0; margin-top: auto; width: 100%;
-      padding: 8px 0 10px; display: flex; justify-content: center;
-      background: linear-gradient(180deg, transparent, rgba(0,0,0,.95) 60%);
-      cursor: pointer; z-index: 45;
+      position: sticky; bottom: -16px; margin-top: auto; z-index: 85;
+      width: 100%; padding: 14px 0 8px; display: flex; justify-content: center;
+      background: linear-gradient(180deg, rgba(10,10,15,0) 0%, rgba(10,10,15,.95) 55%);
+      cursor: pointer; flex-shrink: 0;
     }
-    .app-home-bar span { width: 132px; height: 5px; border-radius: 999px; background: #fff; opacity: .92; }
+    .app-home-bar span { display: block; width: 148px; height: 5px; border-radius: 999px; background: #ffffff; box-shadow: 0 0 14px rgba(255,255,255,.5); transition: transform 0.25s var(--spring); }
+    .app-home-bar:active span { transform: scaleX(1.12) translateY(-2px); }
 
-    .card { background: #141419; border: 1px solid #26262f; border-radius: 16px; padding: 11px; display: flex; flex-direction: column; gap: 7px; }
-    .row { display: flex; align-items: center; gap: 7px; }
-    .between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .sub { font-size: 11.5px; color: var(--muted); }
-    input, select, textarea, button { width: 100%; border-radius: 12px; border: 1px solid #2d2d37; background: #141419; color: #fff; padding: 8px 10px; font-size: 12.5px; font-family: inherit; }
-    button { background: var(--blue); border: none; font-weight: 700; cursor: pointer; }
-    button.ghost { background: #22222b; color: #fff; }
-    button.ok { background: var(--green); color: #000; }
-    button.danger { background: var(--red); color: #fff; }
-    button.sm { width: auto; padding: 5px 11px; font-size: 11.5px; border-radius: 999px; }
-    .hidden { display: none !important; }
+    .card { background: var(--glass); border: 1px solid var(--border); border-radius: 28px; padding: 14px; backdrop-filter: blur(22px); }
+    .title { font-size: 17px; font-weight: 800; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+    input, select, textarea, button { width: 100%; border-radius: 15px; border: 1px solid var(--border); background: var(--glass-2); color: var(--text); padding: 10px 12px; font-size: 13px; font-family: inherit; }
+    input[type="range"] { padding: 0; accent-color: #0a84ff; }
+    button { cursor: pointer; font-weight: 700; background: var(--accent); color: #fff; border: none; transition: transform 0.22s var(--spring), opacity 0.2s ease; }
+    button:active { transform: scale(0.94); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button.ghost { background: var(--glass-2); color: var(--text); border: 1px solid var(--border); }
+    button.danger { background: rgba(255,59,48,.24); border: 1px solid rgba(255,59,48,.6); color: #ffd4d1; }
+    button.ok { background: #22c55e; color: #fff; }
+    button.sm { padding: 6px 10px; font-size: 11px; width: auto; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .tabs button { padding: 8px 4px; font-size: 12px; }
 
-    /* TikTok */
-    .tt-prof-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 4px; }
-    .tt-ava { width: 78px; height: 78px; border-radius: 50%; border: 2.5px solid #a855f7; background: #18181f; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; overflow: hidden; flex-shrink: 0; }
-    .tt-ava img { width: 100%; height: 100%; object-fit: cover; }
-    .tt-stats { display: flex; gap: 16px; text-align: center; margin-top: 6px; }
+    .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 12px; margin-top: 14px; padding: 0 4px; }
+    .app-btn { position: relative; background: transparent; border: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 500; color: var(--text); text-shadow: 0 2px 10px rgba(0,0,0,.55); }
+    .app-icon { position: relative; width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,.42), inset 0 0 0 0.7px rgba(255,255,255,.28); transition: transform 0.28s var(--spring); }
+    .app-btn:active .app-icon { transform: scale(0.84); }
+    .app-icon svg { width: 100%; height: 100%; display: block; }
+    .app-badge { position: absolute; top: -6px; left: 4px; min-width: 21px; height: 21px; padding: 0 6px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; z-index: 3; }
+    .app-locked { opacity: .42; }
+
+    .search-pill { margin: auto 0 8px; align-self: center; padding: 8px 20px; border-radius: 999px; background: rgba(120, 120, 128, 0.34); backdrop-filter: blur(22px); font-size: 12px; font-weight: 600; text-align: center; cursor: pointer; border: 0.7px solid var(--border); }
+
+    .dock { display: flex; justify-content: center; align-items: center; gap: 24px; padding: 14px 26px; margin: 0 8px 8px; border-radius: 36px; background: rgba(120, 120, 128, 0.28); backdrop-filter: blur(32px); border: 0.7px solid var(--border); z-index: 4; }
+    .dock-app { position: relative; width: 64px; height: 64px; border-radius: 16px; padding: 0; border: none; background: transparent; overflow: visible; box-shadow: 0 10px 22px rgba(0,0,0,.48); }
+    .dock-app svg { width: 64px; height: 64px; border-radius: 16px; display: block; }
+    .home-bar { width: 144px; height: 5px; background: currentColor; opacity: .9; border-radius: 999px; margin: 3px auto 5px; cursor: pointer; z-index: 5; }
+
+    .dial-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 300px; margin: 12px auto; direction: ltr; }
+    .dial-key { height: 68px; border-radius: 999px; background: rgba(120,120,128,.22); border: 1px solid var(--border); font-size: 24px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .dial-key small { font-size: 9px; letter-spacing: 1px; color: var(--muted); }
+    .phone-bottom-nav { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .call-overlay { background: radial-gradient(circle at 50% 20%, #1e293b, #05070d 75%); color: #fff; border-radius: 28px; padding: 28px 18px; text-align: center; border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 18px; }
+
+    .ctx-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.5); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .ctx-menu { width: 100%; max-width: 300px; background: rgba(38, 38, 42, 0.94); border: 1px solid rgba(255,255,255,.18); border-radius: 20px; overflow: hidden; animation: popIn 0.28s var(--spring); }
+    .ctx-item { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,.1); background: transparent; border-radius: 0; font-size: 13px; text-align: right; color: #fff; }
+    .ctx-item:last-child { border-bottom: none; }
+    .ctx-item.danger { color: #ff453a; }
+
+    .list-item { display: flex; flex-direction: column; gap: 6px; padding: 11px; border-radius: 16px; background: var(--glass-2); border: 1px solid var(--border); font-size: 13px; }
+    .rob-gap { height: 14px; }
+    .list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .link-name { background: none; border: none; padding: 0; width: auto; color: #3b82f6; font-weight: 800; font-size: 13px; }
+    .contact-btn { width: 100%; text-align: right; padding: 11px; border-radius: 16px; background: var(--glass-2); color: var(--text); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .ava { width: 44px; height: 44px; border-radius: 999px; object-fit: cover; background: #262936; color: #fff; border: 1px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; overflow: hidden; }
+    .ava img { width: 100%; height: 100%; object-fit: cover; }
+    .chat-box { height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: rgba(0,0,0,.35); border-radius: 16px; border: 1px solid var(--border); }
+    .msg { max-width: 86%; padding: 9px 12px; border-radius: 16px; background: var(--glass-2); font-size: 13px; }
+    .msg.me { align-self: flex-start; background: #0a84ff; color: #fff; }
+    .msg-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; opacity: .75; margin-bottom: 3px; }
+    .wa-shell { background: #0b141a; color: #fff; border-radius: 34px; padding: 14px; border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 10px; }
+    .wa-search { background: #1f2c34; border-radius: 999px; padding: 9px 14px; font-size: 13px; color: #e2e8f0; border: none; }
+    .wa-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11px; text-align: center; }
+
+    /* TikTok Shell */
+    .tt-shell { background: #000; color: #fff; border-radius: 34px; padding: 0 10px 8px; border: 1px solid rgba(255,255,255,.14); display: flex; flex-direction: column; gap: 8px; height: 100%; overflow: hidden; }
+    .tt-top-feed { position: sticky; top: 0; z-index: 25; display: flex; justify-content: space-between; align-items: center; padding: 12px 6px 8px; background: rgba(0,0,0,.94); font-size: 13px; font-weight: 800; flex-shrink: 0; }
+    .tt-top-tabs { display: flex; gap: 9px; align-items: center; }
+    .tt-top-tabs span { opacity: .65; cursor: pointer; padding-bottom: 4px; }
+    .tt-top-tabs span.on { opacity: 1; border-bottom: 2px solid #fff; }
+    .tt-live-pill { background: #fe2c55; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 6px; font-weight: 900; cursor: pointer; }
+    .tt-scroll-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; }
+    .tt-stage { position: relative; border-radius: 22px; overflow: hidden; background: #09090d; border: 1px solid rgba(255,255,255,.14); min-height: 410px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .tt-stage video, .tt-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .tt-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 4; width: 60px; height: 60px; border-radius: 999px; background: rgba(0,0,0,.65); border: 2px solid rgba(255,255,255,.75); color: #fff; font-size: 21px; display: flex; align-items: center; justify-content: center; }
+    .tt-stage-overlay { position: relative; z-index: 3; padding: 14px; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.88) 100%); display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+    .tt-rail { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+    .tt-rail-btn { width: 42px; height: 42px; border-radius: 999px; background: rgba(20,20,26,.78); border: 1px solid rgba(255,255,255,.22); font-size: 14px; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .tt-banner-bg { border-radius: 20px; padding: 14px; background: radial-gradient(circle at 30% 30%, rgba(147,51,234,.55), rgba(15,15,24,.95)); border: 1px solid rgba(192,132,252,.35); background-size: cover; background-position: center; }
+    .tt-prof-ava { position: relative; width: 78px; height: 78px; border-radius: 999px; background: radial-gradient(circle at 40% 35%, #7e22ce, #1b0d33); border: 2.5px solid #a855f7; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; color: #e9d5ff; overflow: hidden; flex-shrink: 0; }
+    .tt-prof-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .tt-stats { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; }
     .tt-stats b { display: block; font-size: 14px; }
-    .tt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
-    .tt-cell { aspect-ratio: 3/4; background: #141419; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 5px; font-size: 10.5px; font-weight: 700; }
-    .tt-cell video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .tt-cell span { position: relative; z-index: 2; text-shadow: 0 1px 4px #000; }
-    .tt-nav { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; font-size: 10px; padding: 7px 4px 2px; border-top: 1px solid #22222a; background: #000; color: #a1a1aa; }
-    .tt-nav span.on { color: #fff; font-weight: 800; }
-    .tt-plus { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 25px; border-radius: 7px; background: #fff; color: #000; font-size: 17px; font-weight: 900; border-left: 3px solid #25f4ee; border-right: 3px solid #fe2c55; }
-
-    /* X */
-    .x-tabs { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 12.5px; font-weight: 700; border-bottom: 1px solid #2f3336; }
-    .x-tabs div { padding: 9px 0; color: #71767b; cursor: pointer; border-bottom: 3px solid transparent; }
-    .x-tabs div.on { color: #fff; border-bottom-color: var(--xblue); }
-    .x-post { padding: 10px 4px; border-bottom: 1px solid #2f3336; display: flex; flex-direction: column; gap: 5px; }
-
-    /* WhatsApp */
-    .wa-head { background: #075e54; padding: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .wa-chat { flex: 1; min-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding: 10px; background: #0b141a; border-radius: 14px; }
-    .wa-msg { max-width: 82%; padding: 8px 11px; border-radius: 12px; background: #202c33; font-size: 12.5px; }
-    .wa-msg.me { align-self: flex-start; background: #005c4b; }
-
-    .phone-number-footer { font-size: 12.5px; font-weight: 700; color: #e2e8f0; direction: ltr; }
-    .dial-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 260px; margin: 8px auto; direction: ltr; }
-    .dial-key { height: 60px; border-radius: 999px; background: #22222b; font-size: 21px; }
+    .tt-tabs-row { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 6px; font-size: 14px; text-align: center; }
+    .tt-tabs-row span { cursor: pointer; opacity: .65; padding: 4px; }
+    .tt-tabs-row span.on { opacity: 1; border-bottom: 2px solid #fff; font-weight: 800; }
+    .tt-stories { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+    .tt-story { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; min-width: 64px; cursor: pointer; }
+    .tt-ring { width: 58px; height: 58px; border-radius: 999px; padding: 2px; background: linear-gradient(45deg,#22d3ee,#a855f7,#fe2c55); }
+    .vid-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; }
+    .vid-cell { aspect-ratio: 3/4; background: #161722; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 5px; font-size: 10px; border-radius: 8px; }
+    .tt-fixed-bottom { flex-shrink: 0; z-index: 30; background: #0b0b0f; border-top: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding-top: 6px; }
+    .tt-bottom-nav { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; text-align: center; font-size: 10px; padding: 6px 6px 4px; }
+    .tt-plus { width: 42px; height: 28px; border-radius: 9px; background: #fff; color: #000; font-size: 18px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; border-left: 3px solid #00f2ea; border-right: 3px solid #fe2c55; }
+    .inbox-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px; border-radius: 14px; background: rgba(255,255,255,.04); cursor: pointer; }
+    .badge-red { background: #fe2c55; color: #fff; border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 800; }
+    .reply-box { display: flex; flex-direction: column; gap: 4px; padding-right: 10px; border-right: 2px solid var(--border); }
+    .wp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 6px; }
+    .wp-tile { height: 88px; border-radius: 18px; border: 1px solid var(--border); display: flex; align-items: flex-end; padding: 9px; font-size: 12px; font-weight: 800; cursor: pointer; background-size: cover; background-position: center; box-shadow: inset 0 -28px 26px rgba(0,0,0,.45); }
+    .ios-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: rgba(120,120,128,.16); padding: 5px; border-radius: 16px; }
+    .warn-box { background: rgba(245, 158, 11, .16); border: 1px solid rgba(245, 158, 11, .45); border-radius: 14px; padding: 10px; font-size: 12px; color: #f59e0b; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
-  <div class="iphone-chassis">
-    <div class="phone ios-wallpaper" id="phone-shell">
-      <div class="island" id="island" onclick="$('island').classList.toggle('expanded')">
-        <span class="island-txt" id="island-txt">Night Town RP • 5G</span>
-        <span class="cam-lens"></span>
-      </div>
-      <div class="status-ios"><span id="status-time">05:55</span><span>5G • 85%</span></div>
-      <div id="banner" class="banner hide">
-        <div class="between" style="font-size:11px;color:#38bdf8;font-weight:800;"><span id="banner-app">Night Town</span><span id="banner-time">الآن</span></div>
-        <div id="banner-text" style="font-size:12.5px;font-weight:700;margin-top:2px;">---</div>
-      </div>
-
-      <div class="screens">
-        <!-- Auth -->
-        <section id="app-auth" class="full-app ios-wallpaper" style="padding:18px;justify-content:center;gap:12px;">
-          <div style="text-align:center;"><div style="font-size:25px;font-weight:900;">iPhone • ¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏</div><div class="sub" style="color:#e0f2fe;">أنشئ هويتك لتفعيل الشريحة وحساباتك</div></div>
-          <div class="card" style="background:rgba(15,23,42,.86);">
-            <input id="auth-name" placeholder="الاسم الكامل" />
-            <select id="auth-role"><option value="مواطن">مواطن</option><option value="عسكري">عسكري</option><option value="إجرامي">إجرامي</option></select>
-            <input id="auth-phone" placeholder="0505745780" />
-            <button id="auth-submit">تفعيل الجوال</button>
-          </div>
-        </section>
-
-        <!-- Home -->
-        <section id="app-home" class="hidden">
-          <div class="widgets-row">
-            <div class="ios-widget widget-weather" onclick="notify('الطقس','لوس سانتوس 28° مشمس')">
-              <div><div style="font-size:11.5px;font-weight:700;">لوس سانتوس 📍</div><div style="font-size:40px;font-weight:300;line-height:1.05;">28°</div></div>
-              <div style="font-size:10.5px;">مشمس<br/>H:37° L:22°</div>
-            </div>
-            <div class="ios-widget widget-cal">
-              <div style="font-size:11px;font-weight:800;color:#ef4444;">ديسمبر</div>
-              <div class="cal-grid" id="mini-cal-grid"></div>
-            </div>
-          </div>
-          <div class="grid-apps" id="home-grid"></div>
-          <div class="search-pill" onclick="openApp('store')">🔍 بحث</div>
-        </section>
-
-        <!-- App Store -->
-        <section id="app-store" class="full-app hidden">
-          <div class="app-top-notch"><b style="font-size:20px;">App Store</b><button class="sm ghost" data-open="home">تم</button></div>
-          <div class="app-body"><input id="store-search" placeholder="🔍 ابحث عن تطبيق..." oninput="renderStore()" /><div id="store-list"></div></div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <!-- TikTok -->
-        <section id="app-tiktok" class="full-app hidden">
-          <div class="app-top-notch"><button class="sm ghost" data-open="home">خروج</button><b id="tt-name">TikTok</b><button class="sm" style="background:var(--ttred);" onclick="$('tt-upload-box').classList.toggle('hidden')">+ نشر</button></div>
-          <div class="app-body">
-            <div id="tt-upload-box" class="card hidden">
-              <input id="tt-cap" placeholder="وصف المقطع..." />
-              <input id="tt-url" placeholder="رابط فيديو MP4 (اختياري)" />
-              <button style="background:var(--ttred);" onclick="postTT()">نشر المقطع</button>
-            </div>
-            <div id="tt-tab-profile">
-              <div class="tt-prof-row">
-                <div>
-                  <div id="tt-handle" style="font-weight:800;direction:ltr;text-align:right;">@user</div>
-                  <div class="tt-stats"><div><b id="tt-fol">0</b><span class="sub">أتابعه</span></div><div><b id="tt-fwers">0</b><span class="sub">متابعين</span></div><div><b id="tt-likes">0</b><span class="sub">الإعجابات</span></div></div>
-                </div>
-                <div class="tt-ava" id="tt-ava">F</div>
-              </div>
-              <div id="tt-bio" class="sub" style="color:#e4e4e7;margin-bottom:8px;">حماة الوطن</div>
-              <div class="tt-grid-3" id="tt-my-grid"></div>
-            </div>
-            <div id="tt-tab-feed" class="hidden" style="display:flex;flex-direction:column;gap:8px;"></div>
-            <div id="tt-tab-friends" class="hidden" style="display:flex;flex-direction:column;gap:7px;"></div>
-            <div id="tt-tab-inbox" class="hidden" style="display:flex;flex-direction:column;gap:7px;"></div>
-          </div>
-          <div class="tt-nav">
-            <span id="ttn-feed" onclick="setTTTab('feed')" style="cursor:pointer;">🏠<br/>الرئيسية</span>
-            <span id="ttn-friends" onclick="setTTTab('friends')" style="cursor:pointer;">👥<br/>الأصدقاء</span>
-            <span onclick="$('tt-upload-box').classList.toggle('hidden')" style="cursor:pointer;"><span class="tt-plus">+</span></span>
-            <span id="ttn-inbox" onclick="setTTTab('inbox')" style="cursor:pointer;">💬<br/>الوارد</span>
-            <span id="ttn-profile" class="on" onclick="setTTTab('profile')" style="cursor:pointer;">👤<br/>ملفي</span>
-          </div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <!-- X -->
-        <section id="app-x" class="full-app hidden">
-          <div class="app-top-notch"><span style="font-size:20px;font-weight:900;">𝕏</span><span class="sub" id="x-me">@user</span><button class="sm ghost" data-open="home">خروج</button></div>
-          <div class="x-tabs"><div id="xt-all" class="on" onclick="setXMode('all')">لك</div><div id="xt-fol" onclick="setXMode('following')">المتابَعون</div><div id="xt-me" onclick="setXMode('mine')">ملفي</div></div>
-          <div class="app-body">
-            <form id="x-form" class="card"><input id="x-msg" maxlength="280" placeholder="ماذا يحدث؟" required /><button type="submit" style="background:var(--xblue);">نشر تغريدة</button></form>
-            <div id="x-list"></div>
-          </div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <!-- WhatsApp -->
-        <section id="app-whatsapp" class="full-app hidden">
-          <div class="wa-head"><b>WhatsApp • نايت تاون</b><button class="sm ghost" data-open="home">خروج</button></div>
-          <div class="app-body">
-            <div class="row"><input id="wa-peer" placeholder="رقم 050 للمحادثة" /><button class="sm ok" onclick="loadWA()">فتح</button></div>
-            <div id="wa-chat" class="wa-chat"></div>
-            <form id="wa-form" class="row"><input id="wa-inp" placeholder="اكتب رسالة واتساب..." required /><button type="submit" style="width:76px;background:var(--wa);color:#000;">إرسال</button></form>
-          </div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <!-- Haraj -->
-        <section id="app-haraj" class="full-app hidden">
-          <div class="app-top-notch"><b style="color:#38bdf8;">حراج</b><button class="sm ghost" data-open="home">خروج</button></div>
-          <div class="app-body">
-            <form id="haraj-form" class="card"><input id="haraj-title" placeholder="وش تبي تبيع؟" required /><div class="row"><input id="haraj-price" placeholder="السعر ($)" required /><button type="submit" style="width:86px;">نشر</button></div></form>
-            <div id="haraj-list"></div>
-          </div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <!-- Bank -->
-        <section id="app-bank" class="full-app hidden">
-          <div class="app-top-notch"><b>المحفظة • Alinma</b><button class="sm ghost" data-open="home">خروج</button></div>
-          <div class="app-body">
-            <div class="card" style="background:linear-gradient(135deg,#0f766e,#064e3b);"><div class="sub">الرصيد</div><div id="bank-bal" style="font-size:28px;font-weight:900;">$5,000</div></div>
-            <div class="card"><input id="tx-to" placeholder="رقم المستلم 050" /><input id="tx-amt" type="number" placeholder="المبلغ" /><button id="tx-send">تحويل</button></div>
-            <div id="tx-list"></div>
-          </div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <!-- Gov / Military -->
-        <section id="app-gov" class="full-app hidden">
-          <div class="app-top-notch"><b style="color:#34d399;">الحكومة والعسكري</b><button class="sm ghost" data-open="home">خروج</button></div>
-          <div class="app-body">
-            <div class="card"><input id="absher-name" placeholder="تحديث الاسم" /><button id="absher-save" class="ok">حفظ الهوية</button></div>
-            <div class="card"><input id="mil-exp" placeholder="تقديم العسكرية..." /><button onclick="sendMil()">إرسال الطلب</button></div>
-            <div class="card" id="rob-list"></div>
-          </div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-
-        <!-- RP Store / Bag / Garage -->
-        <section id="app-rpstore" class="full-app hidden"><div class="app-top-notch"><b>متجر RP</b><button class="sm ghost" data-open="home">خروج</button></div><div class="app-body" id="rpstore-list"></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
-        <section id="app-bag" class="full-app hidden"><div class="app-top-notch"><b>🎒 الحقيبة</b><button class="sm ghost" data-open="home">خروج</button></div><div class="app-body" id="bag-list"></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
-        <section id="app-garage" class="full-app hidden"><div class="app-top-notch"><b>🚗 السيارات</b><button class="sm ghost" data-open="home">خروج</button></div><div class="app-body" id="garage-list"></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
-
-        <!-- Phone / Camera / Photos / Notes / Calc / Settings -->
-        <section id="app-phone" class="full-app hidden">
-          <div class="app-top-notch"><b style="color:var(--green);">الهاتف</b><button class="sm ghost" data-open="home">خروج</button></div>
-          <div class="app-body">
-            <input id="dial-input" placeholder="050..." dir="ltr" style="text-align:center;font-size:24px;font-weight:800;background:transparent;border:none;" />
-            <div class="dial-pad"><button class="dial-key" onclick="pressDial('1')">1</button><button class="dial-key" onclick="pressDial('2')">2</button><button class="dial-key" onclick="pressDial('3')">3</button><button class="dial-key" onclick="pressDial('4')">4</button><button class="dial-key" onclick="pressDial('5')">5</button><button class="dial-key" onclick="pressDial('6')">6</button><button class="dial-key" onclick="pressDial('7')">7</button><button class="dial-key" onclick="pressDial('8')">8</button><button class="dial-key" onclick="pressDial('9')">9</button><button class="dial-key" onclick="backDial()">⌫</button><button class="dial-key" onclick="pressDial('0')">0</button><button class="dial-key" onclick="pressDial('*')">*</button></div>
-            <button class="ok" style="border-radius:999px;" onclick="startCall($('dial-input').value)">📞 اتصال</button>
-          </div>
-          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
-        </section>
-        <section id="app-camera" class="full-app hidden"><div class="app-top-notch"><b>الكاميرا</b><button class="sm ghost" data-open="home">خروج</button></div><div class="app-body" style="justify-content:center;align-items:center;"><div style="font-size:52px;">📸</div><button class="sm" onclick="notify('الصور','تم التقاط صورة')">التقاط</button></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
-        <section id="app-photos" class="full-app hidden"><div class="app-top-notch"><b>الصور</b><button class="sm ghost" data-open="home">خروج</button></div><div class="app-body"><div class="card">ألبوم Night Town RP جاهز</div></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
-        <section id="app-notes" class="full-app hidden"><div class="app-top-notch"><b>الملاحظات</b><button class="sm ghost" data-open="home">خروج</button></div><div class="app-body"><textarea id="notes-area" rows="15"></textarea><button onclick="localStorage.setItem('ntrp_notes',$('notes-area').value);notify('الملاحظات','تم الحفظ')">حفظ</button></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
-        <section id="app-calc" class="full-app hidden"><div class="app-top-notch"><b>الحاسبة</b><button class="sm ghost" data-open="home">خروج</button></div><div class="app-body"><div id="calc-disp" style="font-size:42px;text-align:left;padding:12px;direction:ltr;">0</div><div class="dial-pad"><button class="dial-key ghost" onclick="calcKey('C')">AC</button><button class="dial-key ghost" onclick="calcKey('/')">÷</button><button class="dial-key ghost" onclick="calcKey('*')">×</button><button class="dial-key" onclick="calcKey('7')">7</button><button class="dial-key" onclick="calcKey('8')">8</button><button class="dial-key" onclick="calcKey('9')">9</button><button class="dial-key" onclick="calcKey('4')">4</button><button class="dial-key" onclick="calcKey('5')">5</button><button class="dial-key" onclick="calcKey('6')">6</button><button class="dial-key" onclick="calcKey('1')">1</button><button class="dial-key" onclick="calcKey('2')">2</button><button class="dial-key" onclick="calcKey('3')">3</button><button class="dial-key" onclick="calcKey('0')">0</button><button class="dial-key" onclick="calcKey('+')">+</button><button class="dial-key" style="background:#ff9f0a;" onclick="calcKey('=')">=</button></div></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
-        <section id="app-settings" class="full-app hidden"><div class="app-top-notch"><b>الإعدادات</b><button class="sm ghost" data-open="home">خروج</button></div><div class="app-body"><div class="card"><label class="sub">السطوع</label><input type="range" min="0.4" max="1.15" step="0.05" value="1" oninput="document.documentElement.style.setProperty('--brightness',this.value)" /><button class="danger" id="logout-btn">تسجيل الخروج</button></div></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
-      </div>
-
-      <nav class="dock">
-        <button class="dock-app" onclick="openApp('settings')"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#8e8e93"/><circle cx="50" cy="50" r="28" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="10 6"/></svg></button>
-        <button class="dock-app" onclick="openApp('store')"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#1d4ed8"/><path d="M50 24L28 72M50 24L72 72M24 58H76" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg></button>
-        <button class="dock-app" onclick="openApp('whatsapp')"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#25d366"/><circle cx="50" cy="50" r="24" fill="#fff"/></svg></button>
-        <button class="dock-app" onclick="openApp('phone')"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#22c55e"/><path fill="#fff" d="M36 25c2 0 4 1 5 3l4 9c1 2 0 5-2 6l-4 3c3 6 8 11 14 14l3-4c2-2 4-3 6-2l9 4c2 1 3 3 3 5v7c0 3-3 6-6 6-25 0-44-19-44-44 0-3 3-6 6-6h6z"/></svg></button>
-      </nav>
-      <div class="home-bar" onclick="openApp(me?'home':'auth')"></div>
+  <div class="phone">
+    <audio id="remote-audio" autoplay playsinline></audio>
+    <div class="island" id="dynamic-island">
+      <span class="island-txt" id="island-txt">Night Town</span>
+      <span class="cam"></span>
     </div>
-  </div>
+    <div class="status-ios">
+      <span id="clock">--:-- AM</span>
+      <div class="status-icons">
+        <span id="sim-status" style="font-size:11px;color:#30d158;">● 5G</span>
+        <span style="cursor:pointer;" onclick="openJobsAlerts()">🔔 <b id="smart-count">0</b></span>
+        <span class="bat-pill">85</span>
+      </div>
+    </div>
 
-  <div class="phone-number-footer" id="footer-phone-bar">رقم جوالك 050 000 0000</div>
+    <div id="banner" class="banner hide">
+      <div class="banner-top"><span id="banner-app">WhatsApp</span><span id="banner-time">--:-- AM</span></div>
+      <div style="font-size:13px;font-weight:700;margin-top:3px;" id="banner-text">New message</div>
+    </div>
+
+    <div id="incoming-call" class="incoming-call hidden">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <div style="font-size:11px;color:#34d399;font-weight:800;">📞 مكالمة واردة • Night Town</div>
+          <div id="inc-caller" style="font-size:16px;font-weight:800;margin-top:2px;">---</div>
+        </div>
+        <div class="row" style="width:auto;">
+          <button class="sm ok" onclick="acceptCall()">رد</button>
+          <button class="sm danger" onclick="rejectCall()">رفض</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="lock-screen" class="lock-screen hidden">
+      <div>
+        <div class="sub">Sunday, Dec 27</div>
+        <div class="lock-clock" id="lock-clock">--:-- AM</div>
+        <div class="sub" id="lock-user-hint">¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP</div>
+      </div>
+      <button id="arrow-unlock" class="arrow-unlock">↑</button>
+      <div id="pin-box" class="pin-box hidden">
+        <div class="pin-dots" id="pin-dots"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+        <div class="pin-pad">
+          <button class="pin-btn" data-pin="1">1</button><button class="pin-btn" data-pin="2">2</button><button class="pin-btn" data-pin="3">3</button>
+          <button class="pin-btn" data-pin="4">4</button><button class="pin-btn" data-pin="5">5</button><button class="pin-btn" data-pin="6">6</button>
+          <button class="pin-btn" data-pin="7">7</button><button class="pin-btn" data-pin="8">8</button><button class="pin-btn" data-pin="9">9</button>
+          <button class="pin-btn" id="pin-clear" style="font-size:13px;">مسح</button><button class="pin-btn" data-pin="0">0</button><button class="pin-btn" id="pin-back" style="font-size:13px;">⌫</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ctx-backdrop" class="ctx-backdrop hidden" onclick="closeCtx(event)">
+      <div class="ctx-menu" onclick="event.stopPropagation()">
+        <button class="ctx-item" id="ctx-open"><span>فتح التطبيق</span><span>↗</span></button>
+        <button class="ctx-item" id="ctx-notif"><span>الإشعارات</span><span>🔔</span></button>
+        <button class="ctx-item" id="ctx-cache"><span>مسح ذاكرة التخزين المؤقتة</span><span>🧹</span></button>
+        <button class="ctx-item" id="ctx-lock"><span>المطالبة برمز الدخول</span><span>🔒</span></button>
+        <button class="ctx-item danger" id="ctx-remove"><span>إزالة التطبيق</span><span>⊖</span></button>
+      </div>
+    </div>
+
+    <div class="screens">
+      <section id="app-auth" class="card full-app">
+        <div class="title">هوية iPhone 18 Pro Max</div>
+        <div class="sub">يتم إنشاء حسابك تلقائياً في تويتر وتيك توك وحفظ كل بياناتك ورقمك</div>
+        <label>الاسم</label><input id="auth-name" placeholder="مثال: بطران الخالد أو سداح المداح" />
+        <label>الدور</label><select id="auth-role"><option value="مواطن">مواطن</option><option value="عسكري">عسكري</option><option value="إجرامي">إجرامي</option></select>
+        <label>رقم 050</label><input id="auth-phone" placeholder="05055746555" />
+        <button style="margin-top:12px;" id="auth-submit">دخول وإنشاء الحسابات</button>
+      </section>
+
+      <section id="app-pin-setup" class="card full-app hidden">
+        <div class="title">هل تحتاج رمز قفل لحماية هاتفك؟</div>
+        <div class="sub">إذا اخترت نعم يمكنك تحديد رمز من 4 أرقام وتعديله لاحقاً من الإعدادات</div>
+        <div class="row" style="margin-top:14px;">
+          <button id="pin-yes">نعم</button>
+          <button class="ghost" id="pin-no">لا</button>
+        </div>
+        <div id="pin-setup-form" class="hidden" style="margin-top:12px;">
+          <label>أدخل رمز القفل (4 أرقام)</label>
+          <input id="pin-setup-input" maxlength="4" placeholder="0000" />
+          <button style="margin-top:10px;" id="pin-setup-save">حفظ الرمز والدخول</button>
+        </div>
+      </section>
+
+      <section id="app-home" class="hidden">
+        <div class="row" style="justify-content:space-between;padding:0 6px;">
+          <div class="sub" id="home-user" style="font-size:11px;opacity:.85;">Night Town • $5,000</div>
+          <button class="sm ghost" id="lock-now" style="padding:4px 9px;font-size:10px;">قفل</button>
+        </div>
+        <div class="grid-apps" id="home-grid"></div>
+        <div class="search-pill" onclick="openApp('store')">🔍 بحث</div>
+      </section>
+
+      <section id="app-military" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;">
+          <div class="title" style="color:#38bdf8;">🛡️ التطبيق العسكري — Night Town</div>
+          <button class="sm ghost" data-open="home">رجوع</button>
+        </div>
+        <div class="list-item">
+          <div class="list-head">
+            <b>رتبتك الحالية: <span id="mil-my-rank" style="color:#38bdf8;">جندي</span></b>
+            <span class="sub" id="mil-rank-perm">صلاحية التوزيع: غير متاحة</span>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <select id="mil-patrol-status" onchange="setPatrolStatus(this.value)">
+              <option value="دورية نشطة">دورية نشطة</option>
+              <option value="استنفار أمني">استنفار أمني</option>
+              <option value="تأمين بنك">تأمين بنك</option>
+              <option value="في المقر">في المقر</option>
+            </select>
+            <button class="sm danger" onclick="sendEmergencyCall()">نداء طوارئ</button>
+          </div>
+        </div>
+        <div class="list-item">
+          <b>📜 قوانين العسكرية المعتمدة</b>
+          <div class="sub">1. الالتزام بالرتبة والتسلسل القيادي وعدم مخالفة الأوامر الميدانية.</div>
+          <div class="sub">2. ممنوع فتح الخريطة أو استغلال القلتشات أثناء المداهمات والمطاردات.</div>
+          <div class="sub">3. احترام المواطن والمجرم أثناء التحقيق وتوثيق البلاغات.</div>
+          <div class="sub">4. عند استلام بلاغ سرقة: توجه للموقع وحدد نجاح أو فشل العملية بدقة.</div>
+        </div>
+        <div class="list-item">
+          <b>🎖️ توزيع الرتب (ملازم فما فوق فقط)</b>
+          <div class="row">
+            <select id="mil-target-user"></select>
+            <select id="mil-rank-select">
+              <option value="جندي">جندي</option><option value="جندي أول">جندي أول</option><option value="عريف">عريف</option>
+              <option value="وكيل رقيب">وكيل رقيب</option><option value="رقيب">رقيب</option><option value="ملازم">ملازم</option>
+              <option value="نقيب">نقيب</option><option value="رائد">رائد</option><option value="مقدم">مقدم</option>
+              <option value="عقيد">عقيد</option><option value="عميد">عميد</option><option value="لواء">لواء</option><option value="فريق">فريق</option>
+            </select>
+          </div>
+          <button class="sm ok" style="margin-top:6px;" onclick="assignMilitaryRank()">اعتماد وتوزيع الرتبة</button>
+        </div>
+        <div class="list-item">
+          <b>🚨 متابعة السرقات وتأكيد النجاح ($25,000)</b>
+          <div id="mil-robbery-confirm-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-jobs" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+          <div class="title">💼 تطبيق الوظائف</div>
+          <button class="sm ghost" data-open="home">رجوع</button>
+        </div>
+        <div class="tabs">
+          <button id="job-tab-mil" onclick="setJobTab('mil')">العسكرية</button>
+          <button class="ghost" id="job-tab-taxi" onclick="setJobTab('taxi')">التاكسي</button>
+          <button class="ghost" id="job-tab-alerts" onclick="setJobTab('alerts')">الإشعارات الذكية</button>
+        </div>
+        <div id="job-view-mil">
+          <div class="list-item">
+            <b>تقديم على العسكرية</b>
+            <label>الاسم</label><input id="mil-name" placeholder="اسمك الكامل" />
+            <label>العمر</label><input id="mil-age" type="number" placeholder="مثال: 24" />
+            <label>الخبرات العسكرية</label><textarea id="mil-exp" rows="2" placeholder="دورات، رتب، مشاركات..."></textarea>
+            <button style="margin-top:6px;" onclick="submitMilitaryApp()">إرسال طلب التقديم</button>
+          </div>
+          <div class="sub" style="margin:8px 0 4px;font-weight:700;">القبول والرفض لـ بطران الخالد و سداح المداح فقط</div>
+          <div id="mil-apps-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+        <div id="job-view-taxi" class="hidden">
+          <div class="warn-box">عدّاد رحلة <b>15 ثانية</b> قبل تأكيد الوصول وتحويل الأجرة تلقائياً للسائق.</div>
+          <div class="list-item" style="margin-top:8px;">
+            <b>طلب رحلة تاكسي</b>
+            <input id="taxi-pickup" placeholder="نقطة الانطلاق" />
+            <input id="taxi-dropoff" placeholder="الوجهة" />
+            <input id="taxi-fare" type="number" placeholder="الأجرة ($)" value="250" />
+            <button onclick="requestTaxiRide()">طلب تاكسي</button>
+          </div>
+          <div id="taxi-rides-list" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
+        </div>
+        <div id="job-view-alerts" class="hidden">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+            <b>مركز الإشعارات الذكي</b>
+            <button class="sm ghost" onclick="clearSmartInbox()">مسح</button>
+          </div>
+          <div id="smart-inbox-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-phone" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;">
+          <div class="title" style="color:#34c759;" id="phone-header-title">📞 لوحة المفاتيح</div>
+          <button class="sm ghost" data-open="home">رجوع</button>
+        </div>
+        <div class="warn-box">ملاحظة السوني (PS5): متصفح PS5 يقيّد المايكروفون في الويب أحياناً — استخدم بارتي السوني عند الحاجة.</div>
+        <div id="call-active-view" class="call-overlay hidden">
+          <div class="sub" id="call-state-txt">جاري الاتصال...</div>
+          <div style="font-size:26px;font-weight:900;" id="call-target-name">---</div>
+          <div class="sub" id="call-target-num">050</div>
+          <div style="font-size:20px;color:#34d399;font-weight:800;" id="call-timer">00:00</div>
+          <div class="row" style="justify-content:center;gap:18px;">
+            <button class="sm ghost" id="mute-btn" onclick="toggleMute()">🎙️ ميكروفون</button>
+            <button class="sm ghost" id="spk-btn" onclick="toggleSpeaker()">🔊 سبيكر</button>
+            <button class="sm danger" onclick="endCall()">إنهاء</button>
+          </div>
+        </div>
+        <div id="phone-keypad-view">
+          <input id="dial-input" placeholder="050..." dir="ltr" style="text-align:center;font-size:24px;font-weight:800;letter-spacing:1px;background:transparent;border:none;" />
+          <div class="dial-pad">
+            <button class="dial-key" onclick="pressDial('1')">1<small>.</small></button><button class="dial-key" onclick="pressDial('2')">2<small>ABC</small></button><button class="dial-key" onclick="pressDial('3')">3<small>DEF</small></button>
+            <button class="dial-key" onclick="pressDial('4')">4<small>GHI</small></button><button class="dial-key" onclick="pressDial('5')">5<small>JKL</small></button><button class="dial-key" onclick="pressDial('6')">6<small>MNO</small></button>
+            <button class="dial-key" onclick="pressDial('7')">7<small>PQRS</small></button><button class="dial-key" onclick="pressDial('8')">8<small>TUV</small></button><button class="dial-key" onclick="pressDial('9')">9<small>WXYZ</small></button>
+            <button class="dial-key" onclick="backDial()">⌫</button><button class="dial-key" onclick="pressDial('0')">0<small>+</small></button><button class="dial-key" onclick="pressDial('*')">*</button>
+          </div>
+          <div class="row" style="justify-content:center;margin-top:8px;">
+            <button class="ok" style="max-width:220px;height:54px;border-radius:999px;font-size:17px;" onclick="startCall($('dial-input').value)">📞 اتصال الآن</button>
+          </div>
+        </div>
+        <div id="phone-recents-view" class="hidden"><div id="call-history-list" style="display:flex;flex-direction:column;gap:7px;"></div></div>
+        <div id="phone-contacts-view" class="hidden">
+          <input id="phone-contact-search" placeholder="🔍 ابحث عن لاعب أو رقم 050..." oninput="renderPhoneContacts()" style="margin-bottom:8px;" />
+          <div id="phone-contacts-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+        <div class="phone-bottom-nav">
+          <button type="button" class="sm ghost" id="pnav-contacts" onclick="setPhoneTab('contacts')" style="width:100%;">👥 جهة الاتصال</button>
+          <button type="button" class="sm ghost" id="pnav-recents" onclick="setPhoneTab('recents')" style="width:100%;">🕒 الاتصالات الحديثة</button>
+          <button type="button" class="sm" id="pnav-keypad" onclick="setPhoneTab('keypad')" style="width:100%;">⌨️ لوحة مفاتيح</button>
+        </div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-store" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title">App Store</div><button class="sm ghost" data-open="home">رجوع</button></div>
+        <div style="display:flex;flex-direction:column;gap:8px;" id="store-list"></div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-rpstore" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title" style="color:#c084fc;">متجر | RP</div><button class="sm ghost" data-open="home">رجوع</button></div>
+        <div class="sub" id="rp-bal" style="margin-bottom:8px;">الرصيد: $5,000</div>
+        <div style="display:flex;flex-direction:column;gap:8px;" id="rpstore-list"></div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-bag" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title">🎒 الحقيبة</div><button class="sm ghost" data-open="home">رجوع</button></div>
+        <div style="display:flex;flex-direction:column;gap:8px;" id="bag-list"></div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-garage" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title">🚗 السيارات المملوكة</div><button class="sm ghost" data-open="home">رجوع</button></div>
+        <div style="display:flex;flex-direction:column;gap:8px;" id="garage-list"></div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-chat" class="wa-shell full-app hidden">
+        <div class="row" style="justify-content:space-between;">
+          <div class="title" style="color:#25d366;">واتساب</div>
+          <div class="row" style="width:auto;">
+            <button class="sm ghost" onclick="toggleWaProfile()">ملفي</button>
+            <button class="sm ghost" data-open="home">رجوع</button>
+          </div>
+        </div>
+        <div id="wa-profile-card" class="list-item hidden">
+          <div class="row">
+            <div class="ava" id="wa-prof-ava">W</div>
+            <div style="flex:1;">
+              <b id="wa-prof-name">حسابي</b><div class="sub" id="wa-prof-phone">050</div>
+              <input id="wa-photo-url" placeholder="رابط صورة واتساب..." style="margin-top:6px;" />
+              <div class="row" style="margin-top:6px;"><input type="file" accept="image/*" id="wa-photo-file" style="padding:5px;font-size:11px;" /><button class="sm" onclick="saveWaAvatar()">حفظ</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="tabs" style="grid-template-columns:repeat(2,1fr);"><button id="tab-dm" onclick="setChatTab('dm')">خاصة</button><button class="ghost" id="tab-group" onclick="setChatTab('group')">قروبات</button></div>
+        <input id="wa-search-inp" class="wa-search" placeholder="🔍 ابحث بالاسم أو رقم 050..." oninput="filterWaList()" />
+        <div id="dm-contacts-view">
+          <div class="row" style="margin-bottom:8px;"><input id="dm-new-phone" placeholder="إضافة رقم 050 للخاصة" /><button class="sm" onclick="addDMContact()">إضافة</button></div>
+          <div id="dm-contacts" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+        <div id="dm-thread-view" class="hidden">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px;"><b id="dm-thread-title">محادثة</b><button class="sm ghost" onclick="backToContacts()">الأسماء</button></div>
+        </div>
+        <div id="group-bar" class="hidden" style="margin-bottom:8px;">
+          <div class="list-item" style="margin-bottom:8px;">
+            <b>إنشاء قروب جديد مع أخوياك</b>
+            <input id="grp-name" placeholder="اسم القروب" /><input id="grp-members-inp" placeholder="أرقام 050 إضافية (مثال: 0501111111)" />
+            <div id="grp-buddies-picker" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+            <button class="sm ok" onclick="createGroup()">إنشاء القروب وإضافة الأعضاء</button>
+          </div>
+          <div id="grp-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:6px;"></div>
+          <select id="grp-select" onchange="loadChat()" class="hidden"></select>
+        </div>
+        <div id="chat-box" class="chat-box hidden"></div>
+        <form id="chat-form" class="row hidden"><input id="chat-input" placeholder="اكتب رسالة..." required /><button type="submit" style="width:80px;background:#16a34a;">إرسال</button></form>
+        <div class="wa-nav"><span onclick="setChatTab('dm')" style="color:#25d366;font-weight:700;cursor:pointer;">الخاصة</span><span onclick="setChatTab('group')" style="cursor:pointer;">القروبات</span><span onclick="openApp('phone')" style="cursor:pointer;">المكالمات</span></div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-tiktok" class="tt-shell full-app hidden">
+        <div class="tt-top-feed">
+          <div class="tt-top-tabs">
+            <span class="tt-live-pill" onclick="notify('LIVE','بث مباشر نايت تاون شغال الآن')">LIVE</span>
+            <span id="tt-tab-explore" onclick="setTTTopTab('explore')">الرياض</span>
+            <span id="tt-tab-friends" onclick="setTTTopTab('friends')">المجتمع</span>
+            <span id="tt-tab-following" onclick="setTTTopTab('following')">أتابعه</span>
+            <span class="on" id="tt-tab-feed" onclick="setTTTopTab('feed')">لك</span>
+          </div>
+          <div class="row" style="width:auto;gap:5px;">
+            <button class="sm ghost" onclick="$('tt-search-inp').classList.toggle('hidden')">🔍</button>
+            <button class="sm ghost" data-open="home">رجوع</button>
+          </div>
+        </div>
+
+        <div class="tt-scroll-body">
+          <input id="tt-search-inp" class="wa-search hidden" placeholder="🔍 ابحث في المقاطع أو الحسابات..." oninput="loadTT()" />
+
+          <div id="tt-view-profile" class="hidden">
+            <div class="tt-banner-bg" id="tt-banner-bg">
+              <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+                <button class="sm ghost" onclick="toggleTTEdit()">✎ تعديل الملف</button>
+                <button class="sm ghost" onclick="triggerTTBg()">تغيير الخلفية</button>
+              </div>
+              <div class="row" style="gap:12px;">
+                <div class="tt-prof-ava" id="tt-prof-ava" onclick="triggerTTAvatar()" style="cursor:pointer;">F</div>
+                <div style="flex:1;">
+                  <b id="tt-prof-title" style="font-size:18px;">NTRP¹</b>
+                  <div class="sub" id="tt-prof-handle">@3_11ms</div>
+                  <div class="tt-stats">
+                    <div><b id="tt-stat-following">0</b>أتابعه</div>
+                    <div><b id="tt-stat-followers">0</b>متابعين</div>
+                    <div><b id="tt-stat-likes">0</b>إعجاب</div>
+                  </div>
+                </div>
+              </div>
+              <div class="sub" id="tt-prof-bio" style="margin-top:8px;">للتقديم والاستفسار توجه خاص — 🔥 .</div>
+            </div>
+            <div id="tt-edit-panel" class="list-item hidden" style="margin-top:8px;">
+              <div class="title" style="font-size:14px;">تعديل الملف الشخصي</div>
+              <label>الاسم</label><input id="tt-edit-name" placeholder="NTRP¹" />
+              <label>اسم المستخدم</label><input id="tt-edit-handle" placeholder="@3_11ms" />
+              <label>السيرة الذاتية</label><input id="tt-edit-bio" placeholder="للتقديم والاستفسار توجه خاص — 🔥 ." />
+              <label>تغيير الصورة (ملف أو رابط)</label><input id="tt-photo-url" placeholder="https://..." style="margin-bottom:6px;" /><input type="file" accept="image/*" id="tt-photo-file" style="padding:5px;font-size:11px;" />
+              <label>تغيير الخلفية (ملف أو رابط)</label><input id="tt-bg-url" placeholder="https://..." style="margin-bottom:6px;" /><input type="file" accept="image/*" id="tt-bg-file" style="padding:5px;font-size:11px;" />
+              <button class="sm" style="margin-top:8px;background:#fe2c55;" onclick="saveTTProfile()">حفظ التعديلات</button>
+            </div>
+            <div class="tt-tabs-row" style="margin-top:10px;"><span class="on">⋮</span><span>🔒</span><span>↻</span><span>🔖</span><span>♥</span></div>
+            <div class="vid-grid" id="tt-grid"></div>
+          </div>
+
+          <div id="tt-view-feed">
+            <form id="tt-form" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;">
+              <div class="row"><input id="tt-cap" placeholder="وصف المقطع..." required /><input id="tt-vid" placeholder="رابط MP4/WebM (اختياري)" /></div>
+              <div class="row"><input type="file" accept="video/*" id="tt-vid-file" style="padding:5px;font-size:11px;" /><button type="submit" style="width:86px;background:#fe2c55;">رفع</button></div>
+            </form>
+            <div id="tt-feed" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+
+          <div id="tt-view-accounts" class="hidden">
+            <div class="title" style="margin-bottom:6px;">حسابات تيك توك (أضف أخوياك)</div>
+            <div id="tt-accounts-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <div id="tt-view-inbox" class="hidden">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+              <div class="title">صندوق الوارد</div>
+              <button class="sm ok" onclick="openTTDM('support','🎧 دعم نايت تاون RP')">🎧 الدعم</button>
+            </div>
+            <div class="tt-stories" id="tt-stories"></div>
+            <div id="tt-dm-panel" class="list-item hidden" style="margin:8px 0;">
+              <div class="list-head"><b id="tt-dm-title">محادثة</b><button class="sm ghost" onclick="$('tt-dm-panel').classList.add('hidden')">إغلاق</button></div>
+              <div id="tt-dm-box" class="chat-box"></div>
+              <form id="tt-dm-form" class="row"><input id="tt-dm-input" placeholder="اكتب رسالة..." required /><button type="submit" style="width:82px;background:#fe2c55;">إرسال</button></form>
+            </div>
+            <div id="tt-inbox-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <div class="tt-fixed-bottom">
+          <div class="tt-bottom-nav">
+            <span onclick="setTTTab('feed')" style="cursor:pointer;">🏠<br/>الرئيسية</span>
+            <span onclick="setTTTab('accounts')" style="cursor:pointer;">👥<br/>الحسابات</span>
+            <span onclick="setTTTab('feed')" style="cursor:pointer;"><span class="tt-plus">+</span></span>
+            <span onclick="setTTTab('inbox')" style="cursor:pointer;">💬<br/><span class="badge-red">36</span></span>
+            <span onclick="setTTTab('profile')" style="cursor:pointer;">👤<br/>الملف</span>
+          </div>
+          <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+        </div>
+      </section>
+
+      <section id="app-x" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+          <div class="title">𝕏 / X</div>
+          <div class="row" style="width:auto;"><button class="sm ghost" onclick="setXTab('feed')">الرئيسية</button><button class="sm ghost" onclick="setXTab('profile')">ملفي</button><button class="sm ghost" data-open="home">رجوع</button></div>
+        </div>
+        <div class="sub" style="margin-bottom:6px;">⏱️ يتم حذف التغريدات تلقائياً بعد 15 ساعة</div>
+        <div id="x-peer-card" class="list-item hidden" style="margin-bottom:8px;border-color:#93c5fd;">
+          <div class="list-head"><div class="row"><div class="ava" id="x-peer-ava">X</div><div><b id="x-peer-name"></b><div class="sub" id="x-peer-meta"></div><div class="sub" id="x-peer-stats"></div></div></div><div class="row" style="width:auto;"><button class="sm" id="x-peer-follow" onclick="togglePeerFollow()"></button><button class="sm ghost" onclick="closePeerProfile()">إغلاق</button></div></div>
+          <div id="x-peer-bio" class="sub"></div>
+          <div id="x-peer-tweets" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;"></div>
+        </div>
+        <div id="x-profile-card" class="list-item" style="margin-bottom:8px;">
+          <div class="list-head"><div class="row"><div class="ava" id="x-prof-ava">X</div><div><b id="x-prof-name">حسابي</b><div class="sub" id="x-prof-meta">050 • مواطن</div><div class="sub" id="x-prof-stats">0 متابع • 0 متابَع</div></div></div><button class="sm ghost" onclick="setXTab('profile')">تعديل</button></div>
+          <div id="x-prof-bio-view" class="sub"></div>
+          <div id="x-edit-box" class="hidden" style="margin-top:6px;">
+            <input id="x-edit-bio" placeholder="اكتب البايو..." style="margin-bottom:6px;" /><input id="x-photo-url" placeholder="رابط صورة X..." style="margin-bottom:6px;" />
+            <div class="row"><input type="file" accept="image/*" id="x-photo-file" style="padding:5px;font-size:11px;" /><button class="sm" onclick="saveXProfile()">حفظ الملف التعريفي</button></div>
+          </div>
+        </div>
+        <form id="x-form" class="row" style="margin-bottom:8px;"><input id="x-msg" placeholder="وش في بالك؟" required /><button type="submit" style="width:76px;background:#111827;border:1px solid #4b5563;">نشر</button></form>
+        <div id="x-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-haraj" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title" style="color:#60a5fa;">حراج</div><button class="sm ghost" data-open="home">رجوع</button></div>
+        <form id="haraj-form" style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px;">
+          <input id="haraj-title" placeholder="الرسالة / وصف البيع..." required />
+          <div class="row"><input id="haraj-type" placeholder="نوع المنتج (مثال: سيارة)" required /><input id="haraj-price" placeholder="سعر المنتج ($)" style="width:118px;" required /></div>
+          <button type="submit" style="background:#0284c7;">نشر البيع</button>
+        </form>
+        <div id="haraj-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-absher" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title" style="color:#34d399;">أبشر</div><button class="sm ghost" data-open="home">رجوع</button></div>
+        <label>تغيير الاسم</label><input id="absher-name" />
+        <button id="absher-save" style="margin-top:10px;background:#059669;">حفظ الاسم</button>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-robbery" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title" style="color:#f87171;">السرقة</div><button class="sm ghost" data-open="home">رجوع</button></div>
+        <div class="sub" id="rob-lock-status" style="margin-bottom:8px;">متاح</div>
+        <div id="robbery-list"></div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-settings" class="card full-app hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;"><div class="title">⚙️ إعدادات iPhone 18 Pro Max</div><button class="sm ghost" data-open="home">رجوع</button></div>
+        <label>خلفيات iOS الرسمية</label><div class="wp-grid" id="wp-gallery"></div>
+        <label>الإضاءة</label><input id="brightness-range" type="range" min="0.35" max="1.15" step="0.05" value="1" />
+        <label>اللغة والاتجاه</label><select id="set-lang"><option value="ar">العربية (RTL)</option><option value="en">English (LTR)</option></select>
+        <div class="list-item" style="margin-top:10px;">
+          <div class="list-head"><b>🔔 Notifications</b><span class="sub" id="set-notif-style">حزمة مكدسة</span></div>
+          <div class="ios-seg"><button type="button" class="ghost" onclick="setNotifStyle('قائمة')">قائمة</button><button type="button" onclick="setNotifStyle('حزمة مكدسة')">حزمة مكدسة</button><button type="button" class="ghost" onclick="setNotifStyle('عدد')">عدد</button></div>
+          <label>إظهار المعاينات</label><select id="set-preview"><option value="always">دائماً</option><option value="unlocked">عند الفتح</option></select>
+          <label>إعلان الإشعارات (Siri)</label><select id="set-siri"><option value="on">تشغيل</option><option value="off">إيقاف</option></select>
+        </div>
+        <label>نظام الشريحة (SIM)</label><select id="set-sim"><option value="on">مفعلة (إرسال واستقبال)</option><option value="off">مفصولة (وضع الطيران)</option></select>
+        <label>صوت التنبيه</label>
+        <div class="row"><select id="set-sound"><option value="ios">نغمة iOS</option><option value="sharp">تنبيه حاد</option><option value="soft">رنين ناعم</option><option value="mute">صامت</option></select><button class="sm ghost" type="button" onclick="playAlertSound($('set-sound').value)">تجربة</button></div>
+        <label>تفعيل / تعديل رمز القفل (4 أرقام أو فارغ للإلغاء)</label><input id="set-pin" maxlength="4" placeholder="مثال: 1234" />
+        <div class="row" style="margin-top:10px;"><button class="ghost" type="button" onclick="resetInstalledApps()">استعادة التطبيقات</button><button class="ghost" type="button" onclick="clearLocalAlerts()">مسح التنبيهات</button></div>
+        <div class="row" style="margin-top:12px;"><button id="save-settings">حفظ الإعدادات</button><button class="danger" id="logout-btn">خروج</button></div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+
+      <section id="app-bank" class="card full-app hidden">
+        <div class="title">alinma pay / البنك</div>
+        <div id="bank-bal" style="font-size:28px;font-weight:900;color:#30d158;margin:6px 0;">$5,000</div>
+        <input id="tx-to" placeholder="رقم المستلم 050" style="margin-bottom:7px;" /><input id="tx-amt" type="number" placeholder="المبلغ" style="margin-bottom:8px;" /><button id="tx-send">تحويل</button>
+        <div class="sub" style="margin-top:12px;font-weight:700;">سجل الحوالات</div>
+        <div id="tx-history" style="display:flex;flex-direction:column;gap:6px;margin-top:6px;"></div>
+        <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
+      </section>
+    </div>
+
+    <nav class="dock">
+      <button class="dock-app" onclick="openApp('phone', event)" aria-label="Phone"><svg viewBox="0 0 100 100"><defs><linearGradient id="gPhone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="35%" stop-color="#34c759"/><stop offset="100%" stop-color="#248a3d"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gPhone)"/><path fill="#fff" d="M36 25c2 0 4 1 5 3l4 9c1 2 0 5-2 6l-4 3c3 6 8 11 14 14l3-4c2-2 4-3 6-2l9 4c2 1 3 3 3 5v7c0 3-3 6-6 6-25 0-44-19-44-44 0-3 3-6 6-6h6z"/></svg></button>
+      <button class="dock-app" onclick="openApp('chat', event)" aria-label="WhatsApp"><span class="app-badge">36</span><svg viewBox="0 0 100 100"><defs><linearGradient id="gWa" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5cf67c"/><stop offset="100%" stop-color="#25d366"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gWa)"/><path fill="#fff" d="M50 20c-16.5 0-30 13-30 29 0 5.3 1.5 10.4 4.2 14.8L20 80l16.7-4.1C40.8 78 45.3 79 50 79c16.5 0 30-13 30-29S66.5 20 50 20z"/></svg></button>
+    </nav>
+    <div class="home-bar" id="home-bar"></div>
+  </div>
 
   <script>
     const DB = "https://night-ef791-default-rtdb.firebaseio.com";
-    const S_KEY = "ntrp_ios_u", INST_KEY = "ntrp_ios_apps";
+    const ROB_MS = 4 * 60 * 1000;
+    const X_TTL_MS = 15 * 60 * 60 * 1000;
+    const S_KEY="ntrp_v26_u", PIN_KEY="ntrp_v26_p", INST_KEY="ntrp_v26_i", BR_KEY="ntrp_v26_b", LANG_KEY="ntrp_v26_l", WP_KEY="ntrp_v26_wp", SIM_KEY="ntrp_v26_sim", SND_KEY="ntrp_v26_snd", NSTYLE_KEY="ntrp_v26_ns", SMART_KEY="ntrp_v26_smart";
     const $ = id => document.getElementById(id);
     const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const norm = r => { const d = String(r||"").replace(/\D/g,""); return !d ? "" : d.startsWith("050") ? d : "050"+d.slice(-7); };
-    const fmtPhone = p => { const d = norm(p); return d.length >= 10 ? `${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6)}` : "050 000 0000"; };
-    const nowTime = () => new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hour12:false});
+    const nowTime = () => new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",hour12:true});
 
-    const ICONS = {
-      camera: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#d4d4d8"/><rect x="20" y="32" width="60" height="42" rx="9" fill="#27272a"/></svg>`,
-      photos: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff"/><circle cx="50" cy="50" r="22" fill="#38bdf8"/></svg>`,
-      bank: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0f766e"/><rect x="22" y="34" width="56" height="32" rx="7" fill="#fff"/></svg>`,
-      gov: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#1e293b"/><path fill="#fbbf24" d="M50 22L22 36h56L50 22z"/></svg>`,
-      notes: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#facc15"/></svg>`,
-      rpstore: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#1d4ed8"/><text x="50" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="900">RP</text></svg>`,
-      calc: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#18181b"/><circle cx="66" cy="66" r="14" fill="#ff9f0a"/></svg>`,
-      bag: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#b45309"/></svg>`,
-      garage: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#2563eb"/></svg>`,
-      whatsapp: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#25d366"/><circle cx="50" cy="50" r="24" fill="#fff"/></svg>`,
-      haraj: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0ea5e9"/><text x="50" y="60" text-anchor="middle" fill="#fff" font-size="25" font-weight="900">حراج</text></svg>`,
+    /* خلفيات آيفون رسومات SVG حقيقية */
+    function svgWallpaperDataUrl(svg) {
+      return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    }
+    const WALLPAPERS = [
+      {
+        id: "ios18_wave",
+        name: "موجة iOS 18",
+        light: false,
+        css: svgWallpaperDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 960"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090d1e"/><stop offset="50%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient><linearGradient id="w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#6366f1"/><stop offset="100%" stop-color="#ec4899"/></linearGradient><linearGradient id="w2" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f97316"/><stop offset="60%" stop-color="#e11d48"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="420" height="960" fill="url(#bg)"/><path d="M-80 340 C 120 140, 290 520, 510 260 L 510 980 L -80 980 Z" fill="url(#w1)" opacity="0.82"/><path d="M-70 520 C 150 340, 260 760, 520 510 L 520 980 L -70 980 Z" fill="url(#w2)" opacity="0.88"/><circle cx="320" cy="210" r="150" fill="#22d3ee" opacity="0.18"/></svg>`)
+      },
+      {
+        id: "pro_burgundy",
+        name: "عنابي Pro 18",
+        light: false,
+        css: svgWallpaperDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 960"><defs><radialGradient id="r1" cx="50%" cy="32%" r="68%"><stop offset="0%" stop-color="#be123c"/><stop offset="45%" stop-color="#4c0519"/><stop offset="100%" stop-color="#090407"/></radialGradient><linearGradient id="arc" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fda4af" stop-opacity="0.1"/><stop offset="50%" stop-color="#fb7185" stop-opacity="0.75"/><stop offset="100%" stop-color="#f43f5e" stop-opacity="0.1"/></linearGradient></defs><rect width="420" height="960" fill="url(#r1)"/><ellipse cx="210" cy="390" rx="250" ry="180" fill="none" stroke="url(#arc)" stroke-width="26" transform="rotate(-18 210 390)"/><ellipse cx="210" cy="520" rx="220" ry="140" fill="none" stroke="url(#arc)" stroke-width="12" transform="rotate(12 210 520)"/></svg>`)
+      },
+      {
+        id: "night_aurora",
+        name: "شفق نايت تاون",
+        light: false,
+        css: svgWallpaperDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 960"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#020617"/><stop offset="55%" stop-color="#0f172a"/><stop offset="100%" stop-color="#042f2e"/></linearGradient><linearGradient id="au" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs><rect width="420" height="960" fill="url(#sk)"/><path d="M-40 280 Q 110 150 210 290 T 460 240 L 460 440 Q 290 520 170 390 T -40 430 Z" fill="url(#au)" opacity="0.55"/><circle cx="80" cy="140" r="2" fill="#fff"/><circle cx="340" cy="180" r="2.5" fill="#fff"/><circle cx="260" cy="95" r="1.5" fill="#fff"/><rect x="0" y="790" width="420" height="170" fill="#030712"/></svg>`)
+      },
+      {
+        id: "white_silk",
+        name: "حرير أبيض iOS",
+        light: true,
+        css: svgWallpaperDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 960"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#eef2ff"/><stop offset="100%" stop-color="#e0e7ff"/></linearGradient><linearGradient id="ws" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#93c5fd"/><stop offset="50%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#f9a8d4"/></linearGradient></defs><rect width="420" height="960" fill="url(#wg)"/><path d="M-40 420 C 120 260, 280 620, 470 380 L 470 960 L -40 960 Z" fill="url(#ws)" opacity="0.45"/></svg>`)
+      }
+    ];
+
+    const SVG_ICONS = {
+      military: `<svg viewBox="0 0 100 100"><defs><linearGradient id="gMil" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gMil)"/><path fill="#fff" d="M50 20l24 10v18c0 17-10 28-24 33-14-5-24-16-24-33V30l24-10z"/></svg>`,
+      jobs: `<svg viewBox="0 0 100 100"><defs><linearGradient id="gJb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gJb)"/><rect x="24" y="40" width="52" height="34" rx="7" fill="#fff"/></svg>`,
+      phone: `<svg viewBox="0 0 100 100"><defs><linearGradient id="gPh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gPh)"/><path fill="#fff" d="M36 25c2 0 4 1 5 3l4 9c1 2 0 5-2 6l-4 3c3 6 8 11 14 14l3-4c2-2 4-3 6-2l9 4c2 1 3 3 3 5v7c0 3-3 6-6 6-25 0-44-19-44-44 0-3 3-6 6-6h6z"/></svg>`,
+      x: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09090b"/><path fill="none" stroke="#e4e4e7" stroke-width="3.2" d="M23 21h15l15 21 18-21h6L56 45l23 34H64L48 56 28 79h-6l23-26z"/></svg>`,
       tiktok: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09090b"/><path fill="#25f4ee" d="M58 22h8c1 7 5 12 12 13v8c-5 0-9-2-12-4v22c0 11-9 19-20 19s-19-8-19-19 8-19 19-19v9c-6 0-10 4-10 10s4 10 10 10 11-4 11-11V22z" transform="translate(-2,-2)"/><path fill="#fe2c55" d="M58 22h8c1 7 5 12 12 13v8c-5 0-9-2-12-4v22c0 11-9 19-20 19s-19-8-19-19 8-19 19-19v9c-6 0-10 4-10 10s4 10 10 10 11-4 11-11V22z" transform="translate(2,2)"/><path fill="#fff" d="M58 22h8c1 7 5 12 12 13v8c-5 0-9-2-12-4v22c0 11-9 19-20 19s-19-8-19-19 8-19 19-19v9c-6 0-10 4-10 10s4 10 10 10 11-4 11-11V22z"/></svg>`,
-      x: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#09090b"/><path fill="none" stroke="#fff" stroke-width="4.5" d="M23 21h15l15 21 18-21h6L56 45l23 34H64L48 56 28 79h-6l23-26z"/></svg>`
+      haraj: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0284c7"/><text x="50" y="58" text-anchor="middle" fill="#fff" font-size="25" font-weight="900">حراج</text></svg>`,
+      bank: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0d9488"/><rect x="36" y="20" width="28" height="60" rx="7" fill="#fff"/></svg>`,
+      absher: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#059669"/><text x="50" y="59" text-anchor="middle" fill="#fff" font-size="24" font-weight="900">أبشر</text></svg>`,
+      settings: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#52525b"/><circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-width="8"/></svg>`,
+      rpstore: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#9333ea"/><text x="50" y="59" text-anchor="middle" fill="#fff" font-size="30" font-weight="900">RP</text></svg>`,
+      bag: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#b45309"/><rect x="24" y="34" width="52" height="40" rx="10" fill="#fef3c7"/></svg>`,
+      garage: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#2563eb"/><path fill="#fff" d="M24 56l7-16h38l7 16v14h-8v-6H32v6h-8V56z"/></svg>`,
+      robbery: `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#dc2626"/><path fill="#fff" d="M34 64h32v8H34zm6-22a10 10 0 0 1 20 0v18H40V42z"/></svg>`
     };
-    const SYS_APPS = [
-      { id:"camera", name:"الكاميرا" }, { id:"photos", name:"الصور" }, { id:"bank", name:"المحفظة" },
-      { id:"gov", name:"الحكومة" }, { id:"notes", name:"الملاحظات" }, { id:"rpstore", name:"متجر RP" },
-      { id:"calc", name:"الحاسبة" }, { id:"bag", name:"الحقيبة" }, { id:"garage", name:"سياراتي" }
+    const APPS = [
+      { id:"military", name:"العسكري", badge:"", militaryOnly:true }, { id:"jobs", name:"الوظائف", badge:"" }, { id:"phone", name:"الهاتف", badge:"" },
+      { id:"x", name:"X", badge:"9" }, { id:"tiktok", name:"TikTok", badge:"" }, { id:"haraj", name:"حراج", badge:"" },
+      { id:"rpstore", name:"متجر | RP", badge:"" }, { id:"bag", name:"الحقيبة", badge:"" }, { id:"garage", name:"سياراتي", badge:"" },
+      { id:"bank", name:"alinma pay", badge:"" }, { id:"absher", name:"أبشر", badge:"" }, { id:"robbery", name:"السرقة", badge:"" }, { id:"settings", name:"الإعدادات", badge:"" }
     ];
-    const STORE_APPS = [
-      { id:"whatsapp", name:"WhatsApp", dev:"مراسلة • 4.9 ★" },
-      { id:"tiktok", name:"TikTok", dev:"ترفيه • 4.8 ★" },
-      { id:"x", name:"X", dev:"الأخبار • 4.7 ★" },
-      { id:"haraj", name:"حراج", dev:"البيع والشراء • 4.9 ★" }
+    const DEFAULT_INSTALLED = APPS.map(a => a.id);
+    const RP_ITEMS = [
+      { id:"m11", name:"سلاح M11", price:0, locked:true, type:"weapon" }, { id:"sns", name:"سلاح SNS", price:0, locked:false, type:"weapon" },
+      { id:"sultan", name:"سيارة سولتن", price:0, locked:false, type:"car" }, { id:"snack", name:"سناك", price:50, locked:false, type:"bag" },
+      { id:"armor", name:"درع", price:100, locked:false, type:"bag" }, { id:"mughathar", name:"مغثر", price:80, locked:false, type:"bag" }
     ];
-    const RP_ITEMS = [{id:"sns",name:"سلاح SNS",price:0},{id:"sultan",name:"سيارة سولتن",price:0,car:true},{id:"snack",name:"سناك",price:50},{id:"armor",name:"درع",price:100}];
-    const ROBBERIES = ["بقالة جنوب","بقالة شمال","محل أسلحة","بنك مركزي"];
+    const ROBBERIES = ["سرقة بقالة جنوب","سرقة بقالة شمال","بقالة الغرب","سرقة محل أسلحة عامة","محل أسلحة الشمال الغربي","محل أسلحة الغرب","أسلحة الجنوب","سرقة محل ملابس جنوب","سرقة بنك مركزي","كهرب لوس"];
+    const SENIOR_RANKS = ["ملازم","نقيب","رائد","مقدم","عقيد","عميد","لواء","فريق"];
+    const DEMO_VIDEOS = [
+      { name:"NTRP¹", phone:"0500000001", caption:"مطاردة ليلية في نايت تاون 🔥", likes:42, video:"", theme:"#fe2c55" },
+      { name:"بطران الخالد", phone:"0500000002", caption:"مداهمة أمنية سريعة 🚔", likes:29, video:"", theme:"#00f2ea" }
+    ];
 
-    let me = null, xMode = "all", calcExpr = "", bannerTimer = null;
-    const getInst = () => { try { return new Set(JSON.parse(localStorage.getItem(INST_KEY) || '["whatsapp","tiktok","x","haraj"]')); } catch { return new Set(["whatsapp","tiktok","x","haraj"]); } };
-    const saveInst = s => { localStorage.setItem(INST_KEY, JSON.stringify([...s])); renderHome(); renderStore(); };
+    let me=null, pinBuf="", chatTab="dm", xTab="feed", ttTab="feed", ttTopTab="feed", dmPeer="", phoneTab="keypad", ctxAppId="", peerPhone="", robUntil=0, lastIdle=Date.now(), bannerTimer=null, islandTimer=null, audioCtx=null, lastSmartKey="", animTimers={};
+    let selectedGroupMembers = new Set(), allPlayersCache = [];
+    let seenAlertTs=0, seenTweetTs=0, seenTxTs=0, seenHarajTs=0, seenTTTs=0, seenCallId="", seededNotifs=false;
+    let activeCallId="", callTimerInt=null, callSecs=0, muted=false, speaker=false, incomingCallObj=null;
+    let pc=null, localStream=null, rtcPoll=null, sentIce=new Set(), rtcStarted=false;
+    const RTC_CFG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
 
-    function renderMiniCalendar() {
-      let html = ["ح","ن","ث","ر","خ","ج","س"].map(d => `<span style="color:#64748b;">${d}</span>`).join("");
-      for (let i = 1; i <= 31; i++) html += `<span class="${i===27?"cal-today":""}">${i}</span>`;
-      $("mini-cal-grid").innerHTML = html;
-    }
-    function renderHome() {
-      const inst = getInst();
-      const all = [...SYS_APPS, ...STORE_APPS.filter(a => inst.has(a.id))];
-      $("home-grid").innerHTML = all.map(a => `<button class="app-btn" onclick="openApp('${a.id}')"><span class="app-icon">${ICONS[a.id]||""}</span><span>${esc(a.name)}</span></button>`).join("");
-    }
-    function renderStore() {
-      const q = ($("store-search")?.value||"").trim().toLowerCase();
-      const inst = getInst();
-      $("store-list").innerHTML = STORE_APPS.filter(a => !q || `${a.name} ${a.dev}`.toLowerCase().includes(q)).map(a => {
-        const on = inst.has(a.id);
-        return `<div class="between" style="padding:10px 0;border-bottom:1px solid #1d1d24;"><div class="row"><div class="app-icon" style="width:48px;height:48px;">${ICONS[a.id]}</div><div><b>${esc(a.name)}</b><div class="sub">${esc(a.dev)}</div></div></div><button class="sm ${on?"ghost":""}" onclick="${on?`openApp('${a.id}')`:`installApp('${a.id}')`}">${on?"فتح":"تنزيل"}</button></div>`;
-      }).join("");
-    }
-    window.installApp = id => { const s = getInst(); s.add(id); saveInst(s); notify("App Store","تم التثبيت"); };
-    function notify(app,text){ $("island-txt").textContent=`${app}: ${text}`; $("island").classList.add("expanded"); $("banner-app").textContent=app; $("banner-text").textContent=text; $("banner").classList.remove("hide"); clearTimeout(bannerTimer); bannerTimer=setTimeout(()=>{$("banner").classList.add("hide");$("island").classList.remove("expanded");},3400); }
+    const simOn = () => (localStorage.getItem(SIM_KEY) || "on") === "on";
+    const isCommander = u => u && ["بطران الخالد","بطران خالد","سداح المداح"].includes(String(u.name||"").replace(/\s+/g," ").trim());
+    const isMilitaryUser = u => u && u.role === "عسكري";
+    const canAssignRanks = u => isMilitaryUser(u) && (isCommander(u) || SENIOR_RANKS.includes(u.milRank || ""));
+    function mergeBag(a,b){const out={...(a||{})};for(const[k,v]of Object.entries(b||{})){const n=Number(v||0);if(n>0)out[k]=Math.max(Number(out[k]||0),n);}return out;}
+    function getSmartInbox(){try{return JSON.parse(localStorage.getItem(SMART_KEY)||"[]");}catch{return[];}}
+    function saveSmartInbox(arr){localStorage.setItem(SMART_KEY,JSON.stringify(arr.slice(-40)));$("smart-count").textContent=String(arr.length);}
+    function renderSmartInbox(){const list=getSmartInbox().slice().reverse();$("smart-inbox-list").innerHTML=list.map(i=>`<div class="list-item"><div class="list-head"><b>${esc(i.app)}</b><span class="sub">${esc(i.time)}</span></div><div>${esc(i.text)}</div></div>`).join("")||`<div class="sub">لا توجد إشعارات</div>`;}
+    window.openJobsAlerts=()=>{openApp("jobs");setJobTab("alerts");};
+    window.clearSmartInbox=()=>{saveSmartInbox([]);renderSmartInbox();};
+    function updateSimBadge(){const el=$("sim-status");if(simOn()){el.textContent="● 5G";el.style.color="#30d158";}else{el.textContent="✕ No SIM";el.style.color="#ff453a";}}
+    function unlockAudio(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();}catch{}}
+    document.addEventListener("pointerdown",unlockAudio,{passive:true});
+    window.playAlertSound=style=>{const mode=style||localStorage.getItem(SND_KEY)||"ios";if(mode==="mute")return;try{unlockAudio();if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=mode==="sharp"?"square":"sine";o.frequency.setValueAtTime(mode==="soft"?660:880,audioCtx.currentTime);g.gain.setValueAtTime(0.22,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.34);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.36);}catch{}};
+    function pulseIsland(text){const isl=$("dynamic-island");if(!isl)return;$("island-txt").textContent=text;isl.classList.add("expanded");clearTimeout(islandTimer);islandTimer=setTimeout(()=>isl.classList.remove("expanded"),3200);}
+    function notify(app,text,isAlert=false){if(!simOn())return;pulseIsland(`${app}: ${text}`);const key=`${app}|${text}`,list=getSmartInbox();if(key!==lastSmartKey||!list.length){lastSmartKey=key;list.push({app,text,time:nowTime(),ts:Date.now()});saveSmartInbox(list);}$("banner-app").textContent=`🔔 ${app}`;$("banner-time").textContent=nowTime();$("banner-text").textContent=text;$("banner").classList.toggle("alert",isAlert);$("banner").classList.remove("hide");playAlertSound();clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>$("banner").classList.add("hide"),5000);}
+    window.setNotifStyle=v=>{localStorage.setItem(NSTYLE_KEY,v);$("set-notif-style").textContent=v;notify("Settings",`Notifications: ${v}`);};
+    window.resetInstalledApps=()=>{saveInst(new Set(DEFAULT_INSTALLED));notify("Settings","تمت استعادة التطبيقات");};
+    window.clearLocalAlerts=()=>{if(me)patchUser(me.phone,{waDataAlerts:[]});saveSmartInbox([]);notify("Settings","تم مسح التنبيهات");};
+    function renderWallpaperGallery(){const cur=localStorage.getItem(WP_KEY)||"ios18_wave";$("wp-gallery").innerHTML=WALLPAPERS.map(w=>`<div class="wp-tile" style="background-image:${w.css};color:${w.light?"#09090b":"#ffffff"};outline:${cur===w.id?"2.5px solid #0a84ff":"none"};" onclick="setWp('${w.id}')">${w.name}</div>`).join("");}
+    function setAva(el,url,fallback){if(!el)return;el.innerHTML=url?`<img src="${esc(url)}" alt="" onerror="this.remove()"/>`:esc((fallback||"F").slice(0,2));}
+    function readFileAsDataUrl(input,cb){const f=input?.files?.[0];if(!f)return cb("");const r=new FileReader();r.onload=()=>cb(String(r.result||""));r.readAsDataURL(f);}
+    const getPin=()=>localStorage.getItem(PIN_KEY)||"";
+    function lockPhone(){if(!me||!getPin())return;pinBuf="";renderDots();$("pin-box").classList.add("hidden");$("lock-screen").classList.remove("pin-mode","unlocking");$("arrow-unlock").classList.remove("hidden");$("lock-screen").classList.remove("hidden");}
+    ["pointerdown","keydown","touchstart","mousemove"].forEach(ev=>document.addEventListener(ev,()=>{lastIdle=Date.now();},{passive:true}));
+    function tick(){const t=nowTime();$("clock").textContent=t;$("lock-clock").textContent=t;const rem=Math.max(0,robUntil-Date.now());$("rob-lock-status").textContent=rem>0?`🔒 مغلق — باقي ${String(Math.floor(rem/60000)).padStart(2,"0")}:${String(Math.floor((rem%60000)/1000)).padStart(2,"0")}`:"متاح للسرقة (مواطن ومجرم فقط)";if(me&&getPin()&&$("lock-screen").classList.contains("hidden")&&Date.now()-lastIdle>=10000)lockPhone();if(!$("app-jobs").classList.contains("hidden")&&!$("job-view-taxi").classList.contains("hidden"))loadTaxiRides();}
+    setInterval(tick,1500);tick();
+    function applyWp(){const id=localStorage.getItem(WP_KEY)||"ios18_wave";const wp=WALLPAPERS.find(w=>w.id===id)||WALLPAPERS[0];const phone=document.querySelector(".phone");phone.style.backgroundImage=wp.css;phone.classList.toggle("light-theme",wp.light);$("lock-screen").style.backgroundImage=wp.css;}
+    window.setWp=id=>{localStorage.setItem(WP_KEY,id);applyWp();renderWallpaperGallery();notify("Settings","تم تغيير الخلفية");};
+    function applyLang(){const l=localStorage.getItem(LANG_KEY)||"ar";document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";$("set-lang").value=l;}
+    function applyBrightness(){const b=Number(localStorage.getItem(BR_KEY)||1);document.documentElement.style.setProperty("--brightness",b);$("brightness-range").value=b;}
+    $("brightness-range").oninput=e=>{localStorage.setItem(BR_KEY,e.target.value);applyBrightness();};
+    $("arrow-unlock").onclick=()=>{$("arrow-unlock").classList.add("hidden");$("lock-screen").classList.add("pin-mode");$("pin-box").classList.remove("hidden");};
+    function renderDots(){[...$("pin-dots").children].forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length));}
+    document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{if(pinBuf.length>=4)return;pinBuf+=b.dataset.pin;renderDots();if(pinBuf.length===4){if(pinBuf===getPin()){$("lock-screen").classList.add("unlocking");setTimeout(()=>{$("lock-screen").classList.add("hidden");$("lock-screen").classList.remove("unlocking","pin-mode");},440);lastIdle=Date.now();pinBuf="";renderDots();}else{pinBuf="";renderDots();$("pin-dots").classList.remove("shake");void $("pin-dots").offsetWidth;$("pin-dots").classList.add("shake");notify("Lock","Wrong PIN",true);}}});
+    $("pin-clear").onclick=()=>{pinBuf="";renderDots();};$("pin-back").onclick=()=>{pinBuf=pinBuf.slice(0,-1);renderDots();};
+    $("lock-now").onclick=()=>lockPhone();
+    $("home-bar").onclick=()=>openApp(me?"home":"auth");
+    document.querySelectorAll("[data-open]").forEach(b=>b.onclick=ev=>openApp(b.dataset.open,ev));
 
-    function openApp(name) {
-      if (!me && name !== "auth") name = "auth";
-      $("phone-shell").classList.toggle("app-fullscreen", name !== "home" && name !== "auth");
-      ["auth","home","store","tiktok","x","whatsapp","haraj","bank","gov","rpstore","bag","garage","phone","camera","photos","notes","calc","settings"].forEach(k => $("app-"+k).classList.toggle("hidden", k !== name));
-      if (name === "store") renderStore();
-      if (name === "tiktok") { setTTTab("profile"); loadTT(); }
-      if (name === "x") loadX();
-      if (name === "haraj") loadHaraj();
-      if (name === "bank") renderBank();
-      if (name === "gov") { $("absher-name").value = me?.name || ""; renderRob(); }
-      if (name === "rpstore") renderRPStore();
-      if (name === "bag") renderBag();
-      if (name === "garage") renderGarage();
-      if (name === "notes") $("notes-area").value = localStorage.getItem("ntrp_notes") || "";
-    }
-    async function patchUser(p, patch){ await fetch(`${DB}/ntrp_users/${encodeURIComponent(p)}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(patch)}); }
-    async function getUser(p){ const r=await fetch(`${DB}/ntrp_users/${encodeURIComponent(p)}.json`); return r.ok?r.json():null; }
-    function syncFooter(){ $("footer-phone-bar").textContent = `رقم جوالك ${fmtPhone(me?.phone)}`; }
+    function cleanupRTC(){clearInterval(rtcPoll);rtcPoll=null;sentIce.clear();rtcStarted=false;if(pc){pc.close();pc=null;}if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null;}const el=$("remote-audio");if(el)el.srcObject=null;}
+    async function initRTC(callId,isCaller){if(rtcStarted)return;rtcStarted=true;if(!navigator.mediaDevices?.getUserMedia)return;try{localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});pc=new RTCPeerConnection(RTC_CFG);localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));pc.ontrack=e=>{const el=$("remote-audio");if(el&&e.streams[0]){el.srcObject=e.streams[0];el.play().catch(()=>{});}};pc.onicecandidate=async e=>{if(!e.candidate)return;const role=isCaller?"caller":"callee";await fetch(`${DB}/ntrp_rtc/${callId}/${role}_ice.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(e.candidate.toJSON())}).catch(()=>{});};if(isCaller){const offer=await pc.createOffer();await pc.setLocalDescription(offer);await fetch(`${DB}/ntrp_rtc/${callId}/offer.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(offer)});}else{const r=await fetch(`${DB}/ntrp_rtc/${callId}/offer.json`);const offer=r.ok?await r.json():null;if(offer){await pc.setRemoteDescription(new RTCSessionDescription(offer));const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await fetch(`${DB}/ntrp_rtc/${callId}/answer.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(ans)});}}rtcPoll=setInterval(async()=>{if(!pc)return;if(isCaller&&!pc.currentRemoteDescription){const ar=await fetch(`${DB}/ntrp_rtc/${callId}/answer.json`);const ans=ar.ok?await ar.json():null;if(ans)await pc.setRemoteDescription(new RTCSessionDescription(ans));}const iceRole=isCaller?"callee_ice":"caller_ice";const ir=await fetch(`${DB}/ntrp_rtc/${callId}/${iceRole}.json`);const ices=ir.ok?await ir.json():null;if(ices&&pc.remoteDescription){for(const[k,cand]of Object.entries(ices)){if(sentIce.has(k))continue;sentIce.add(k);await pc.addIceCandidate(new RTCIceCandidate(cand)).catch(()=>{});}}},900);}catch{}}
+    window.pressDial=k=>{$("dial-input").value=($("dial-input").value||"")+k;};
+    window.backDial=()=>$("dial-input").value=($("dial-input").value||"").slice(0,-1);
+    window.setPhoneTab=async t=>{phoneTab=t;$("phone-keypad-view").classList.toggle("hidden",t!=="keypad");$("phone-recents-view").classList.toggle("hidden",t!=="recents");$("phone-contacts-view").classList.toggle("hidden",t!=="contacts");$("pnav-contacts").classList.toggle("ghost",t!=="contacts");$("pnav-recents").classList.toggle("ghost",t!=="recents");$("pnav-keypad").classList.toggle("ghost",t!=="keypad");if(t==="recents")renderCallHistory();if(t==="contacts"){await refreshPlayersCache();renderPhoneContacts();}};
+    async function refreshPlayersCache(){const r=await fetch(`${DB}/ntrp_users.json`).catch(()=>null);const d=r&&r.ok?(await r.json())||{}:{};allPlayersCache=Object.values(d).filter(u=>u&&u.phone);}
+    function renderPhoneContacts(){const q=($("phone-contact-search")?.value||"").trim().toLowerCase();const customNames=me?.contactAliases||{};$("phone-contacts-list").innerHTML=allPlayersCache.filter(u=>!q||`${u.name||""} ${customNames[u.phone]||""} ${u.phone}`.toLowerCase().includes(q)).map(u=>{const dn=customNames[u.phone]||u.name||u.phone;return `<div class="contact-btn"><div><b>${esc(dn)}</b><div class="sub">${esc(u.phone)}</div></div><div class="row" style="width:auto;"><button class="sm ok" onclick="startCall('${esc(u.phone)}','${esc(dn)}')">📞</button></div></div>`;}).join("")||`<div class="sub">لا يوجد لاعبون</div>`;}
+    window.startCall=async(rawPhone,name="")=>{if(!me||!simOn())return;const to=norm(rawPhone);if(!to)return;const u=await getUser(to);const targetName=me.contactAliases?.[to]||name||u?.name||to;activeCallId="call_"+Date.now();await fetch(`${DB}/ntrp_calls/${encodeURIComponent(to)}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:activeCallId,fromPhone:me.phone,fromName:me.name,toPhone:to,toName:targetName,status:"ringing",ts:Date.now()})});me.callHistory=me.callHistory||[];me.callHistory.push({dir:"صادرة",name:targetName,phone:to,time:nowTime()});await patchUser(me.phone,{callHistory:me.callHistory});await setPhoneTab("keypad");$("phone-keypad-view").classList.add("hidden");$("call-active-view").classList.remove("hidden");$("call-target-name").textContent=targetName;$("call-target-num").textContent=to;startCallTimer();await initRTC(activeCallId,true);};
+    function startCallTimer(){clearInterval(callTimerInt);callSecs=0;$("call-timer").textContent="00:00";callTimerInt=setInterval(()=>{callSecs++;$("call-timer").textContent=`${String(Math.floor(callSecs/60)).padStart(2,"0")}:${String(callSecs%60).padStart(2,"0")}`;},1000);}
+    window.acceptCall=async()=>{if(!incomingCallObj||!me)return;$("incoming-call").classList.add("hidden");openApp("phone");await setPhoneTab("keypad");$("phone-keypad-view").classList.add("hidden");$("call-active-view").classList.remove("hidden");$("call-target-name").textContent=incomingCallObj.fromName;$("call-target-num").textContent=incomingCallObj.fromPhone;activeCallId=incomingCallObj.id;startCallTimer();await initRTC(activeCallId,false);};
+    window.rejectCall=async()=>{if(!incomingCallObj||!me)return;$("incoming-call").classList.add("hidden");await fetch(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`,{method:"DELETE"});cleanupRTC();incomingCallObj=null;};
+    window.endCall=async()=>{clearInterval(callTimerInt);muted=false;speaker=false;cleanupRTC();$("call-active-view").classList.add("hidden");$("phone-keypad-view").classList.remove("hidden");if(me)await fetch(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`,{method:"DELETE"}).catch(()=>{});activeCallId="";};
+    window.toggleMute=()=>{muted=!muted;localStream?.getAudioTracks().forEach(t=>t.enabled=!muted);$("mute-btn").textContent=muted?"🔇 مكتوم":"🎙️ ميكروفون";};
+    window.toggleSpeaker=()=>{speaker=!speaker;$("spk-btn").textContent=speaker?"📢 سبيكر شغال":"🔊 سبيكر";};
+    function renderCallHistory(){const list=(me?.callHistory||[]).slice().reverse();$("call-history-list").innerHTML=list.map(c=>`<div class="list-item"><b>${esc(c.name)} (${esc(c.phone)})</b><div class="sub">${esc(c.dir)} • ${esc(c.time)}</div></div>`).join("")||`<div class="sub">لا يوجد سجل مكالمات</div>`;}
 
-    $("auth-submit").onclick = async () => {
-      const name = ($("auth-name").value||"").trim(), phone = norm($("auth-phone").value), role = $("auth-role").value;
-      if (!name || !phone) return notify("التفعيل","أدخل الاسم ورقم 050");
-      const ex = await getUser(phone);
-      me = ex ? { ...ex, name, role } : { phone, name, role, balance:5000, following:{}, followers:{}, bag:{}, cars:{}, txHistory:[] };
-      await patchUser(phone, { name, role, balance:me.balance });
-      localStorage.setItem(S_KEY, phone); syncFooter(); renderHome(); openApp("home");
+    function openCtx(id){ctxAppId=id;$("ctx-backdrop").classList.remove("hidden");}
+    window.closeCtx=()=>{$("ctx-backdrop").classList.add("hidden");ctxAppId="";};
+    $("ctx-open").onclick=()=>{const id=ctxAppId;closeCtx();if(id)openApp(id);};
+    $("ctx-notif").onclick=()=>{closeCtx();openApp("settings");};
+    $("ctx-cache").onclick=()=>{closeCtx();notify("iOS","تم مسح ذاكرة التخزين المؤقتة");};
+    $("ctx-lock").onclick=()=>{closeCtx();lockPhone();};
+    $("ctx-remove").onclick=()=>{const id=ctxAppId;closeCtx();if(id){const s=getInst();s.delete(id);saveInst(s);}};
+    function getInst(){try{return new Set(JSON.parse(localStorage.getItem(INST_KEY)||"null")||DEFAULT_INSTALLED);}catch{return new Set(DEFAULT_INSTALLED);}}
+    function saveInst(s){localStorage.setItem(INST_KEY,JSON.stringify([...s]));renderHome();renderStore();}
+    function renderHome(){const inst=getInst();const visible=APPS.filter(a=>!a.militaryOnly||isMilitaryUser(me));$("home-grid").innerHTML=visible.map(a=>{const on=inst.has(a.id);return `<button class="app-btn ${on?"":"app-locked"}" onclick="${on?`openApp('${a.id}',event)`:`openApp('store',event)`}" oncontextmenu="event.preventDefault();openCtx('${a.id}');">${a.badge&&on?`<span class="app-badge">${a.badge}</span>`:""}<span class="app-icon">${SVG_ICONS[a.id]||""}</span><span>${a.name}</span></button>`;}).join("");}
+    function renderStore(){const inst=getInst();const visible=APPS.filter(a=>!a.militaryOnly||isMilitaryUser(me));$("store-list").innerHTML=visible.map(a=>{const on=inst.has(a.id);return `<div class="list-item"><div class="list-head"><b>${a.name}</b><button class="sm ${on?"ghost":""}" onclick="toggleApp('${a.id}')">${on?"مثبت":"تثبيت"}</button></div></div>`;}).join("");}
+    window.toggleApp=id=>{const s=getInst();s.has(id)?s.delete(id):s.add(id);saveInst(s);};
+
+    function openApp(name, ev){
+      lastIdle=Date.now();
+      if(!me&&name!=="auth"&&name!=="pin-setup")name="auth";
+      if(name==="military"&&!isMilitaryUser(me)){notify("العسكري","هذا التطبيق مخصص للعساكر فقط",true);name="home";}
+      const phoneEl=document.querySelector(".phone");
+      if(ev){
+        const rect=phoneEl.getBoundingClientRect();
+        const x=((ev.clientX-rect.left)/rect.width*100).toFixed(1)+"%";
+        const y=((ev.clientY-rect.top)/rect.height*100).toFixed(1)+"%";
+        phoneEl.style.setProperty("--ox",x);
+        phoneEl.style.setProperty("--oy",y);
+      }
+      phoneEl.classList.toggle("in-app",name!=="home"&&name!=="auth"&&name!=="pin-setup");
+      ["auth","pin-setup","home","military","jobs","phone","store","rpstore","bag","garage","chat","tiktok","x","haraj","absher","robbery","settings","bank"].forEach(k=>{
+        const sec=$("app-"+k);
+        const hide=k!==name;
+        sec.classList.toggle("hidden",hide);
+        if(!hide&&sec.classList.contains("full-app")){sec.style.animation="none";void sec.offsetWidth;sec.style.animation="";}
+      });
+      if(name==="military")loadMilitaryApp();
+      if(name==="jobs"){setJobTab("mil");renderSmartInbox();}
+      if(name==="phone")setPhoneTab(phoneTab);
+      if(name==="store")renderStore();
+      if(name==="rpstore")renderRPStore();
+      if(name==="bag")renderBag();
+      if(name==="garage")renderGarage();
+      if(name==="chat"){renderWaProfile();setChatTab(chatTab);}
+      if(name==="tiktok")setTTTab(ttTab);
+      if(name==="x"){setXTab(xTab);loadX();}
+      if(name==="haraj")loadHaraj();
+      if(name==="robbery")renderRobbery();
+      if(name==="absher"&&me)$("absher-name").value=me.name;
+      if(name==="settings"){renderWallpaperGallery();$("set-pin").value=getPin();$("set-sim").value=localStorage.getItem(SIM_KEY)||"on";$("set-sound").value=localStorage.getItem(SND_KEY)||"ios";$("set-notif-style").textContent=localStorage.getItem(NSTYLE_KEY)||"حزمة مكدسة";applyLang();}
+      if(name==="bank")renderTxHistory();
+      renderMe();
+    }
+
+    async function patchUser(phone,patch){await fetch(`${DB}/ntrp_users/${encodeURIComponent(phone)}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(patch)});}
+    async function getUser(p){const r=await fetch(`${DB}/ntrp_users/${encodeURIComponent(p)}.json`);return r.ok?r.json():null;}
+    function renderMe(){if(!me)return;const rk=isMilitaryUser(me)?` • ${me.milRank||"جندي"}`:"";$("home-user").textContent=`${me.name} • ${me.role}${rk} • $${Number(me.balance||0).toLocaleString()}`;$("bank-bal").textContent=`$${Number(me.balance||0).toLocaleString()}`;$("rp-bal").textContent=`الرصيد: $${Number(me.balance||0).toLocaleString()}`;$("lock-user-hint").textContent=`${me.name} • ${me.phone}`;}
+
+    $("auth-submit").onclick=async()=>{
+      const phone=norm($("auth-phone").value),name=($("auth-name").value||"").trim(),role=$("auth-role").value;
+      if(!phone||!name)return notify("Identity","Complete name & 050");
+      const ex=await getUser(phone);const handle="@"+name.replace(/\s+/g,"_").slice(0,14);
+      const milRank=role==="عسكري"?(ex?.milRank||(isCommander({name})?"فريق":"جندي")):"";
+      me=ex?{...ex,name,role,milRank,bag:ex.bag||{},cars:ex.cars||{},ttName:ex.ttName||name,ttHandle:ex.ttHandle||handle,ttBio:ex.ttBio||`حساب ${name} • ${phone}`}:{phone,name,role,milRank,balance:5000,bag:{},cars:{},following:{},followers:{},dmContacts:{},contactAliases:{},txHistory:[],callHistory:[],waDataAlerts:[],bio:`حساب ${name} • ${phone}`,ttName:name,ttHandle:handle,ttBio:`حساب ${name} • ${phone}`};
+      await patchUser(phone,{name,role,milRank,balance:me.balance,bag:me.bag,cars:me.cars,bio:me.bio,ttName:me.ttName,ttHandle:me.ttHandle,ttBio:me.ttBio});
+      localStorage.setItem(S_KEY,phone);$("pin-setup-form").classList.add("hidden");renderHome();openApp("pin-setup");
     };
+    $("pin-yes").onclick=()=>$("pin-setup-form").classList.remove("hidden");
+    $("pin-no").onclick=()=>{localStorage.removeItem(PIN_KEY);openApp("home");};
+    $("pin-setup-save").onclick=()=>{const p=($("pin-setup-input").value||"").replace(/\D/g,"");if(p.length!==4)return notify("Lock","4 digits required");localStorage.setItem(PIN_KEY,p);openApp("home");};
 
-    window.setTTTab = tab => {
-      ["profile","feed","friends","inbox"].forEach(k => $("tt-tab-"+k).classList.toggle("hidden", k !== tab));
-      ["profile","feed","friends","inbox"].forEach(k => $("ttn-"+k).classList.toggle("on", k === tab));
-      if (tab === "friends") loadTTFriends();
-      if (tab === "inbox") $("tt-tab-inbox").innerHTML = `<div class="card"><b>صندوق الوارد</b><div class="sub">إشعارات المتابعين والرسائل الفورية</div></div>`;
-    };
-    async function loadTT() {
-      if (!me) return;
-      $("tt-name").textContent = me.name; $("tt-handle").textContent = "@" + me.name.replace(/\s+/g,"_");
-      $("tt-fol").textContent = Object.keys(me.following||{}).length; $("tt-fwers").textContent = Object.keys(me.followers||{}).length;
-      const r = await fetch(`${DB}/ntrp_tiktok.json`).catch(()=>null);
-      const all = r&&r.ok ? Object.entries((await r.json())||{}).reverse() : [];
-      const mine = all.filter(([,p])=>p.phone===me.phone);
-      $("tt-likes").textContent = mine.reduce((s,[,p])=>s+Number(p.likes||0),0);
-      $("tt-my-grid").innerHTML = mine.map(([,p])=>`<div class="tt-cell">${p.video?`<video src="${esc(p.video)}" muted playsinline></video>`:""}<span>▷ ${Number(p.likes||0)}</span></div>`).join("") || `<div class="sub" style="grid-column:span 3;text-align:center;padding:20px;">لا توجد مقاطع</div>`;
-      $("tt-tab-feed").innerHTML = all.map(([k,p])=>`<div class="card"><b>@${esc(p.name)}</b><div>${esc(p.caption)}</div>${p.video?`<video src="${esc(p.video)}" controls playsinline style="width:100%;border-radius:12px;"></video>`:""}<button class="sm ghost" onclick="ttLike('${k}',${Number(p.likes||0)})">♥ ${Number(p.likes||0)}</button></div>`).join("");
+    async function loadMilitaryApp(){if(!me)return;$("mil-my-rank").textContent=me.milRank||"جندي";$("mil-rank-perm").textContent=canAssignRanks(me)?"صلاحية التوزيع: متاحة (ملازم فما فوق)":"صلاحية التوزيع: غير متاحة";await refreshPlayersCache();$("mil-target-user").innerHTML=allPlayersCache.map(u=>`<option value="${esc(u.phone)}">${esc(u.name)} (${esc(u.phone)})</option>`).join("");const r=await fetch(`${DB}/ntrp_alerts.json`).catch(()=>null);const d=r&&r.ok?(await r.json())||{}:{};$("mil-robbery-confirm-list").innerHTML=Object.entries(d).reverse().map(([id,a])=>`<div class="list-item"><div class="list-head"><b>${esc(a.place)}</b><span>${a.robStatus||"⏳"}</span></div><div class="row"><button class="sm ok" ${a.robStatus?"disabled":""} onclick="confirmRobberyResult('${id}','${esc(a.phone)}','${esc(a.place)}',true)">نعم</button><button class="sm danger" ${a.robStatus?"disabled":""} onclick="confirmRobberyResult('${id}','${esc(a.phone)}','${esc(a.place)}',false)">لا</button></div></div>`).join("");}
+    window.setPatrolStatus=async st=>{if(!me)return;await patchUser(me.phone,{milPatrol:st});notify("العسكري",st);};
+    window.sendEmergencyCall=async()=>{if(!me)return;await fetch(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place:"نداء طوارئ عسكري",by:me.name,phone:me.phone,ts:Date.now()})});notify("العسكري","نداء طوارئ",true);};
+    window.assignMilitaryRank=async()=>{if(!canAssignRanks(me))return notify("العسكري","ملازم فما فوق فقط",true);const phone=$("mil-target-user").value,rank=$("mil-rank-select").value;await patchUser(phone,{role:"عسكري",milRank:rank});notify("العسكري",`تم تعيين ${rank}`);loadMilitaryApp();};
+    window.confirmRobberyResult=async(alertId,robberPhone,place,success)=>{if(!isMilitaryUser(me))return;if(success){const robber=await getUser(robberPhone);await patchUser(robberPhone,{balance:Number(robber?.balance||0)+25000});}await fetch(`${DB}/ntrp_alerts/${alertId}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({robStatus:success?"success":"failed"})});loadMilitaryApp();};
+    window.setJobTab=t=>{["mil","taxi","alerts"].forEach(k=>{$("job-view-"+k).classList.toggle("hidden",k!==t);$("job-tab-"+k).classList.toggle("ghost",k!==t);});if(t==="mil")loadMilitaryApps();if(t==="taxi")loadTaxiRides();if(t==="alerts")renderSmartInbox();};
+    window.submitMilitaryApp=async()=>{if(!me)return;await fetch(`${DB}/ntrp_job_apps.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("mil-name").value||me.name,age:$("mil-age").value,exp:$("mil-exp").value,phone:me.phone,status:"pending",ts:Date.now()})});notify("العسكرية","تم الإرسال");loadMilitaryApps();};
+    async function loadMilitaryApps(){const r=await fetch(`${DB}/ntrp_job_apps.json`);const d=r.ok?(await r.json())||{}:{},can=isCommander(me);$("mil-apps-list").innerHTML=Object.entries(d).reverse().map(([id,a])=>`<div class="list-item"><b>${esc(a.name)}</b><div class="row"><button class="sm ok" ${(!can||a.status!=="pending")?"disabled":""} onclick="decideMilitary('${id}','${esc(a.phone)}','accepted')">مقبول</button><button class="sm danger" ${(!can||a.status!=="pending")?"disabled":""} onclick="decideMilitary('${id}','${esc(a.phone)}','rejected')">مرفوض</button></div></div>`).join("");}
+    window.decideMilitary=async(id,applicantPhone,status)=>{if(!isCommander(me))return;await fetch(`${DB}/ntrp_job_apps/${id}/status.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(status)});if(status==="accepted")await patchUser(applicantPhone,{role:"عسكري",milRank:"جندي"});loadMilitaryApps();};
+    window.requestTaxiRide=async()=>{if(!me)return;await fetch(`${DB}/ntrp_taxi_rides.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({riderPhone:me.phone,riderName:me.name,pickup:$("taxi-pickup").value,dropoff:$("taxi-dropoff").value,fare:Number($("taxi-fare").value||250),status:"open",startedAt:0,paid:false,ts:Date.now()})});loadTaxiRides();};
+    async function loadTaxiRides(){const r=await fetch(`${DB}/ntrp_taxi_rides.json`);const d=r.ok?(await r.json())||{}:{},now=Date.now();$("taxi-rides-list").innerHTML=Object.entries(d).reverse().map(([id,ride])=>{const isD=me&&ride.driverPhone===me.phone,el=ride.startedAt?Math.floor((now-ride.startedAt)/1000):0;return `<div class="list-item"><b>${esc(ride.pickup)} ← ${esc(ride.dropoff)}</b><div class="row">${ride.status==="open"?`<button class="sm ok" onclick="acceptTaxi('${id}')">قبول</button>`:""}${isD&&ride.status==="accepted"?`<button class="sm" onclick="startTaxiTrip('${id}')">بدء</button>`:""}${isD&&ride.status==="enroute"?`<button class="sm ok" ${el<15?"disabled":""} onclick="finishTaxiTrip('${id}')">${el>=15?"تأكيد الوصول":(15-el)+"ث"}</button>`:""}</div></div>`;}).join("");}
+    window.acceptTaxi=async id=>{await fetch(`${DB}/ntrp_taxi_rides/${id}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"accepted",driverPhone:me.phone,driverName:me.name})});loadTaxiRides();};
+    window.startTaxiTrip=async id=>{await fetch(`${DB}/ntrp_taxi_rides/${id}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"enroute",startedAt:Date.now()})});loadTaxiRides();};
+    window.finishTaxiTrip=async id=>{const r=await fetch(`${DB}/ntrp_taxi_rides/${id}.json`);const ride=r.ok?await r.json():null;if(!ride||ride.paid)return;const drv=await getUser(ride.driverPhone);if(drv)await patchUser(ride.driverPhone,{balance:Number(drv.balance||0)+Number(ride.fare||0)});await fetch(`${DB}/ntrp_taxi_rides/${id}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"completed",paid:true})});loadTaxiRides();};
+
+    window.toggleWaProfile=()=>{$("wa-profile-card").classList.toggle("hidden");renderWaProfile();};
+    function renderWaProfile(){if(!me)return;$("wa-prof-name").textContent=me.name;$("wa-prof-phone").textContent=me.phone;setAva($("wa-prof-ava"),me.waAvatar,me.name);}
+    window.saveWaAvatar=()=>readFileAsDataUrl($("wa-photo-file"),async fileUrl=>{if(!me)return;const url=fileUrl||($("wa-photo-url").value||"").trim();me.waAvatar=url;await patchUser(me.phone,{waAvatar:url});renderWaProfile();});
+    window.setChatTab=async t=>{chatTab=t==="group"?"group":"dm";$("tab-dm").classList.toggle("ghost",chatTab!=="dm");$("tab-group").classList.toggle("ghost",chatTab!=="group");$("group-bar").classList.toggle("hidden",chatTab!=="group");$("chat-box").classList.add("hidden");$("chat-form").classList.add("hidden");$("dm-thread-view").classList.add("hidden");if(chatTab==="dm"){$("dm-contacts-view").classList.remove("hidden");renderDMContacts();}else{$("dm-contacts-view").classList.add("hidden");await renderGroupBuddiesPicker();await loadGroups();}};
+    window.filterWaList=()=>{const q=($("wa-search-inp")?.value||"").trim().toLowerCase();document.querySelectorAll(chatTab==="dm"?"#dm-contacts .contact-btn":"#grp-list .contact-btn").forEach(el=>el.classList.toggle("hidden",q&&!el.textContent.toLowerCase().includes(q)));};
+    function renderDMContacts(){const c=me?.dmContacts||{};$("dm-contacts").innerHTML=Object.entries(c).map(([p,n])=>`<button class="contact-btn" onclick="openDMThread('${esc(p)}','${esc(n)}')"><b>${esc(n||p)}</b><span class="sub">${esc(p)}</span></button>`).join("");}
+    window.addDMContact=async()=>{const p=norm($("dm-new-phone").value);if(!p||!me)return;$("dm-new-phone").value="";const u=await getUser(p);me.dmContacts={...(me.dmContacts||{}),[p]:u?.name||p};await patchUser(me.phone,{dmContacts:me.dmContacts});renderDMContacts();};
+    window.openDMThread=(p,n)=>{dmPeer=p;$("dm-thread-title").textContent=`${n||p} (${p})`;$("dm-contacts-view").classList.add("hidden");$("dm-thread-view").classList.remove("hidden");$("chat-box").classList.remove("hidden");$("chat-form").classList.remove("hidden");loadChat();};
+    window.backToContacts=()=>setChatTab("dm");
+    async function renderGroupBuddiesPicker(){await refreshPlayersCache();const users=allPlayersCache.filter(u=>!me||u.phone!==me.phone);$("grp-buddies-picker").innerHTML=users.map(u=>`<button type="button" class="sm ${selectedGroupMembers.has(u.phone)?"ok":"ghost"}" onclick="toggleGrpBuddy('${esc(u.phone)}')">${esc(u.name)}</button>`).join("");}
+    window.toggleGrpBuddy=p=>{if(selectedGroupMembers.has(p))selectedGroupMembers.delete(p);else selectedGroupMembers.add(p);renderGroupBuddiesPicker();};
+    async function loadGroups(){const r=await fetch(`${DB}/ntrp_groups.json`).catch(()=>null);const d=r&&r.ok?(await r.json())||{}:{};const mine=Object.entries(d).filter(([,g])=>g&&(g.owner===me?.phone||(g.members||[]).includes(me?.phone)));$("grp-select").innerHTML=mine.map(([id,g])=>`<option value="${esc(id)}">${esc(g.name)}</option>`).join("");$("grp-list").innerHTML=mine.map(([id,g])=>`<button class="contact-btn" onclick="selectGroup('${esc(id)}')"><b>${esc(g.name)}</b></button>`).join("");if(mine.length&&!$("grp-select").value)$("grp-select").value=mine[0][0];}
+    window.selectGroup=id=>{$("grp-select").value=id;$("chat-box").classList.remove("hidden");$("chat-form").classList.remove("hidden");loadChat();};
+    window.createGroup=async()=>{const name=($("grp-name").value||"").trim();if(!name||!me)return;const extra=($("grp-members-inp").value||"").split(/[،,\s]+/).map(norm).filter(Boolean);const members=[...new Set([me.phone,...selectedGroupMembers,...extra])];const id="grp_"+Date.now();await fetch(`${DB}/ntrp_groups/${id}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,owner:me.phone,members,createdAt:Date.now()})});$("grp-name").value="";$("grp-members-inp").value="";selectedGroupMembers.clear();await loadGroups();selectGroup(id);};
+    function chatEp(){return chatTab==="dm"?(dmPeer?`${DB}/ntrp_dm/${[me.phone,dmPeer].sort().join("_")}.json`:null):($("grp-select").value?`${DB}/ntrp_group_msgs/${$("grp-select").value}.json`:null);}
+    async function loadChat(){const ep=chatEp();if(!ep)return;const r=await fetch(ep);const msgs=r.ok?Object.values((await r.json())||{}):[];$("chat-box").innerHTML=msgs.sort((a,b)=>a.ts-b.ts).map(m=>`<div class="msg ${me&&m.phone===me.phone?"me":""}"><div class="msg-meta"><span>${esc(m.name||"")}</span><span>${esc(m.time||"")}</span></div>${esc(m.text)}</div>`).join("");}
+    $("chat-form").onsubmit=async e=>{e.preventDefault();const ep=chatEp();const text=$("chat-input").value.trim();if(!ep||!text||!me)return;$("chat-input").value="";await fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text,time:nowTime(),ts:Date.now()})});loadChat();};
+
+    function renderRPStore(){$("rpstore-list").innerHTML=RP_ITEMS.map(it=>it.locked?`<div class="list-item"><div class="list-head"><b>${esc(it.name)}</b><button class="sm danger" disabled>مغلق</button></div></div>`:`<div class="list-item"><div class="list-head"><b>${esc(it.name)} — ${it.price===0?"مجاني":"$"+it.price}</b><button class="sm" onclick="buyRP('${it.id}')">شراء</button></div></div>`).join("");}
+    window.buyRP=async id=>{const it=RP_ITEMS.find(x=>x.id===id);if(!it||it.locked||!me)return;const bal=Number(me.balance||0);if(bal<it.price)return notify("RP Store","رصيدك لا يكفي");const nextBal=bal-it.price,nextCars={...(me.cars||{})},nextBag={...(me.bag||{})};if(it.type==="car")nextCars[id]={name:it.name,status:"في الكراج"};else nextBag[it.name]=Number(nextBag[it.name]||0)+1;me.balance=nextBal;me.cars=nextCars;me.bag=nextBag;await patchUser(me.phone,{balance:nextBal,cars:nextCars,bag:nextBag});renderMe();renderBag();renderGarage();};
+    function renderBag(){$("bag-list").innerHTML=Object.entries(me?.bag||{}).filter(([,c])=>Number(c)>0).map(([k,c])=>`<div class="list-item"><b>${esc(k)} ×${c}</b></div>`).join("")||`<div class="sub">الحقيبة فارغة</div>`;}
+    function renderGarage(){$("garage-list").innerHTML=Object.values(me?.cars||{}).map(c=>`<div class="list-item"><b>${esc(c.name)}</b></div>`).join("")||`<div class="sub">لا توجد سيارات</div>`;}
+
+    window.setTTTopTab=tab=>{ttTopTab=tab;["explore","friends","following","feed"].forEach(k=>$("tt-tab-"+k)?.classList.toggle("on",k===tab));setTTTab("feed");};
+    window.setTTTab=tab=>{ttTab=tab;["profile","feed","accounts","inbox"].forEach(k=>$("tt-view-"+k).classList.toggle("hidden",k!==tab));if(tab==="inbox")renderTTInbox();if(tab==="accounts")renderTTAccounts();loadTT();};
+    window.toggleTTEdit=()=>{$("tt-edit-panel").classList.toggle("hidden");};
+    window.triggerTTAvatar=()=>{$("tt-edit-panel").classList.remove("hidden");$("tt-photo-file").click();};
+    window.triggerTTBg=()=>{$("tt-edit-panel").classList.remove("hidden");$("tt-bg-file").click();};
+    window.saveTTProfile=()=>readFileAsDataUrl($("tt-photo-file"),fileAvatar=>readFileAsDataUrl($("tt-bg-file"),async fileBg=>{if(!me)return;const ttName=($("tt-edit-name").value||me.name).trim(),ttHandle=($("tt-edit-handle").value||"@"+me.name).trim(),ttBio=($("tt-edit-bio").value||"").trim(),avUrl=fileAvatar||($("tt-photo-url").value||"").trim(),bgUrl=fileBg||($("tt-bg-url").value||"").trim();const patch={ttName,ttHandle,ttBio};if(avUrl)patch.ttAvatar=avUrl;if(bgUrl)patch.ttBg=bgUrl;Object.assign(me,patch);await patchUser(me.phone,patch);$("tt-edit-panel").classList.add("hidden");loadTT();notify("TikTok","تم حفظ الملف الشخصي");}));
+    async function renderTTAccounts(){await refreshPlayersCache();const q=($("tt-search-inp")?.value||"").trim().toLowerCase();const following=me?.following||{};$("tt-accounts-list").innerHTML=allPlayersCache.filter(u=>u.phone!==me?.phone&&(!q||`${u.name||""} ${u.phone}`.toLowerCase().includes(q))).map(u=>`<div class="list-item"><div class="list-head"><b>${esc(u.ttName||u.name)}</b><button class="sm ${following[u.phone]?"ghost":"ok"}" onclick="xFollow('${esc(u.phone)}');renderTTAccounts();">${following[u.phone]?"تمت الإضافة":"إضافة خويك"}</button></div></div>`).join("");}
+    function renderTTInbox(){const stories=[{n:"قصتك",img:me?.ttAvatar||""},{n:"موجز عام",img:""},{n:"AlSharif",img:""},{n:"NTRP¹",img:""}];$("tt-stories").innerHTML=stories.map(s=>`<div class="tt-story" onclick="openTTDM('support','🎧 دعم نايت تاون RP')"><div class="tt-ring"><div class="ava" style="width:100%;height:100%;border:2px solid #0c0c0e;">${s.img?`<img src="${esc(s.img)}" alt=""/>`:"F"}</div></div><span>${esc(s.n)}</span></div>`).join("");const rows=[{p:"support",t:"🎧 دعم نايت تاون RP",s:"متاح للمساعدة",b:"NEW"},{p:"0500000001",t:"NTRP¹",s:"نشط الآن",b:"3"}];$("tt-inbox-list").innerHTML=rows.map(r=>`<div class="inbox-row" onclick="openTTDM('${r.p}','${esc(r.t)}')"><div class="row"><div class="ava">F</div><div><b>${esc(r.t)}</b><div class="sub">${esc(r.s)}</div></div></div><span class="badge-red">${esc(r.b)}</span></div>`).join("");}
+    window.openTTDM=(phone,name)=>{dmPeer=phone;setTTTab("inbox");$("tt-dm-panel").classList.remove("hidden");$("tt-dm-title").textContent=name;loadTTDM();};
+    async function loadTTDM(){if(!me||!dmPeer)return;const room=dmPeer==="support"?`support_${me.phone}`:[me.phone,dmPeer].sort().join("_");const r=await fetch(`${DB}/ntrp_tt_dm/${room}.json`).catch(()=>null);const msgs=r&&r.ok?Object.values((await r.json())||{}).sort((a,b)=>a.ts-b.ts):[];$("tt-dm-box").innerHTML=msgs.map(m=>`<div class="msg ${m.phone===me.phone?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`).join("");}
+    $("tt-dm-form").onsubmit=async e=>{e.preventDefault();if(!me||!dmPeer)return;const text=($("tt-dm-input").value||"").trim();if(!text)return;$("tt-dm-input").value="";const room=dmPeer==="support"?`support_${me.phone}`:[me.phone,dmPeer].sort().join("_");await fetch(`${DB}/ntrp_tt_dm/${room}.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text,ts:Date.now()})});if(dmPeer==="support")await fetch(`${DB}/ntrp_tt_dm/${room}.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"الدعم الفني",phone:"support",text:"تم استلام رسالتك وسيتم الرد عليك.",ts:Date.now()+1})});loadTTDM();};
+    function startCanvasClip(cid,cap,acc){const c=$(cid);if(!c)return;const ctx=c.getContext("2d");let t=0;clearInterval(animTimers[cid]);const draw=()=>{t+=0.08;ctx.fillStyle="#090910";ctx.fillRect(0,0,c.width,c.height);const g=ctx.createRadialGradient(c.width*(0.5+0.3*Math.sin(t)),c.height*(0.4+0.2*Math.cos(t)),20,c.width/2,c.height/2,260);g.addColorStop(0,acc||"#fe2c55");g.addColorStop(1,"#05050a");ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#fff";ctx.font="bold 22px Tahoma";ctx.textAlign="center";ctx.fillText("¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP",c.width/2,c.height*0.35);ctx.font="15px Tahoma";ctx.fillText(cap||"مقطع شغال",c.width/2,c.height*0.44);};draw();animTimers[cid]=setInterval(draw,90);}
+    window.togglePlayClip=(key,hasVid,cap,acc)=>{const btn=$("playbtn_"+key);if(hasVid){const v=$("vid_"+key);if(!v)return;if(v.paused){v.play().catch(()=>{});btn.textContent="❚❚";}else{v.pause();btn.textContent="▶";}}else{const cid="cv_"+key;if(animTimers[cid]){clearInterval(animTimers[cid]);delete animTimers[cid];btn.textContent="▶";}else{startCanvasClip(cid,cap,acc);btn.textContent="❚❚";}}};
+    async function loadTT(){
+      const r=await fetch(`${DB}/ntrp_tiktok.json`).catch(()=>null);
+      const q=($("tt-search-inp")?.value||"").trim().toLowerCase();
+      const dbEntries=r&&r.ok?Object.entries((await r.json())||{}).reverse():[];
+      let combined=[...dbEntries,...DEMO_VIDEOS.map((d,i)=>["demo_"+i,d])].filter(([,p])=>!q||`${p.name||""} ${p.caption||""}`.toLowerCase().includes(q));
+      if(ttTopTab==="following"&&me?.following)combined=combined.filter(([,p])=>!!me.following[p.phone]);
+      if(me){const nm=me.ttName||me.name,hd=me.ttHandle||"@"+me.name,bio=me.ttBio||`حساب ${me.name} • ${me.phone}`;$("tt-prof-title").textContent=nm;$("tt-prof-handle").textContent=hd;$("tt-prof-bio").textContent=bio;$("tt-edit-name").value=nm;$("tt-edit-handle").value=hd;$("tt-edit-bio").value=bio;$("tt-photo-url").value=me.ttAvatar||"";$("tt-bg-url").value=me.ttBg||"";setAva($("tt-prof-ava"),me.ttAvatar,"F");$("tt-banner-bg").style.backgroundImage=me.ttBg?`linear-gradient(rgba(12,12,18,.58),rgba(12,12,18,.88)),url("${me.ttBg}")`:"radial-gradient(circle at 30% 30%, rgba(147,51,234,.55), rgba(15,15,24,.95))";}
+      const mine=dbEntries.filter(([,p])=>me&&p.phone===me.phone);
+      $("tt-stat-following").textContent=Object.keys(me?.following||{}).length;
+      $("tt-stat-followers").textContent=Object.keys(me?.followers||{}).length;
+      $("tt-stat-likes").textContent=mine.reduce((s,[,p])=>s+Number(p.likes||0),0);
+      $("tt-feed").innerHTML=combined.map(([k,p],i)=>{const key="tt_"+i,hasVid=!!(p.video&&p.video!=="local_clip"&&(p.video.startsWith("http")||p.video.startsWith("data:")||p.video.startsWith("blob:")));return `<div class="tt-stage">${hasVid?`<video id="vid_${key}" src="${esc(p.video)}" playsinline loop preload="metadata"></video>`:`<canvas id="cv_${key}" width="380" height="480"></canvas>`}<button class="tt-play-btn" id="playbtn_${key}" onclick="togglePlayClip('${key}',${hasVid},'${esc(p.caption||"")}','${esc(p.theme||"#fe2c55")}')">▶</button><div class="tt-stage-overlay"><div><b>@${esc(p.name)}</b><div class="sub" style="color:#fff;">${esc(p.caption)}</div></div><div class="tt-rail"><button class="tt-rail-btn" onclick="ttLike('${k}',${Number(p.likes||0)})">♥ ${Number(p.likes||0)}</button><button class="tt-rail-btn" onclick="openTTDM('${esc(p.phone||"support")}','${esc(p.name)}')">💬</button>${me&&p.phone===me.phone&&!String(k).startsWith("demo_")?`<button class="tt-rail-btn" onclick="ttDel('${k}')">🗑</button>`:""}</div></div></div>`;});
+      combined.forEach(([,p],i)=>{const hasVid=!!(p.video&&p.video!=="local_clip"&&(p.video.startsWith("http")||p.video.startsWith("data:")||p.video.startsWith("blob:")));if(!hasVid)startCanvasClip("cv_tt_"+i,p.caption,p.theme||"#fe2c55");});
+      $("tt-grid").innerHTML=(mine.length?mine:combined.slice(0,6)).map(([k,p])=>`<div class="vid-cell"><div class="sub" style="margin:0;color:#fff;font-weight:700;">▶ ${Number(p.likes||0)}</div></div>`).join("");
     }
-    window.postTT = async () => { const cap=$("tt-cap").value.trim(), video=$("tt-url").value.trim(); if(!cap||!me)return; $("tt-cap").value=""; $("tt-url").value=""; $("tt-upload-box").classList.add("hidden"); await fetch(`${DB}/ntrp_tiktok.json`,{method:"POST",body:JSON.stringify({name:me.name,phone:me.phone,caption:cap,video,likes:0,ts:Date.now()})}); loadTT(); };
-    window.ttLike = async (k,l) => { await fetch(`${DB}/ntrp_tiktok/${k}/likes.json`,{method:"PUT",body:JSON.stringify(l+1)}); loadTT(); };
-    async function loadTTFriends() {
-      const r = await fetch(`${DB}/ntrp_users.json`).catch(()=>null);
-      const users = r&&r.ok ? Object.values((await r.json())||{}).filter(u=>u&&u.phone!==me?.phone) : [];
-      const fol = me?.following || {};
-      $("tt-tab-friends").innerHTML = users.map(u=>`<div class="card between" style="flex-direction:row;"><b>${esc(u.name)}</b><button class="sm ${fol[u.phone]?"ghost":"danger"}" onclick="toggleFollow('${esc(u.phone)}')">${fol[u.phone]?"أتابعه":"متابعة"}</button></div>`).join("") || `<div class="sub">لا يوجد لاعبون</div>`;
-    }
-    window.toggleFollow = async target => { me.following={...(me.following||{})}; if(me.following[target]){delete me.following[target];await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"DELETE"});}else{me.following[target]=true;await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"PUT",body:"true"});} await patchUser(me.phone,{following:me.following}); loadTTFriends(); loadTT(); };
+    window.ttLike=async(k,l)=>{if(String(k).startsWith("demo_"))return;await fetch(`${DB}/ntrp_tiktok/${k}/likes.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(l+1)});loadTT();};
+    window.ttDel=async k=>{await fetch(`${DB}/ntrp_tiktok/${k}.json`,{method:"DELETE"});loadTT();};
+    $("tt-form").onsubmit=async e=>{e.preventDefault();if(!me||!simOn())return;const cap=$("tt-cap").value.trim();if(!cap)return;const f=$("tt-vid-file").files?.[0];let vid=($("tt-vid").value||"").trim();if(f)vid=f.size>4*1024*1024?URL.createObjectURL(f):await new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result||""));r.readAsDataURL(f);});$("tt-cap").value="";$("tt-vid").value="";$("tt-vid-file").value="";await fetch(`${DB}/ntrp_tiktok.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.ttName||me.name,phone:me.phone,caption:cap,video:vid,likes:0,theme:"#22d3ee",ts:Date.now()})});loadTT();};
 
-    window.setXMode = m => { xMode=m; ["all","following","mine"].forEach(k=>$("xt-"+(k==="following"?"fol":k==="mine"?"me":"all")).classList.toggle("on",k===m)); loadX(); };
-    async function loadX() {
-      if(!me)return; $("x-me").textContent=`${me.name} • ${fmtPhone(me.phone)}`;
-      const r=await fetch(`${DB}/ntrp_social/x.json`).catch(()=>null);
-      let list=r&&r.ok?Object.entries((await r.json())||{}).reverse():[];
-      if(xMode==="mine") list=list.filter(([,p])=>p.phone===me.phone);
-      if(xMode==="following") list=list.filter(([,p])=>!!me.following?.[p.phone]);
-      $("x-list").innerHTML=list.map(([k,p])=>`<div class="x-post"><div class="between"><b>${esc(p.name)} <span style="color:var(--xblue);">✓</span></b><span class="sub">${esc(p.time||"")}</span></div><div>${esc(p.text)}</div><div class="row"><button class="sm ghost" onclick="xLike('${k}',${Number(p.likes||0)})">♥ ${Number(p.likes||0)}</button></div></div>`).join("");
-    }
-    window.xLike = async (k,l) => { await fetch(`${DB}/ntrp_social/x/${k}/likes.json`,{method:"PUT",body:JSON.stringify(l+1)}); loadX(); };
-    $("x-form").onsubmit = async e => { e.preventDefault(); const t=$("x-msg").value.trim(); if(!t||!me)return; $("x-msg").value=""; await fetch(`${DB}/ntrp_social/x.json`,{method:"POST",body:JSON.stringify({name:me.name,phone:me.phone,text:t,likes:0,time:nowTime(),ts:Date.now()})}); loadX(); };
+    window.setXTab=tab=>{xTab=tab;$("x-edit-box").classList.toggle("hidden",tab!=="profile");loadX();};
+    window.closePeerProfile=()=>{peerPhone="";$("x-peer-card").classList.add("hidden");};
+    window.openPeerProfile=async phone=>{if(!phone)return;peerPhone=phone;const[u,xr]=await Promise.all([getUser(phone),fetch(`${DB}/ntrp_social/x.json`)]);const now=Date.now();const allTweets=xr.ok?Object.values((await xr.json())||{}).filter(p=>p.phone===phone&&(now-Number(p.ts||0))<X_TTL_MS).reverse():[];$("x-peer-card").classList.remove("hidden");$("x-peer-name").textContent=u?.name||phone;$("x-peer-meta").textContent=`${phone} • ${u?.role||"مواطن"}`;$("x-peer-stats").textContent=`${Object.keys(u?.followers||{}).length} متابع • ${Object.keys(u?.following||{}).length} متابَع`;$("x-peer-bio").textContent=u?.bio||"";setAva($("x-peer-ava"),u?.xAvatar,u?.name||phone);$("x-peer-follow").textContent=me?.following?.[phone]?"متابَع":"متابعة";$("x-peer-tweets").innerHTML=allTweets.map(t=>`<div class="sub">${esc(t.text)}</div>`).join("");};
+    window.togglePeerFollow=async()=>{if(!peerPhone)return;await xFollow(peerPhone);openPeerProfile(peerPhone);};
+    window.saveXProfile=()=>readFileAsDataUrl($("x-photo-file"),async fileUrl=>{if(!me)return;const bio=($("x-edit-bio").value||"").trim(),url=fileUrl||($("x-photo-url").value||"").trim();const patch={bio};if(url)patch.xAvatar=url;Object.assign(me,patch);await patchUser(me.phone,patch);$("x-edit-box").classList.add("hidden");loadX();});
+    async function loadX(){const r=await fetch(`${DB}/ntrp_social/x.json`);const entries=r.ok?Object.entries((await r.json())||{}).reverse():[];const following=me?.following||{},followers=me?.followers||{};$("x-prof-name").textContent=me?.name||"حسابي";$("x-prof-meta").textContent=`${me?.phone||""} • ${me?.role||""}`;$("x-prof-stats").textContent=`${Object.keys(followers).length} متابع • ${Object.keys(following).length} متابَع`;$("x-prof-bio-view").textContent=me?.bio||"";setAva($("x-prof-ava"),me?.xAvatar,me?.name||"X");const list=xTab==="profile"?entries.filter(([,p])=>me&&p.phone===me.phone):entries;$("x-list").innerHTML=list.map(([k,p])=>{const reps=p.replies?Object.values(p.replies):[];const isF=!!following[p.phone];return `<div class="list-item"><div class="list-head"><button class="link-name" onclick="openPeerProfile('${esc(p.phone)}')">@${esc(p.name)}</button>${me&&p.phone!==me.phone?`<button class="sm ${isF?"ghost":""}" onclick="xFollow('${esc(p.phone)}')">${isF?"متابَع":"متابعة"}</button>`:""}</div><div>${esc(p.text)}</div><form class="row" onsubmit="event.preventDefault();xReply('${k}');"><input id="rep-${k}" placeholder="رد..." style="padding:6px 9px;font-size:12px;" /><button type="submit" class="sm">رد</button></form>${reps.length?`<div class="reply-box">${reps.map(x=>`<div class="sub"><b>${esc(x.name)}:</b> ${esc(x.text)}</div>`).join("")}</div>`:""}</div>`;}).join("");}
+    window.xFollow=async target=>{if(!me||!target)return;me.following={...(me.following||{})};if(me.following[target]){delete me.following[target];await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"DELETE"});}else{me.following[target]=true;await fetch(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:"true"});}await patchUser(me.phone,{following:me.following});loadX();};
+    window.xReply=async k=>{const inp=$("rep-"+k);const text=(inp?.value||"").trim();if(!text||!me)return;inp.value="";await fetch(`${DB}/ntrp_social/x/${k}/replies.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,text,ts:Date.now()})});loadX();};
+    $("x-form").onsubmit=async e=>{e.preventDefault();const text=$("x-msg").value.trim();if(!text||!me)return;$("x-msg").value="";await fetch(`${DB}/ntrp_social/x.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text,likes:0,ts:Date.now()})});loadX();};
 
-    async function loadWA() { const p=norm($("wa-peer").value); if(!p||!me)return; const r=await fetch(`${DB}/ntrp_dm/${[me.phone,p].sort().join("_")}.json`).catch(()=>null); const msgs=r&&r.ok?Object.values((await r.json())||{}).sort((a,b)=>a.ts-b.ts):[]; $("wa-chat").innerHTML=msgs.map(m=>`<div class="wa-msg ${m.phone===me.phone?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`).join(""); }
-    $("wa-form").onsubmit = async e => { e.preventDefault(); const p=norm($("wa-peer").value), t=$("wa-inp").value.trim(); if(!p||!t||!me)return; $("wa-inp").value=""; await fetch(`${DB}/ntrp_dm/${[me.phone,p].sort().join("_")}.json`,{method:"POST",body:JSON.stringify({name:me.name,phone:me.phone,text:t,ts:Date.now()})}); loadWA(); };
+    function renderRobbery(){const locked=Date.now()<robUntil,ok=me&&(me.role==="مواطن"||me.role==="إجرامي");$("robbery-list").innerHTML=ROBBERIES.map(r=>`<div class="list-item"><div class="list-head"><b>${r} | بلاغ</b><button class="sm danger" ${(locked||!ok)?"disabled":""} onclick="sendAlert('${r}')">${!ok?"مواطن/مجرم فقط":(locked?"مغلق":"بلاغ")}</button></div></div><div class="rob-gap"></div>`).join("");}
+    window.sendAlert=async place=>{if(!me||!(me.role==="مواطن"||me.role==="إجرامي")||Date.now()<robUntil||!simOn())return;const ts=Date.now();await Promise.all([fetch(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place,by:me.name,phone:me.phone,robStatus:"pending",ts})}),fetch(`${DB}/ntrp_rob_lock.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({until:ts+ROB_MS})})]);robUntil=ts+ROB_MS;renderRobbery();notify("السرقة",`${place} — ${me.name}`,true);};
+    function renderTxHistory(){$("tx-history").innerHTML=(me?.txHistory||[]).slice().reverse().map(t=>`<div class="list-item"><b>${esc(t.to)} — $${Number(t.amt).toLocaleString()}</b></div>`).join("");}
+    $("tx-send").onclick=async()=>{if(!me)return;const to=norm($("tx-to").value),amt=Number($("tx-amt").value||0);if(!to||amt<=0||Number(me.balance||0)<amt)return;const tgt=await getUser(to);if(!tgt)return;me.balance=Number(me.balance)-amt;me.txHistory=me.txHistory||[];me.txHistory.push({to,amt,time:nowTime(),ts:Date.now()});await Promise.all([patchUser(me.phone,{balance:me.balance,txHistory:me.txHistory}),patchUser(to,{balance:Number(tgt.balance||0)+amt})]);renderMe();renderTxHistory();};
+    $("absher-save").onclick=async()=>{if(!me)return;const n=($("absher-name").value||"").trim();if(!n)return;me.name=n;await patchUser(me.phone,{name:n});renderMe();};
+    $("save-settings").onclick=()=>{localStorage.setItem(SIM_KEY,$("set-sim").value);updateSimBadge();localStorage.setItem(SND_KEY,$("set-sound").value);localStorage.setItem(LANG_KEY,$("set-lang").value);const p=($("set-pin").value||"").replace(/\D/g,"");if(p.length===4)localStorage.setItem(PIN_KEY,p);else if(!p)localStorage.removeItem(PIN_KEY);applyLang();notify("Settings","Saved");};
+    $("logout-btn").onclick=()=>{localStorage.removeItem(S_KEY);me=null;renderHome();openApp("auth");};
+    async function loadHaraj(){const r=await fetch(`${DB}/ntrp_haraj.json`);const d=r.ok?Object.values((await r.json())||{}).reverse():[];$("haraj-list").innerHTML=d.map(p=>`<div class="list-item"><b>${esc(p.title)}</b><div class="sub">$${esc(p.price)} • ${esc(p.by)}</div></div>`).join("");}
+    $("haraj-form").onsubmit=async e=>{e.preventDefault();if(!me||!simOn())return;await fetch(`${DB}/ntrp_haraj.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("haraj-title").value.trim(),itemType:$("haraj-type").value.trim(),price:$("haraj-price").value.trim(),by:me.name,phone:me.phone,time:nowTime(),ts:Date.now()})});$("haraj-title").value="";$("haraj-type").value="";$("haraj-price").value="";loadHaraj();};
 
-    async function loadHaraj(){ const r=await fetch(`${DB}/ntrp_haraj.json`).catch(()=>null); const list=r&&r.ok?Object.values((await r.json())||{}).reverse():[]; $("haraj-list").innerHTML=list.map(p=>`<div class="card"><b>${esc(p.title)}</b><div class="sub">$${esc(p.price)} • ${esc(p.by)}</div></div>`).join(""); }
-    $("haraj-form").onsubmit = async e => { e.preventDefault(); if(!me)return; await fetch(`${DB}/ntrp_haraj.json`,{method:"POST",body:JSON.stringify({title:$("haraj-title").value.trim(),price:$("haraj-price").value.trim(),by:me.name,ts:Date.now()})}); $("haraj-title").value=""; $("haraj-price").value=""; loadHaraj(); };
-    function renderBank(){ if(!me)return; $("bank-bal").textContent=`$${Number(me.balance||5000).toLocaleString()}`; $("tx-list").innerHTML=(me.txHistory||[]).slice().reverse().map(t=>`<div class="card"><b>إلى ${fmtPhone(t.to)} — $${t.amt}</b></div>`).join(""); }
-    $("tx-send").onclick = async () => { const to=norm($("tx-to").value), amt=Number($("tx-amt").value||0); if(!me||!to||amt<=0)return; const tgt=await getUser(to); if(!tgt)return; me.balance=Number(me.balance||5000)-amt; me.txHistory=[...(me.txHistory||[]),{to,amt}]; await Promise.all([patchUser(me.phone,{balance:me.balance,txHistory:me.txHistory}),patchUser(to,{balance:Number(tgt.balance||0)+amt})]); renderBank(); notify("المحفظة",`تم تحويل $${amt}`); };
-    function renderRPStore(){ $("rpstore-list").innerHTML=RP_ITEMS.map(it=>`<div class="card between" style="flex-direction:row;"><b>${esc(it.name)} (${it.price===0?"مجاني":"$"+it.price})</b><button class="sm" onclick="buyRP('${it.id}')">استلام</button></div>`).join(""); }
-    window.buyRP = async id => { const it=RP_ITEMS.find(x=>x.id===id); if(!me||!it)return; if(it.car)me.cars={...(me.cars||{}),[id]:it.name}; else me.bag={...(me.bag||{}),[it.name]:Number(me.bag?.[it.name]||0)+1}; await patchUser(me.phone,{cars:me.cars,bag:me.bag}); notify("متجر RP",`تمت إضافة ${it.name}`); };
-    function renderBag(){ $("bag-list").innerHTML=Object.entries(me?.bag||{}).map(([k,v])=>`<div class="card"><b>${esc(k)} ×${v}</b></div>`).join("")||`<div class="sub">فارغة</div>`; }
-    function renderGarage(){ $("garage-list").innerHTML=Object.values(me?.cars||{}).map(c=>`<div class="card"><b>🚗 ${esc(c)}</b></div>`).join("")||`<div class="sub">لا توجد سيارات</div>`; }
-    function renderRob(){ $("rob-list").innerHTML=ROBBERIES.map(r=>`<div class="between"><span>${r}</span><button class="sm danger" onclick="sendRob('${r}')">بلاغ</button></div>`).join(""); }
-    window.sendRob = async place => { if(!me)return; await fetch(`${DB}/ntrp_alerts.json`,{method:"POST",body:JSON.stringify({place,by:me.name,phone:me.phone,ts:Date.now()})}); notify("الحكومة",`بلاغ: ${place}`); };
-    window.sendMil = async () => { if(!me)return; await fetch(`${DB}/ntrp_job_apps.json`,{method:"POST",body:JSON.stringify({name:me.name,exp:$("mil-exp").value,phone:me.phone,ts:Date.now()})}); notify("العسكري","تم إرسال الطلب"); };
-    $("absher-save").onclick = async () => { const n=$("absher-name").value.trim(); if(!n||!me)return; me.name=n; await patchUser(me.phone,{name:n}); notify("أبشر","تم التحديث"); };
-    window.pressDial = k => $("dial-input").value=($("dial-input").value||"")+k;
-    window.backDial = () => $("dial-input").value=($("dial-input").value||"").slice(0,-1);
-    window.startCall = async raw => { const to=norm(raw); if(!to||!me)return; await fetch(`${DB}/ntrp_calls/${encodeURIComponent(to)}.json`,{method:"PUT",body:JSON.stringify({fromName:me.name,fromPhone:me.phone,status:"ringing"})}); notify("الهاتف",`جاري الاتصال بـ ${fmtPhone(to)}`); };
-    window.calcKey = k => { if(k==="C")calcExpr=""; else if(k==="="){try{calcExpr=String(Function("return "+calcExpr)());}catch{calcExpr="0";}}else calcExpr+=k; $("calc-disp").textContent=calcExpr||"0"; };
-    $("logout-btn").onclick = () => { localStorage.removeItem(S_KEY); me=null; openApp("auth"); };
-    document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openApp(b.dataset.open));
+    setInterval(async()=>{
+      if(!me)return;
+      const[u,rl,ar,xr,txr,hr,ttr,callRes]=await Promise.all([getUser(me.phone).catch(()=>null),fetch(`${DB}/ntrp_rob_lock.json`).then(r=>r.ok?r.json():null).catch(()=>null),fetch(`${DB}/ntrp_alerts.json`).then(r=>r.ok?r.json():null).catch(()=>null),fetch(`${DB}/ntrp_social/x.json`).then(r=>r.ok?r.json():null).catch(()=>null),fetch(`${DB}/ntrp_tx_alerts/${encodeURIComponent(me.phone)}.json`).then(r=>r.ok?r.json():null).catch(()=>null),fetch(`${DB}/ntrp_haraj.json`).then(r=>r.ok?r.json():null).catch(()=>null),fetch(`${DB}/ntrp_tiktok.json`).then(r=>r.ok?r.json():null).catch(()=>null),fetch(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`).then(r=>r.ok?r.json():null).catch(()=>null)]);
+      if(u){me={...u,bag:mergeBag(me.bag,u.bag),cars:{...(u.cars||{}),...(me.cars||{})},contactAliases:{...(u.contactAliases||{}),...(me.contactAliases||{})},callHistory:me.callHistory||u.callHistory||[],waDataAlerts:me.waDataAlerts||u.waDataAlerts||[]};renderMe();}
+      if(rl?.until)robUntil=Number(rl.until)||0;
+      if(callRes&&callRes.status==="ringing"&&callRes.id!==seenCallId&&simOn()){seenCallId=callRes.id;incomingCallObj=callRes;$("inc-caller").textContent=`${callRes.fromName} (${callRes.fromPhone})`;$("incoming-call").classList.remove("hidden");playAlertSound("ios");}
+      const latest=d=>d?Object.values(d).sort((a,b)=>a.ts-b.ts).pop():null;
+      const la=latest(ar),lx=latest(xr),lt=latest(txr),lh=latest(hr),ltt=latest(ttr);
+      if(!seededNotifs){seenAlertTs=la?.ts||0;seenTweetTs=lx?.ts||0;seenTxTs=lt?.ts||0;seenHarajTs=lh?.ts||0;seenTTTs=ltt?.ts||0;seededNotifs=true;}
+      else if(simOn()){
+        if(lt&&lt.ts>seenTxTs){seenTxTs=lt.ts;notify("alinma pay",`وصلك تحويل $${lt.amt} من ${lt.fromName}`);}
+        if(la&&la.ts>seenAlertTs){seenAlertTs=la.ts;notify("السرقة",`${la.place} — ${la.by}`,true);}
+        if(lx&&lx.ts>seenTweetTs&&lx.phone!==me.phone){seenTweetTs=lx.ts;notify("X",`${lx.name}: ${lx.text}`);}
+        if(lh&&lh.ts>seenHarajTs&&lh.phone!==me.phone){seenHarajTs=lh.ts;notify("حراج",`${lh.by} • $${lh.price}`);}
+        if(ltt&&ltt.ts>seenTTTs&&ltt.phone!==me.phone){seenTTTs=ltt.ts;notify("TikTok",`${ltt.name}: ${ltt.caption}`);}
+      }
+    },1500);
 
-    setInterval(()=>{ $("status-time").textContent=nowTime(); },1000);
-    (async function init(){ renderMiniCalendar(); renderHome(); const sp=localStorage.getItem(S_KEY); if(sp){const u=await getUser(sp);if(u){me=u;syncFooter();openApp("home");return;}} openApp("auth"); })();
+    (async function init(){saveSmartInbox(getSmartInbox());updateSimBadge();applyWp();applyLang();applyBrightness();renderHome();const sp=localStorage.getItem(S_KEY);if(sp){const u=await getUser(sp);if(u){me={...u,bag:u.bag||{},cars:u.cars||{},contactAliases:u.contactAliases||{}};renderHome();if(getPin())lockPhone();openApp("home");return;}}openApp("auth");})();
   </script>
 </body>
 </html>
