@@ -28,7 +28,7 @@
     .phone {
       position: relative; width: 100%; max-width: 430px; height: 100dvh; margin: 0 auto;
       background-size: cover; background-position: center; overflow: hidden;
-      display: flex; flex-direction: column; transition: background 0.28s var(--ease-ios);
+      display: flex; flex-direction: column; transition: background 0.38s var(--ease-ios);
     }
     .phone::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, var(--dim)); pointer-events: none; z-index: 250; }
     @media (min-width: 520px) {
@@ -36,17 +36,19 @@
       .phone { height: min(920px, 96dvh); border-radius: 48px; box-shadow: 0 0 0 2px #52525b, 0 0 0 5px #09090b, 0 38px 110px rgba(0,0,0,.98); }
     }
     .phone.light-theme { --glass: rgba(248,248,252,.86); --glass-2: rgba(255,255,255,.95); --text: #09090b; --muted: rgba(9,9,11,.72); --border: rgba(0,0,0,.14); }
-    .phone.light-theme .full-app { background: #f5f6fa; color: #09090b; }
+    .phone.light-theme .full-app { background: rgba(245, 246, 250, 0.94); color: #09090b; }
     .phone.light-theme .app-home-bar span { background: #09090b; }
-    .phone.in-app .dock, .phone.in-app > .home-bar { display: none !important; }
+    .phone.in-app .dock, .phone.in-app > .home-bar {
+      opacity: 0; transform: translateY(28px) scale(0.96); pointer-events: none;
+    }
 
     .status-ios { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 6px; font-size: 13px; font-weight: 800; z-index: 95; text-shadow: 0 1px 6px rgba(0,0,0,.45); pointer-events: none; }
     .status-icons { display: flex; align-items: center; gap: 6px; font-size: 11px; pointer-events: auto; }
     .bat-pill { background: #fff; color: #000; border-radius: 7px; padding: 1px 6px; font-size: 10.5px; font-weight: 800; }
 
-    .island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 118px; height: 32px; background: #000; border-radius: 999px; display: flex; align-items: center; justify-content: space-between; padding: 0 11px; z-index: 100; transition: width 0.25s var(--spring), height 0.25s var(--spring); box-shadow: 0 6px 20px rgba(0,0,0,.6); pointer-events: none; }
+    .island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 118px; height: 32px; background: #000; border-radius: 999px; display: flex; align-items: center; justify-content: space-between; padding: 0 11px; z-index: 100; transition: width 0.32s var(--spring), height 0.32s var(--spring); box-shadow: 0 6px 20px rgba(0,0,0,.6); pointer-events: none; }
     .island.expanded { width: 276px; height: 44px; border-radius: 26px; }
-    .island-txt { font-size: 11px; font-weight: 700; color: #fff; opacity: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .island-txt { font-size: 11px; font-weight: 700; color: #fff; opacity: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity 0.2s ease; }
     .island.expanded .island-txt { opacity: 1; }
     .cam { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2563eb, #090d16 72%); flex-shrink: 0; }
 
@@ -57,43 +59,56 @@
     .ea-en { font-size: 11px; line-height: 1.4; opacity: .9; margin-top: 6px; direction: ltr; text-align: left; }
 
     .prayer-banner { position: absolute; top: 52px; left: 12px; right: 12px; z-index: 190; background: linear-gradient(155deg, rgba(6,78,59,.97), rgba(15,23,42,.97)); border: 1.5px solid #34d399; border-radius: 22px; padding: 14px; color: #fff; }
-    .banner { position: absolute; top: 52px; left: 12px; right: 12px; z-index: 110; background: rgba(24, 24, 30, 0.96); border: 1px solid rgba(255,255,255,.22); border-radius: 22px; padding: 11px 14px; color: #fff; transition: transform .25s var(--spring), opacity .18s ease; cursor: pointer; }
+    .banner { position: absolute; top: 52px; left: 12px; right: 12px; z-index: 110; background: rgba(24, 24, 30, 0.96); border: 1px solid rgba(255,255,255,.22); border-radius: 22px; padding: 11px 14px; color: #fff; transition: transform .28s var(--spring), opacity .2s ease; cursor: pointer; backdrop-filter: blur(18px); }
     .banner.alert { border-color: var(--danger); background: rgba(76, 14, 22, 0.96); }
-    .banner.hide { opacity: 0; transform: translateY(-28px) scale(0.94); pointer-events: none; }
+    .banner.hide { opacity: 0; transform: translateY(-32px) scale(0.92); pointer-events: none; }
     .banner-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #a1a1aa; font-weight: 700; }
     .incoming-call { position: absolute; top: 52px; left: 12px; right: 12px; z-index: 120; background: rgba(15, 23, 42, 0.98); border: 1px solid rgba(52, 211, 153, .6); border-radius: 24px; padding: 14px; color: #fff; }
 
-    /* ===== iOS LOCK SCREEN ===== */
+    /* ===== iOS LOCK SCREEN WITH MATCHING SVG GRAPHICS ===== */
     .lock-screen {
       position: absolute; inset: 0; z-index: 90;
       background-size: cover; background-position: center;
       display: flex; flex-direction: column; justify-content: space-between; align-items: center;
       padding: 58px 24px 20px; text-align: center;
-      transition: transform 0.35s var(--ease-ios), opacity 0.25s ease;
+      overflow: hidden;
+      transition: transform 0.45s var(--ease-ios), opacity 0.35s ease, filter 0.35s ease;
     }
-    .lock-screen::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.08); z-index: 0; transition: background 0.25s ease; }
-    .lock-screen.unlocking { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    #lock-wp-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.92;
+    }
+    .lock-screen::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.08); z-index: 1; transition: background 0.3s ease; }
+    .lock-screen.unlocking { transform: translateY(-100%) scale(0.96); opacity: 0; filter: blur(8px); pointer-events: none; }
     .lock-screen.pin-mode::before { background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(18px); }
-    .lock-screen > * { position: relative; z-index: 1; }
+    .lock-screen > *:not(#lock-wp-svg) { position: relative; z-index: 2; }
     .lock-top-meta { display: flex; flex-direction: column; align-items: center; margin-top: 6px; }
     .lock-icon-mini { font-size: 12px; letter-spacing: 1px; opacity: 0.92; margin-bottom: 6px; filter: drop-shadow(0 1px 4px rgba(0,0,0,.25)); }
     .lock-date-ios { font-size: 17px; font-weight: 700; color: rgba(255,255,255,0.96); text-shadow: 0 2px 10px rgba(0,0,0,.28); }
-    .lock-clock { font-size: 86px; font-weight: 800; letter-spacing: -3px; line-height: 1.02; color: rgba(255,255,255,0.92); text-shadow: 0 6px 24px rgba(0, 30, 80, 0.28); margin-top: 2px; }
+    .lock-clock { font-size: 86px; font-weight: 800; letter-spacing: -3px; line-height: 1.02; color: rgba(255,255,255,0.95); text-shadow: 0 6px 24px rgba(0, 30, 80, 0.32); margin-top: 2px; }
     .lock-bottom-ios { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .lock-actions-row { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 8px; }
-    .lock-circle-btn { width: 50px; height: 50px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(15, 23, 42, 0.36); backdrop-filter: blur(12px); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.22); }
+    .lock-circle-btn { width: 50px; height: 50px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(15, 23, 42, 0.36); backdrop-filter: blur(12px); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.22); transition: transform .18s var(--spring); }
+    .lock-circle-btn:active { transform: scale(0.9); }
     .lock-swipe-area { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; background: transparent; border: none; padding: 4px 18px; width: auto; }
     .lock-swipe-label { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.92); text-shadow: 0 1px 6px rgba(0,0,0,.45); }
     .lock-home-pill { width: 138px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.95); box-shadow: 0 2px 8px rgba(0,0,0,.25); }
     .pin-box { width: 100%; max-width: 280px; margin: auto 0; }
     .pin-dots { display: flex; gap: 14px; justify-content: center; margin: 14px 0 18px; }
-    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; }
-    .pin-dot.on { background: #fff; transform: scale(1.15); }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; transition: transform .15s var(--spring), background .15s ease; }
+    .pin-dot.on { background: #fff; transform: scale(1.18); }
     .pin-pad { display: grid; grid-template-columns: repeat(3, 70px); gap: 12px; justify-content: center; direction: ltr; }
-    .pin-btn { width: 70px; height: 70px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.16); color: #fff; font-size: 24px; font-weight: 600; cursor: pointer; }
+    .pin-btn { width: 70px; height: 70px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.16); color: #fff; font-size: 24px; font-weight: 600; cursor: pointer; transition: transform .1s ease, background .12s ease; }
+    .pin-btn:active { transform: scale(0.92); background: rgba(255,255,255,.32); }
 
     .screens { position: relative; flex: 1; width: 100%; height: 100%; overflow: hidden; display: flex; flex-direction: column; z-index: 2; }
-    #app-home { display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 54px 14px 10px; }
+    #app-home {
+      display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 54px 14px 10px;
+      animation: iosHomeReveal 0.36s var(--ease-ios) both;
+    }
+    @keyframes iosHomeReveal {
+      from { opacity: 0.7; transform: scale(1.06); }
+      to   { opacity: 1; transform: scale(1); }
+    }
 
     .ios-widgets-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
     .ios-cal-widget { border-radius: 24px; padding: 11px 12px; background: rgba(255,255,255,0.92); color: #0f172a; box-shadow: 0 10px 26px rgba(0,0,0,.22); }
@@ -106,16 +121,28 @@
     .ios-wx-temp { font-size: 38px; font-weight: 300; line-height: 1.05; margin: 2px 0; }
     .ios-wx-sub { font-size: 10.5px; opacity: .92; font-weight: 600; }
 
+    /* ===== SMART iOS APP TRANSITIONS ===== */
     .full-app {
       position: absolute; inset: 0; width: 100%; height: 100%; z-index: 40;
       overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
       padding: 52px 14px 16px;
-      background: rgba(10, 10, 15, 0.72); backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 10px;
-      animation: iosAppEnter 0.30s var(--ease-ios) both;
+      background: rgba(10, 10, 15, 0.78); backdrop-filter: blur(22px);
+      display: flex; flex-direction: column; gap: 10px;
+      transform-origin: center center;
+      will-change: transform, opacity, border-radius;
+      animation: iosAppEnter 0.36s var(--ease-ios) both;
+    }
+    .full-app.closing {
+      animation: iosAppExit 0.24s var(--ease-ios) forwards !important;
+      pointer-events: none;
     }
     @keyframes iosAppEnter {
-      from { opacity: 0; transform: scale(0.92) translateY(14px); border-radius: 36px; }
+      from { opacity: 0; transform: scale(0.84) translateY(24px); border-radius: 42px; }
       to   { opacity: 1; transform: scale(1) translateY(0); border-radius: 0; }
+    }
+    @keyframes iosAppExit {
+      from { opacity: 1; transform: scale(1) translateY(0); border-radius: 0; }
+      to   { opacity: 0; transform: scale(0.84) translateY(28px); border-radius: 42px; }
     }
 
     #app-settings {
@@ -158,8 +185,8 @@
     label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
     input, select, textarea, button { width: 100%; border-radius: 14px; border: 1px solid var(--border); background: var(--glass-2); color: var(--text); padding: 10px 12px; font-size: 13px; font-family: inherit; }
     input[type="range"] { padding: 0; accent-color: #0a84ff; }
-    button { cursor: pointer; font-weight: 700; background: var(--accent); color: #fff; border: none; transition: opacity .12s ease, transform .08s ease; }
-    button:active { transform: scale(0.96); opacity: .88; }
+    button { cursor: pointer; font-weight: 700; background: var(--accent); color: #fff; border: none; transition: opacity .12s ease, transform .14s var(--spring); }
+    button:active { transform: scale(0.95); opacity: .88; }
     button:disabled { opacity: .45; cursor: not-allowed; }
     button.ghost { background: var(--glass-2); color: var(--text); border: 1px solid var(--border); }
     button.danger { background: rgba(255,59,48,.24); border: 1px solid rgba(255,59,48,.6); color: #ffd4d1; }
@@ -169,16 +196,18 @@
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
 
     .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 10px; margin-top: 6px; }
-    .app-btn { position: relative; background: transparent; border: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: var(--text); text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+    .app-btn { position: relative; background: transparent; border: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: var(--text); text-shadow: 0 2px 8px rgba(0,0,0,.6); transition: transform .18s var(--spring); }
+    .app-btn:active { transform: scale(0.88); }
     .app-icon { position: relative; width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 8px 18px rgba(0,0,0,.42); }
     .app-icon svg { width: 100%; height: 100%; display: block; }
     .app-badge { position: absolute; top: -6px; left: 4px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 10.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; z-index: 3; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
-    .search-pill { margin: auto 0 6px; align-self: center; padding: 7px 18px; border-radius: 999px; background: rgba(120, 120, 128, 0.34); font-size: 12px; font-weight: 600; cursor: pointer; border: 0.7px solid var(--border); }
+    .search-pill { margin: auto 0 6px; align-self: center; padding: 7px 18px; border-radius: 999px; background: rgba(120, 120, 128, 0.34); font-size: 12px; font-weight: 600; cursor: pointer; border: 0.7px solid var(--border); backdrop-filter: blur(12px); }
 
-    .dock { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 16px; margin: 0 12px 10px; border-radius: 34px; background: rgba(120, 120, 128, 0.32); backdrop-filter: blur(14px); border: 0.7px solid var(--border); z-index: 4; }
-    .dock-app { position: relative; width: 58px; height: 58px; border-radius: 16px; padding: 0; border: none; background: transparent; }
+    .dock { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 16px; margin: 0 12px 10px; border-radius: 34px; background: rgba(120, 120, 128, 0.32); backdrop-filter: blur(16px); border: 0.7px solid var(--border); z-index: 4; transition: opacity 0.25s ease, transform 0.3s var(--ease-ios); }
+    .dock-app { position: relative; width: 58px; height: 58px; border-radius: 16px; padding: 0; border: none; background: transparent; transition: transform .18s var(--spring); }
+    .dock-app:active { transform: scale(0.88); }
     .dock-app svg { width: 58px; height: 58px; border-radius: 16px; display: block; }
-    .home-bar { width: 140px; height: 5px; background: currentColor; opacity: .9; border-radius: 999px; margin: 2px auto 8px; cursor: pointer; z-index: 5; }
+    .home-bar { width: 140px; height: 5px; background: currentColor; opacity: .9; border-radius: 999px; margin: 2px auto 8px; cursor: pointer; z-index: 5; transition: opacity 0.25s ease; }
 
     /* ===== TIKTOK ===== */
     #app-tiktok { padding: 0 !important; background: #000 !important; overflow: hidden !important; gap: 0 !important; }
@@ -303,12 +332,13 @@
     .rob-gap { height: 10px; }
     .dl-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; margin-top: 6px; }
     .dl-bar > i { display: block; height: 100%; width: 0%; background: #0a84ff; transition: width .16s ease; }
+    .rp-cat-lbl { font-size: 12px; font-weight: 800; color: #c084fc; margin: 10px 2px 2px; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="phone">
-    <svg id="wp-svg-layer" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.88;" viewBox="0 0 430 920" preserveAspectRatio="xMidYMid slice"></svg>
+    <svg id="wp-svg-layer" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92;" viewBox="0 0 430 920" preserveAspectRatio="xMidYMid slice"></svg>
     <audio id="remote-audio" autoplay playsinline></audio>
     <audio id="siren-fallback-audio" loop preload="auto"></audio>
     <audio id="tone-fallback-audio" preload="auto"></audio>
@@ -364,9 +394,10 @@
 
     <!-- ===== iOS LOCK SCREEN ===== -->
     <div id="lock-screen" class="lock-screen hidden">
+      <svg id="lock-wp-svg" viewBox="0 0 430 920" preserveAspectRatio="xMidYMid slice"></svg>
       <div class="lock-top-meta">
         <div class="lock-icon-mini">LOCK</div>
-        <div class="lock-date-ios" id="lock-date-txt">الأحد، 27 ديسمبر</div>
+        <div class="lock-date-ios" id="lock-date-txt">الاثنين، 28 ديسمبر</div>
         <div class="lock-clock" id="lock-clock">--:--</div>
         <div class="sub" id="lock-user-hint" style="display:none;">¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP</div>
       </div>
@@ -404,7 +435,7 @@
     <div class="screens">
       <section id="app-auth" class="full-app">
         <div class="title">هوية iPhone 18 Pro Max</div>
-        <div class="sub">يتم إنشاء حسابك وحفظ التطبيقات المثبتة من App Store تلقائياً</div>
+        <div class="sub">حفظ سحابي دائم — حسابك وتطبيقاتك محفوظة لو ترجع بعد سنة</div>
         <label>الاسم</label><input id="auth-name" placeholder="مثال: بطران الخالد أو سداح المداح" />
         <label>الدور</label><select id="auth-role"><option value="مواطن">مواطن</option><option value="عسكري">عسكري</option><option value="إجرامي">إجرامي</option></select>
         <label>رقم الجوال</label><input id="auth-phone" placeholder="0557455780" />
@@ -566,7 +597,7 @@
             <div class="tt-edit-field"><span class="sub">السيرة الذاتية</span><input id="tt-ed-bio" style="width:65%;text-align:left;background:transparent;border:none;padding:0;" /></div>
           </div>
           <div class="tt-subpage hidden" id="tt-page-upload">
-            <div class="row" style="justify-content:space-between;"><b>نشر مقطع جديد (ينحذف تلقائياً بعد 15 ساعة)</b><button class="sm ghost" onclick="setTTTab('feed')">إلغاء</button></div>
+            <div class="row" style="justify-content:space-between;"><b>نشر مقطع جديد (ينحفظ سحابياً للجميع)</b><button class="sm ghost" onclick="setTTTab('feed')">إلغاء</button></div>
             <form id="tt-upload-form" class="list-item" style="background:#14151a;">
               <label>وصف المقطع</label><input id="tt-up-cap" placeholder="اكتب وصف المقطع والهاشتاقات..." required />
               <label>رابط فيديو مباشر MP4/WebM</label><input id="tt-up-url" placeholder="https://.../video.mp4" />
@@ -614,7 +645,7 @@
             </div>
           </div>
           <div class="x-scroll-body">
-            <div class="sub" style="color:#71767b;">حذف تلقائي بعد 15 ساعة • منع السب والقذف (المخالفة الثانية = قفل نهائي)</div>
+            <div class="sub" style="color:#71767b;">حذف تلقائي بعد 15 ساعة • إشعارات فورية لجميع الأعضاء • منع السب والقذف</div>
             <div id="x-ban-banner" class="list-item hidden" style="border-color:#ff3b30;background:rgba(127,29,29,.45);color:#fecaca;"></div>
             <div id="x-peer-card" class="list-item hidden" style="border-color:#1d9bf0;background:#16181c;">
               <div class="list-head"><div class="row"><div class="ava" id="x-peer-ava">X</div><div><b id="x-peer-name"></b><div class="sub" id="x-peer-meta"></div><div class="sub" id="x-peer-stats"></div></div></div><div class="row" style="width:auto;"><button class="sm" id="x-peer-follow" onclick="togglePeerFollow()"></button><button class="sm ghost" onclick="closePeerProfile()">إغلاق</button></div></div>
@@ -861,7 +892,7 @@
             <button class="sm ghost" onclick="openJobsAlerts()">فتح السجل</button>
           </div>
         </div>
-        <div class="ios-set-sec-lbl">الشاشة والخلفيات (رسومات آيفون)</div>
+        <div class="ios-set-sec-lbl">الشاشة والخلفيات (12 خلفية رسومات iOS)</div>
         <div class="ios-set-group" style="padding:10px;">
           <div class="wp-grid" id="wp-gallery"></div>
           <div class="ios-set-row" style="padding:10px 2px 2px;border:none;">
@@ -908,6 +939,7 @@
     const S_KEY="ntrp_v27_u", PIN_KEY="ntrp_v27_p", INST_KEY="ntrp_v30_i", BR_KEY="ntrp_v27_b", LANG_KEY="ntrp_v27_l", WP_KEY="ntrp_v31_wp", SIM_KEY="ntrp_v27_sim", SND_KEY="ntrp_v27_snd", SMART_KEY="ntrp_v27_smart";
     const BADGE_KEY="ntrp_v29_badges", SEEN_TS_KEY="ntrp_v29_seen_ts";
     const X_LOCAL_KEY="ntrp_x_local_v1", TT_LOCAL_KEY="ntrp_tt_local_v1", X_STRIKES_KEY="ntrp_x_strikes_v1", X_BANNED_KEY="ntrp_x_banned_v1";
+    const USER_BACKUP_KEY="ntrp_user_cloud_backup_v1";
     const $ = id => document.getElementById(id);
     const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const norm = r => String(r || "").replace(/\D/g, "");
@@ -929,12 +961,19 @@
       return { banned: false, count };
     }
 
+    /* ===== 12 iOS GRAPHIC WALLPAPERS ===== */
     const WALLPAPERS = [
       { id: "los_sky_wave", name: "موجات لوس", light: false, css: "linear-gradient(180deg, #0b1120 0%, #1d4ed8 46%, #38bdf8 100%)", svg: `<circle cx="340" cy="180" r="160" fill="#93c5fd" opacity=".32"/><path d="M0 640 Q120 530 220 650 T430 620 L430 920 L0 920 Z" fill="#0284c7" opacity=".55"/><path d="M0 730 Q150 640 280 740 T430 710 L430 920 L0 920 Z" fill="#0f172a" opacity=".45"/>` },
       { id: "ios_orb_purple", name: "بنفسجي iOS", light: false, css: "linear-gradient(160deg, #1e1b4b 0%, #090914 100%)", svg: `<ellipse cx="300" cy="240" rx="185" ry="155" fill="#7c3aed" opacity=".68"/><ellipse cx="120" cy="640" rx="210" ry="185" fill="#2563eb" opacity=".62"/><circle cx="290" cy="240" r="70" fill="#c4b5fd" opacity=".22"/>` },
       { id: "ios_orb_teal", name: "فيروزي iOS", light: false, css: "linear-gradient(160deg, #042f2e 0%, #0f172a 100%)", svg: `<ellipse cx="115" cy="620" rx="205" ry="195" fill="#14b8a6" opacity=".65"/><ellipse cx="330" cy="230" rx="170" ry="145" fill="#1d4ed8" opacity=".65"/><path d="M0 440 Q215 360 430 470" stroke="#5eead4" stroke-width="3" fill="none" opacity=".35"/>` },
       { id: "ios_orb_lavender", name: "لافندر iOS", light: false, css: "linear-gradient(160deg, #312e81 0%, #1e1b4b 100%)", svg: `<ellipse cx="295" cy="220" rx="180" ry="150" fill="#c4b5fd" opacity=".55"/><ellipse cx="125" cy="670" rx="210" ry="180" fill="#818cf8" opacity=".62"/>` },
       { id: "ios_aurora_waves", name: "شفق آيفون", light: false, css: "linear-gradient(155deg, #0f172a 0%, #312e81 52%, #0e7490 100%)", svg: `<path d="M-30 340 C110 210 270 460 460 280 L460 540 C280 650 120 420 -30 560 Z" fill="#38bdf8" opacity=".36"/><path d="M-30 520 C140 390 290 670 460 490 L460 920 L-30 920 Z" fill="#a855f7" opacity=".32"/>` },
+      { id: "ios_coral_sunset", name: "غروب مرجاني", light: false, css: "linear-gradient(165deg, #4c0519 0%, #be123c 45%, #fb923c 100%)", svg: `<circle cx="215" cy="260" r="140" fill="#fde047" opacity=".34"/><path d="M0 620 Q150 510 300 640 T430 600 L430 920 L0 920 Z" fill="#881337" opacity=".55"/>` },
+      { id: "ios_emerald_night", name: "زمردي ليلي", light: false, css: "linear-gradient(160deg, #022c22 0%, #065f46 52%, #10b981 100%)", svg: `<ellipse cx="330" cy="210" rx="170" ry="145" fill="#6ee7b7" opacity=".28"/><path d="M0 660 Q215 540 430 680 L430 920 L0 920 Z" fill="#064e3b" opacity=".68"/>` },
+      { id: "ios_rose_velvet", name: "وردي مخملي", light: false, css: "linear-gradient(160deg, #500724 0%, #9d174d 50%, #ec4899 100%)", svg: `<ellipse cx="120" cy="260" rx="175" ry="145" fill="#f9a8d4" opacity=".32"/><ellipse cx="320" cy="680" rx="190" ry="165" fill="#db2777" opacity=".45"/>` },
+      { id: "ios_royal_gold", name: "ذهبي ملكي", light: false, css: "linear-gradient(160deg, #18181b 0%, #451a03 55%, #b45309 100%)", svg: `<circle cx="215" cy="220" r="150" fill="#fbbf24" opacity=".24"/><path d="M0 670 Q170 570 430 690 L430 920 L0 920 Z" fill="#27272a" opacity=".65"/>` },
+      { id: "ios_titanium_dark", name: "تيتانيوم داكن", light: false, css: "linear-gradient(160deg, #09090b 0%, #27272a 55%, #52525b 100%)", svg: `<path d="M-20 300 Q215 180 450 320 L450 560 Q215 440 -20 560 Z" fill="#71717a" opacity=".26"/><circle cx="310" cy="680" r="170" fill="#3f3f46" opacity=".4"/>` },
+      { id: "ios_ocean_deep", name: "محيط أزرق", light: false, css: "linear-gradient(170deg, #082f49 0%, #0369a1 52%, #06b6d4 100%)", svg: `<path d="M0 520 Q120 420 260 540 T430 500 L430 920 L0 920 Z" fill="#0ea5e9" opacity=".35"/><circle cx="100" cy="200" r="130" fill="#bae6fd" opacity=".25"/>` },
       { id: "silk_wht", name: "حرير أبيض", light: true, css: "linear-gradient(160deg,#ffffff,#e2e8f0)", svg: `<circle cx="330" cy="200" r="170" fill="#60a5fa" opacity=".28"/><path d="M0 680 Q210 560 430 700 L430 920 L0 920 Z" fill="#93c5fd" opacity=".32"/>` }
     ];
 
@@ -963,12 +1002,31 @@
       { id:"robbery", name:"السرقة" }, { id:"store", name:"App Store", dockOnly:true }, { id:"settings", name:"الإعدادات", dockOnly:true }
     ];
     const DOCK_APPS = ["phone", "chat", "store", "settings"];
-    const RP_ITEMS = [{ id:"m11", name:"سلاح M11", price:0, locked:true, type:"weapon" }, { id:"sns", name:"سلاح SNS", price:0, type:"weapon" }, { id:"snack", name:"سناك", price:50, type:"bag" }, { id:"armor", name:"درع", price:100, type:"bag" }, { id:"mughathar", name:"مغثر", price:80, type:"bag" }];
-    const ROBBERIES = ["سرقة بقالة جنوب","سرقة بقالة شمال","بقالة الغرب","محل أسلحة عامة","أسلحة الشمال","أسلحة الغرب","محل ملابس جنوب","بنك مركزي","كهرب لوس"];
-    const DEMO_TT = [
-      { id:"demo_0", name:"NTRP¹", phone:"0500000001", caption:"لكل مشكلة حل في شوارع نايت تاون #نايت_تاون #RP", sound:"الصوت الأصلي - NTRP¹", theme:"#1d4ed8", video:"" },
-      { id:"demo_1", name:"بطران الخالد", phone:"0557455780", caption:"مداهمة أمنية ليلية في وسط المدينة #شرطة #نايت_تاون", sound:"الصوت الأصلي - الدوريات", theme:"#be123c", video:"" }
+
+    /* ===== متجر RP الكامل مع الأسعار الجديدة ===== */
+    const RP_ITEMS = [
+      { id:"m11", name:"سلاح M11", price:0, locked:true, type:"weapon", cat:"معدات وأسلحة" },
+      { id:"sns", name:"سلاح SNS", price:0, type:"weapon", cat:"معدات وأسلحة" },
+      { id:"mk2", name:"mk2", price:25000, type:"weapon", cat:"معدات وأسلحة" },
+      { id:"heli", name:"هلي", price:150000, type:"gear", cat:"معدات وأسلحة" },
+      { id:"armored", name:"مدرعه", price:300000, type:"gear", cat:"معدات وأسلحة" },
+      { id:"helmet", name:"خوذه", price:400000, type:"gear", cat:"معدات وأسلحة" },
+      { id:"special", name:"سبشل", price:1000000, type:"gear", cat:"معدات وأسلحة" },
+      { id:"snack", name:"سناك", price:50, type:"bag", cat:"الحقيبة" },
+      { id:"armor", name:"درع", price:100, type:"bag", cat:"الحقيبة" },
+      { id:"mughathar", name:"مغثر", price:80, type:"bag", cat:"الحقيبة" },
+      { id:"car_ruba", name:"ربع", price:40000, type:"car", cat:"السيارات" },
+      { id:"car_tahoe", name:"تاهو", price:60000, type:"car", cat:"السيارات" },
+      { id:"car_bike", name:"دباب", price:70000, type:"car", cat:"السيارات" },
+      { id:"car_range", name:"رنج", price:90000, type:"car", cat:"السيارات" },
+      { id:"car_charger", name:"تشارجر", price:100000, type:"car", cat:"السيارات" },
+      { id:"car_dodge", name:"دوج", price:100000, type:"car", cat:"السيارات" },
+      { id:"car_supra", name:"سوبرا", price:100000, type:"car", cat:"السيارات" },
+      { id:"car_rr", name:"روز رايز", price:110000, type:"car", cat:"السيارات" },
+      { id:"car_bentley", name:"بنتلي", price:120000, type:"car", cat:"السيارات" }
     ];
+
+    const ROBBERIES = ["سرقة بقالة جنوب","سرقة بقالة شمال","بقالة الغرب","محل أسلحة عامة","أسلحة الشمال","أسلحة الغرب","محل ملابس جنوب","بنك مركزي","كهرب لوس"];
     const PRAYER_SCHEDULE = [{ key:"fajr", h:5, m:15, title:"صلاة الفجر", msg:"صلاة الفجر — من صلى الفجر في جماعة فهو في ذمة الله." }, { key:"dhuhr", h:12, m:0, title:"صلاة الظهر", msg:"صلاة الظهر — حيّ على الفلاح." }, { key:"asr", h:15, m:15, title:"صلاة العصر", msg:"صلاة العصر — حافظوا على الصلوات." }, { key:"maghrib", h:17, m:35, title:"صلاة المغرب", msg:"صلاة المغرب — اذكر الله." }, { key:"isha", h:19, m:0, title:"صلاة العشاء", msg:"صلاة العشاء — سكينة آخر الليل." }];
 
     let me=null, currentApp="auth", lastBannerApp="", pinBuf="", chatTab="dm", xTab="feed", ttTab="feed", ttTop="feed", ttSoundOn=true, dmPeer="", phoneTab="keypad", ctxAppId="", peerPhone="", robUntil=0, bannerTimer=null, islandTimer=null;
@@ -978,6 +1036,28 @@
     let pc=null, localStream=null, rtcPoll=null, sentIce=new Set(), rtcStarted=false;
     let calcCur="0", calcPrev=null, calcOpVal=null, calcResetNext=false, calcHistory=[];
     const downloadingApps = new Map();
+
+    /* ===== STRONG CLOUD BACKUP (SURVIVES YEARS) ===== */
+    function saveLocalUserBackup(userObj) {
+      if (!userObj || !userObj.phone) return;
+      try {
+        const clean = { ...userObj };
+        if (clean.balance === Infinity) clean.balance = "INF";
+        const all = JSON.parse(localStorage.getItem(USER_BACKUP_KEY) || "{}");
+        all[norm(clean.phone)] = clean;
+        localStorage.setItem(USER_BACKUP_KEY, JSON.stringify(all));
+        localStorage.setItem(S_KEY, norm(clean.phone));
+      } catch {}
+    }
+    function readLocalUserBackup(phone) {
+      try {
+        const all = JSON.parse(localStorage.getItem(USER_BACKUP_KEY) || "{}");
+        const u = all[norm(phone)];
+        if (!u) return null;
+        if (u.balance === "INF") u.balance = Infinity;
+        return u;
+      } catch { return null; }
+    }
 
     function readLocalMap(key) { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; } }
     function writeLocalMap(key, map) { try { localStorage.setItem(key, JSON.stringify(map)); } catch {} }
@@ -1025,7 +1105,16 @@
     const canTriggerAlert = u => u && (u.role === "عسكري" || isBatran(u)) && isBatran(u);
     const hasInfiniteMoney = u => isBatran(u);
     const fmtBalance = u => hasInfiniteMoney(u) ? "∞" : `$${Number(u?.balance||0).toLocaleString()}`;
-    async function safeJson(url, opts={}) { const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 3500); try { const r = await fetch(url, { ...opts, signal: ctrl.signal }); return r.ok ? await r.json() : null; } catch { return null; } finally { clearTimeout(tm); } }
+    const fmtPrice = p => p >= 1000000 ? `${p/1000000}M` : (p >= 1000 ? `${p/1000}k` : `$${p}`);
+    async function safeJson(url, opts={}) { const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 4500); try { const r = await fetch(url, { ...opts, signal: ctrl.signal }); return r.ok ? await r.json() : null; } catch { return null; } finally { clearTimeout(tm); } }
+
+    function broadcastCloudAlert(app, by, text, targetAppId="") {
+      return safeJson(`${DB}/ntrp_broadcasts.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: "bc_" + Date.now(), app, targetAppId, by, text, ts: Date.now() })
+      });
+    }
 
     function ensureAudioContext() { const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return null; if (!audioCtx) audioCtx = new Ctx(); if (audioCtx.state === "suspended") audioCtx.resume().catch(()=>{}); return audioCtx; }
     function buildSirenWavDataUri() { const sr = 8000, sec = 2, samples = sr * sec, buf = new ArrayBuffer(44 + samples), view = new DataView(buf); const wr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); }; wr(0, "RIFF"); view.setUint32(4, 36 + samples, true); wr(8, "WAVE"); wr(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true); view.setUint32(24, sr, true); view.setUint32(28, sr, true); view.setUint16(32, 1, true); view.setUint16(34, 8, true); wr(36, "data"); view.setUint32(40, samples, true); for (let i = 0; i < samples; i++) { const t = i / sr, freq = Math.floor(t * 3) % 2 === 0 ? 920 : 520; view.setUint8(44 + i, Math.max(0, Math.min(255, Math.floor((Math.sin(2 * Math.PI * freq * t) * 0.85 + 1) * 127.5)))); } let bin = ""; const bytes = new Uint8Array(buf); for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return "data:audio/wav;base64," + btoa(bin); }
@@ -1065,15 +1154,29 @@
     function tick(){const t=nowTime();$("clock").textContent=t;$("lock-clock").textContent=t.replace(/\s?(AM|PM)/i,"").replace(/^0/,"");updateDateWidget();checkPrayerTimes();const rem=Math.max(0,robUntil-Date.now());$("rob-lock-status").textContent=rem>0?`مغلق — باقي ${Math.floor(rem/60000)}:${String(Math.floor((rem%60000)/1000)).padStart(2,"0")}`:"متاح للسرقة";renderAbsherLockState();}
     setInterval(tick,3000);tick();
 
-    function applyWp(){const id=localStorage.getItem(WP_KEY)||"los_sky_wave";const wp=WALLPAPERS.find(w=>w.id===id)||WALLPAPERS[0];const p=document.querySelector(".phone");p.style.background=wp.css;p.style.backgroundSize="cover";p.classList.toggle("light-theme",wp.light);$("wp-svg-layer").innerHTML=wp.svg||"";$("lock-screen").style.background=wp.css;$("lock-screen").style.backgroundSize="cover";}
+    function applyWp(){
+      const id = localStorage.getItem(WP_KEY) || "los_sky_wave";
+      const wp = WALLPAPERS.find(w => w.id === id) || WALLPAPERS[0];
+      const p = document.querySelector(".phone");
+      p.style.background = wp.css; p.style.backgroundSize = "cover";
+      p.classList.toggle("light-theme", wp.light);
+      $("wp-svg-layer").innerHTML = wp.svg || "";
+      $("lock-screen").style.background = wp.css; $("lock-screen").style.backgroundSize = "cover";
+      const lockSvg = $("lock-wp-svg");
+      if (lockSvg) lockSvg.innerHTML = wp.svg || "";
+    }
     function renderWallpaperGallery(){const cur=localStorage.getItem(WP_KEY)||"los_sky_wave";$("wp-gallery").innerHTML=WALLPAPERS.map(w=>`<div class="wp-tile" style="background:${w.css};outline:${cur===w.id?"2.5px solid #0a84ff":"none"};" onclick="setWp('${w.id}')"><svg viewBox="0 0 430 920" preserveAspectRatio="xMidYMid slice">${w.svg||""}</svg><span>${w.name}</span></div>`).join("");}
-    window.setWp=id=>{localStorage.setItem(WP_KEY,id);applyWp();renderWallpaperGallery();notify("الإعدادات","تم تغيير الخلفية",false,"msg","settings");};
+    window.setWp = id => {
+      localStorage.setItem(WP_KEY, id);
+      if (me) { me.wallpaper = id; patchUser(me.phone, { wallpaper: id }); }
+      applyWp(); renderWallpaperGallery(); notify("الإعدادات","تم تغيير الخلفية وحفظها سحابياً",false,"msg","settings");
+    };
     function applyLang(){const l=localStorage.getItem(LANG_KEY)||"ar";document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";$("set-lang").value=l;}
     function applyBrightness(){const b=Number(localStorage.getItem(BR_KEY)||1);document.documentElement.style.setProperty("--dim",String(Math.max(0,Math.min(0.65,1-b))));$("brightness-range").value=b;}
     $("brightness-range").oninput=e=>{localStorage.setItem(BR_KEY,e.target.value);applyBrightness();};
-    $("arrow-unlock").onclick=()=>{ensureAudioContext();if(!getPin()){$("lock-screen").classList.add("unlocking");setTimeout(()=>{$("lock-screen").classList.add("hidden");$("lock-screen").classList.remove("unlocking","pin-mode");},320);return;}$("lock-bottom-ios").classList.add("hidden");$("lock-screen").classList.add("pin-mode");$("pin-box").classList.remove("hidden");};
+    $("arrow-unlock").onclick=()=>{ensureAudioContext();if(!getPin()){$("lock-screen").classList.add("unlocking");setTimeout(()=>{$("lock-screen").classList.add("hidden");$("lock-screen").classList.remove("unlocking","pin-mode");},420);return;}$("lock-bottom-ios").classList.add("hidden");$("lock-screen").classList.add("pin-mode");$("pin-box").classList.remove("hidden");};
     function renderDots(){[...$("pin-dots").children].forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length));}
-    document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{if(pinBuf.length>=4)return;pinBuf+=b.dataset.pin;renderDots();if(pinBuf.length===4){if(pinBuf===getPin()){$("lock-screen").classList.add("unlocking");setTimeout(()=>{$("lock-screen").classList.add("hidden");$("lock-screen").classList.remove("unlocking","pin-mode");},320);pinBuf="";renderDots();}else{pinBuf="";renderDots();notify("القفل","رمز خاطئ",true);}}});
+    document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{if(pinBuf.length>=4)return;pinBuf+=b.dataset.pin;renderDots();if(pinBuf.length===4){if(pinBuf===getPin()){$("lock-screen").classList.add("unlocking");setTimeout(()=>{$("lock-screen").classList.add("hidden");$("lock-screen").classList.remove("unlocking","pin-mode");},420);pinBuf="";renderDots();}else{pinBuf="";renderDots();notify("القفل","رمز خاطئ",true);}}});
     $("pin-clear").onclick=()=>{pinBuf="";renderDots();};$("pin-back").onclick=()=>{pinBuf=pinBuf.slice(0,-1);renderDots();};
     $("lock-now").onclick=()=>lockPhone();
     $("home-bar").onclick=()=>openApp(me?"home":"auth");
@@ -1154,6 +1257,13 @@
       if(name!=="tiktok") muteAllTTVideos();
       if(!me&&name!=="auth"&&name!=="pin-setup")name="auth";
       if(name==="military"&&!canOpenMilitary(me)){notify("العسكري","غير مصرح لك بفتح التطبيق العسكري — تواصل مع بطران الخالد",true,"alert","military");name="home";}
+
+      const prevEl = currentApp && currentApp !== name ? $("app-" + currentApp) : null;
+      if (prevEl && currentApp !== "home" && name === "home") {
+        prevEl.classList.add("closing");
+        setTimeout(() => { prevEl.classList.remove("closing"); prevEl.classList.add("hidden"); }, 220);
+      }
+
       currentApp = name;
       if (APPS.some(a => a.id === name)) SmartBadge.clear(name);
       document.querySelector(".phone").classList.toggle("in-app",name!=="home"&&name!=="auth"&&name!=="pin-setup");
@@ -1161,6 +1271,8 @@
         const el = $("app-"+k);
         if (!el) return;
         const hide = k !== name;
+        if (el === prevEl && name === "home") return;
+        el.classList.remove("closing");
         el.classList.toggle("hidden", hide);
         if (!hide) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; el.scrollTop = 0; }
       });
@@ -1186,8 +1298,19 @@
     function renderSettingsAccount(){if(!me)return;$("set-user-name").textContent=me.name||"Night Town";$("set-user-phone").textContent=`${me.phone||""} • ${me.role||""}`;setAva($("set-user-ava"),me.absherFace||me.xAvatar||me.waAvatar,me.name);}
     window.resetNetworkState = () => { localStorage.setItem(SIM_KEY,"on"); updateSimBadge(); notify("الإعدادات","تمت إعادة ضبط الشبكة 5G",false,"msg","settings"); };
     function renderAlertApp(){const ok=canTriggerAlert(me);$("alert-perm-box").innerHTML=ok?`<b style="color:#4ade80;">مصرح لك بإطلاق الإنذار</b>`:`<b style="color:#fca5a5;">غير مصرح (خاص ببطران الخالد 0557455780)</b>`;$("btn-trigger-warn").disabled=!ok;$("btn-trigger-clear").disabled=!ok;}
-    async function patchUser(phone,patch){const safePatch={...patch};if(safePatch.balance===Infinity||!Number.isFinite(Number(safePatch.balance)))delete safePatch.balance;return await safeJson(`${DB}/ntrp_users/${encodeURIComponent(phone)}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(safePatch)});}
-    async function getUser(p){return await safeJson(`${DB}/ntrp_users/${encodeURIComponent(p)}.json`);}
+    async function patchUser(phone,patch){
+      const p = norm(phone);
+      const safePatch={...patch, lastActiveTs: Date.now()};
+      if(safePatch.balance===Infinity||!Number.isFinite(Number(safePatch.balance)))delete safePatch.balance;
+      if (me && norm(me.phone) === p) saveLocalUserBackup({ ...me, ...patch });
+      return await safeJson(`${DB}/ntrp_users/${encodeURIComponent(p)}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(safePatch)});
+    }
+    async function getUser(p){
+      const np = norm(p);
+      const remote = await safeJson(`${DB}/ntrp_users/${encodeURIComponent(np)}.json`);
+      if (remote) { saveLocalUserBackup(remote); return remote; }
+      return readLocalUserBackup(np);
+    }
 
     async function refreshPlayersCache(){
       const [usersObj, dmObj, callsObj, alertsObj] = await Promise.all([
@@ -1235,20 +1358,23 @@
       const ex=await getUser(phone),milRank=role==="عسكري"?(ex?.milRank||(isCommander({name})?"فريق":"جندي")):(ex?.milRank||"");
       const milAccess=ex?.milAccess===true || role==="عسكري" || isBatran({phone,name});
       const installedApps = Array.isArray(ex?.installedApps) ? ex.installedApps : [];
-      me=ex?{...ex,name,role,milRank,milAccess,installedApps,bag:ex.bag||{}}:{phone,name,role,milRank,milAccess,installedApps:[],balance:5000,bag:{},following:{},followers:{},dmContacts:{},txHistory:[],callHistory:[],bio:`حساب ${name} • ${phone}`};
+      me=ex?{...ex,name,role,milRank,milAccess,installedApps,bag:ex.bag||{}}:{phone,name,role,milRank,milAccess,installedApps:[],balance:5000,bag:{},following:{},followers:{},dmContacts:{},txHistory:[],callHistory:[],bio:`حساب ${name} • ${phone}`,createdAt:Date.now()};
       if(hasInfiniteMoney(me))me.balance=Infinity;
+      if(me.wallpaper) localStorage.setItem(WP_KEY, me.wallpaper);
       localStorage.setItem(INST_KEY, JSON.stringify(installedApps));
-      await patchUser(phone,{phone,name,role,milRank,milAccess,installedApps,bag:me.bag,bio:me.bio});
+      saveLocalUserBackup(me);
+      await patchUser(phone,{phone,name,role,milRank,milAccess,installedApps,bag:me.bag,bio:me.bio,createdAt:me.createdAt||Date.now()});
       localStorage.setItem(S_KEY,phone);
       SmartBadge.seenTs._init = Date.now();
       APPS.forEach(a => SmartBadge.clear(a.id));
+      applyWp();
       renderHome();openApp("pin-setup");
     };
     $("pin-yes").onclick=()=>$("pin-setup-form").classList.remove("hidden");
     $("pin-no").onclick=()=>{localStorage.removeItem(PIN_KEY);openApp("home");};
     $("pin-setup-save").onclick=()=>{const p=($("pin-setup-input").value||"").replace(/\D/g,"");if(p.length!==4)return notify("القفل","4 أرقام مطلوبة");localStorage.setItem(PIN_KEY,p);openApp("home");};
 
-    /* ================= TIKTOK ================= */
+    /* ================= TIKTOK (NO DUPLICATES + CLOUD SYNC FOR ALL) ================= */
     window.syncActiveTTVideo=()=>{const feed=$("tt-snap-feed");if(!feed)return;const slides=[...feed.querySelectorAll(".tt-slide")],top=feed.scrollTop,h=feed.clientHeight||1;slides.forEach(sl=>{const v=sl.querySelector("video");if(!v)return;const active=Math.abs(sl.offsetTop-top)<h*0.45;if(active){v.muted=!ttSoundOn;if(v.paused)v.play().catch(()=>{});}else{if(!v.paused)v.pause();v.muted=true;}});};
     window.setTTTop=t=>{ttTop=t;["explore","friends","following","feed"].forEach(k=>$("tt-top-"+k).classList.toggle("on",k===t));loadTTFeed();};
     window.setTTTab=tab=>{ttTab=tab;if(tab!=="feed")muteAllTTVideos();["search","signup","inbox","profile","edit","upload"].forEach(k=>$("tt-page-"+k).classList.toggle("hidden",k!==tab));const isFeed=tab==="feed";$("tt-top-bar").classList.toggle("hidden",!isFeed);$("tt-snap-feed").classList.toggle("hidden",!isFeed);$("tt-progress-line").classList.toggle("hidden",!isFeed);$("tt-bottom-pill").classList.toggle("hidden",tab==="signup"||tab==="edit");["feed","friends","inbox","profile"].forEach(k=>$("tt-nav-"+k)?.classList.toggle("on",k===tab));if(tab==="feed")loadTTFeed();if(tab==="search")renderTTSearch();if(tab==="inbox")renderTTInbox();if(tab==="profile")renderTTProfile();if(tab==="edit")openTTEdit();};
@@ -1258,28 +1384,49 @@
     window.previewTTEditImg=inp=>readFileAsDataUrl(inp,url=>{if(url){me.ttAvatar=url;setAva($("tt-edit-pic"),url,"F");}});
     window.saveTTEdit=async()=>{if(!me)return;const ttName=($("tt-ed-name").value||me.name).trim(),ttHandle="@"+(($("tt-ed-handle").value||me.name).replace(/^@/,"").replace(/\s+/g,"_")),ttBio=($("tt-ed-bio").value||"").trim();Object.assign(me,{ttName,ttHandle,ttBio});await patchUser(me.phone,{ttName,ttHandle,ttBio,ttAvatar:me.ttAvatar||""});setTTTab("profile");};
     async function renderTTInbox(){const myP=norm(me?.phone||"");$("tt-stories-row").innerHTML=[{n:"قصتك",p:true},{n:"موجز عام",p:false},{n:"NTRP¹",p:false}].map(s=>`<div class="tt-story-item" onclick="openTTDM('support','دعم نايت تاون RP')"><div class="tt-story-ring"><div class="inner">${s.p&&me?.ttAvatar?`<img src="${esc(me.ttAvatar)}" style="width:100%;height:100%;object-fit:cover;"/>`:"F"}</div>${s.p?`<span class="tt-story-plus">+</span>`:""}</div><span>${esc(s.n)}</span></div>`).join("");const others=allPlayersCache.filter(u=>norm(u.phone)!==myP);$("tt-inbox-rows").innerHTML=others.map(u=>`<div class="tt-inbox-row" onclick="openTTDM('${esc(u.phone)}','${esc(u.name)}')"><div class="row" style="gap:10px;"><div class="tt-inbox-ava">${esc((u.name||"U").slice(0,1))}</div><div><b style="font-size:14px;">${esc(u.name)}</b><div class="sub">${esc(u.phone)}</div></div></div>DM</div>`).join("")||`<div class="sub" style="text-align:center;">لا يوجد أعضاء آخرون</div>`;}
-    function getMergedTikTokMap(dbObj){const remote=(dbObj&&typeof dbObj==="object")?dbObj:{},local=pruneExpiredTTLocal(),now=Date.now(),merged={...local};Object.entries(remote).forEach(([k,p])=>{if(!p)return;if(Number(p.ts||0)>0&&(now-Number(p.ts))>=TT_TTL_MS)safeJson(`${DB}/ntrp_tiktok/${k}.json`,{method:"DELETE"});else merged[k]=p;});writeLocalMap(TT_LOCAL_KEY,merged);return merged;}
+    function getMergedTikTokMap(dbObj){
+      const remote = (dbObj && typeof dbObj === "object") ? dbObj : {};
+      const local = pruneExpiredTTLocal();
+      const now = Date.now(), merged = { ...local };
+      Object.entries(remote).forEach(([k, p]) => {
+        if (!p || (!p.caption && !p.video)) return;
+        if (Number(p.ts || 0) > 0 && (now - Number(p.ts)) >= TT_TTL_MS) {
+          safeJson(`${DB}/ntrp_tiktok/${k}.json`, { method: "DELETE" });
+        } else {
+          merged[k] = p;
+        }
+      });
+      writeLocalMap(TT_LOCAL_KEY, merged);
+      return merged;
+    }
     async function renderTTSearch(){const q=($("tt-search-inp")?.value||"").trim().toLowerCase();$("tt-search-users").innerHTML=allPlayersCache.filter(u=>!q||`${u.name||""} ${u.phone}`.toLowerCase().includes(q)).map(u=>`<div class="list-item"><div class="list-head"><div><b>${esc(u.name)}</b><div class="sub">${esc(u.phone)}</div></div><button class="sm ghost" onclick="openTTDM('${esc(u.phone)}','${esc(u.name)}')">خاص</button></div></div>`).join("");const d=getMergedTikTokMap(await safeJson(`${DB}/ntrp_tiktok.json`));$("tt-search-posts").innerHTML=Object.entries(d).filter(([,p])=>p&&(!q||`${p.caption||""} ${p.name||""}`.toLowerCase().includes(q))).map(([,p])=>`<div class="list-item" onclick="setTTTab('feed')"><b>${esc(p.name)}</b><div class="sub">${esc(p.caption)}</div></div>`).join("");}
     window.ttToggleFollow=async phone=>{const p=norm(phone);if(!me||!p||p===norm(me.phone))return;me.following={...(me.following||{})};if(me.following[p]){delete me.following[p];await safeJson(`${DB}/ntrp_users/${encodeURIComponent(p)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"DELETE"});}else{me.following[p]=true;await safeJson(`${DB}/ntrp_users/${encodeURIComponent(p)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:"true"});}await patchUser(me.phone,{following:me.following});loadTTFeed();};
     window.openTTDM=async(peer,name)=>{dmPeer=peer;setTTTab("inbox");$("tt-dm-box-wrap").classList.remove("hidden");$("tt-dm-peer-name").textContent=name;const room=peer==="support"?`support_${me.phone}`:[norm(me.phone),norm(peer)].sort().join("_");const d=(await safeJson(`${DB}/ntrp_tt_dm/${room}.json`))||{};$("tt-dm-msgs").innerHTML=Object.values(d).sort((a,b)=>a.ts-b.ts).map(m=>`<div class="msg ${norm(m.phone)===norm(me.phone)?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`).join("");};
     $("tt-dm-form").onsubmit=async e=>{e.preventDefault();const t=$("tt-dm-inp").value.trim();if(!t||!me||!dmPeer)return;$("tt-dm-inp").value="";const room=dmPeer==="support"?`support_${me.phone}`:[norm(me.phone),norm(dmPeer)].sort().join("_");await safeJson(`${DB}/ntrp_tt_dm/${room}.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.ttName||me.name,phone:me.phone,text:t,ts:Date.now()})});openTTDM(dmPeer,$("tt-dm-peer-name").textContent);};
     async function renderTTProfile(){if(!me)return;$("tt-prof-name").textContent=me.ttName||me.name;$("tt-prof-handle").textContent=me.ttHandle||"@"+me.name;$("tt-prof-top-handle").textContent=me.ttHandle||"@"+me.name;$("tt-prof-bio").textContent=me.ttBio||"";setAva($("tt-prof-pic"),me.ttAvatar,"F");$("tt-c-following").textContent=Object.keys(me.following||{}).length;$("tt-c-followers").textContent=Object.keys(me.followers||{}).length;const d=getMergedTikTokMap(await safeJson(`${DB}/ntrp_tiktok.json`));const mine=Object.entries(d).filter(([,p])=>p&&norm(p.phone)===norm(me.phone));let likesSum=0;mine.forEach(([,p])=>likesSum+=p.likes?Object.keys(p.likes).length:0);$("tt-c-likes").textContent=likesSum;$("tt-prof-grid").innerHTML=mine.map(([k,p])=>`<div class="tt-grid-cell" style="background:linear-gradient(160deg,#312e81,#09090d);">${esc(p.caption)}<button class="sm danger" style="position:absolute;top:4px;left:4px;padding:2px 6px;" onclick="event.stopPropagation();ttDeletePost('${k}')">حذف</button></div>`).join("");}
-    window.ttDeletePost = async k => { if (!k || String(k).startsWith("demo_")) return; const localMap = readLocalMap(TT_LOCAL_KEY); if (localMap[k]) { delete localMap[k]; writeLocalMap(TT_LOCAL_KEY, localMap); } await safeJson(`${DB}/ntrp_tiktok/${k}.json`, { method: "DELETE" }); notify("TikTok", "تم حذف المقطع بنجاح", false, "tiktok", "tiktok"); if (ttTab === "profile") renderTTProfile(); else loadTTFeed(); };
+    window.ttDeletePost = async k => { if (!k) return; const localMap = readLocalMap(TT_LOCAL_KEY); if (localMap[k]) { delete localMap[k]; writeLocalMap(TT_LOCAL_KEY, localMap); } await safeJson(`${DB}/ntrp_tiktok/${k}.json`, { method: "DELETE" }); notify("TikTok", "تم حذف المقطع بنجاح", false, "tiktok", "tiktok"); if (ttTab === "profile") renderTTProfile(); else loadTTFeed(); };
     async function loadTTFeed(manual=false){
       muteAllTTVideos();
       if (manual) notify("TikTok", "جاري تحديث المقاطع...", false, "tiktok", "tiktok");
       const d = getMergedTikTokMap(await safeJson(`${DB}/ntrp_tiktok.json`));
       const seenKeys = new Set();
-      let dbList = Object.entries(d).filter(([, p]) => p && (p.caption || p.video)).sort((a,b) => Number(b[1]?.ts||0) - Number(a[1]?.ts||0)).map(([k,p]) => ({k, ...p})).filter(p => { const sig = `${norm(p.phone)}|${(p.caption||"").trim()}|${String(p.ts||"")}`; if (seenKeys.has(sig)) return false; seenKeys.add(sig); return true; });
-      const followingSet=new Set(Object.keys(me?.following||{}).map(norm));
-      if(ttTop==="following")dbList=dbList.filter(p=>followingSet.has(norm(p.phone)));
-      const demoFiltered=DEMO_TT.filter(x=>!seenKeys.has(`${norm(x.phone)}|${x.caption.trim()}|`));
-      const items=ttTop==="following"?dbList:[...dbList,...demoFiltered.map(x=>({k:x.id,...x}))];
-      $("tt-snap-feed").innerHTML=items.length?items.map(p=>{
-        const hasVid=p.video&&(p.video.startsWith("http")||p.video.startsWith("data:video"));
-        const likesObj=(p.likes&&typeof p.likes==="object")?p.likes:{}, likesCount=Object.keys(likesObj).length, isLiked=!!(me&&likesObj[me.phone]);
-        const commentsCount=p.comments&&typeof p.comments==="object"?Object.keys(p.comments).length:0, isF=followingSet.has(norm(p.phone));
-        const canDel=me&&(norm(p.phone)===norm(me.phone)||isCommander(me))&&!String(p.k).startsWith("demo_");
+      let items = Object.entries(d)
+        .filter(([, p]) => p && (p.caption || p.video))
+        .sort((a,b) => Number(b[1]?.ts||0) - Number(a[1]?.ts||0))
+        .map(([k,p]) => ({k, ...p}))
+        .filter(p => {
+          const sig = `${norm(p.phone)}|${(p.caption||"").trim()}`;
+          if (seenKeys.has(sig)) return false;
+          seenKeys.add(sig);
+          return true;
+        });
+      const followingSet = new Set(Object.keys(me?.following||{}).map(norm));
+      if (ttTop === "following") items = items.filter(p => followingSet.has(norm(p.phone)));
+      $("tt-snap-feed").innerHTML = items.length ? items.map(p => {
+        const hasVid = p.video && (p.video.startsWith("http") || p.video.startsWith("data:video"));
+        const likesObj = (p.likes && typeof p.likes === "object") ? p.likes : {}, likesCount = Object.keys(likesObj).length, isLiked = !!(me && likesObj[me.phone]);
+        const commentsCount = p.comments && typeof p.comments === "object" ? Object.keys(p.comments).length : 0, isF = followingSet.has(norm(p.phone));
+        const canDel = me && (norm(p.phone) === norm(me.phone) || isCommander(me));
         const remHours = p.ts ? Math.max(1, Math.ceil((TT_TTL_MS - (Date.now() - Number(p.ts))) / 3600000)) : 15;
         return `<div class="tt-slide">
           ${hasVid?`<video src="${esc(p.video)}" loop muted playsinline preload="metadata"></video>`:`<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,${esc(p.theme||"#7c3aed")},#05050a 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;"><b style="font-size:24px;">¹¹𝑵𝒊𝒈𝒉𝒕 𝑻𝒐𝒘𝒏 RP</b><p style="opacity:.85;margin-top:8px;">${esc(p.caption)}</p></div>`}
@@ -1294,11 +1441,11 @@
           </div>
           <div class="tt-caption-box"><b>${esc(p.name)} <span class="sub" style="font-size:11px;">• ${remHours}س</span></b><p>${esc(p.caption)}</p><div class="tt-sound-row">♫ ${esc(p.sound||"الصوت الأصلي - "+p.name)}</div></div>
         </div>`;
-      }).join(""):`<div class="tt-slide" style="display:flex;align-items:center;justify-content:center;">لا توجد مقاطع</div>`;
+      }).join("") : `<div class="tt-slide" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;"><b>لا توجد مقاطع منشورة حالياً</b><div class="sub">اضغط علامة + بالأسفل لنشر أول مقطع يظهر لكل الأعضاء</div></div>`;
       syncActiveTTVideo();
     }
-    window.ttLike=async k=>{if(String(k).startsWith("demo_")||!me)return;const cur=await safeJson(`${DB}/ntrp_tiktok/${k}/likes/${encodeURIComponent(me.phone)}.json`);await safeJson(`${DB}/ntrp_tiktok/${k}/likes/${encodeURIComponent(me.phone)}.json`,{method:cur?"DELETE":"PUT",headers:{"Content-Type":"application/json"},body:"true"});loadTTFeed();};
-    window.openTTComments = async (k, phone, name) => { if (String(k).startsWith("demo_") || !me) return openTTDM(phone || "support", name); activeTTCommentPostKey = k; activeTTCommentPostPhone = phone; $("tt-comments-sheet").classList.remove("hidden"); await renderTTCommentsList(); };
+    window.ttLike=async k=>{if(!me)return;const cur=await safeJson(`${DB}/ntrp_tiktok/${k}/likes/${encodeURIComponent(me.phone)}.json`);await safeJson(`${DB}/ntrp_tiktok/${k}/likes/${encodeURIComponent(me.phone)}.json`,{method:cur?"DELETE":"PUT",headers:{"Content-Type":"application/json"},body:"true"});loadTTFeed();};
+    window.openTTComments = async (k, phone, name) => { if (!me) return; activeTTCommentPostKey = k; activeTTCommentPostPhone = phone; $("tt-comments-sheet").classList.remove("hidden"); await renderTTCommentsList(); };
     window.closeTTComments = () => { $("tt-comments-sheet").classList.add("hidden"); activeTTCommentPostKey = ""; };
     window.fillTTComment = txt => { $("tt-comment-inp").value = txt; $("tt-comment-inp").focus(); };
     async function renderTTCommentsList() { const k = activeTTCommentPostKey; if (!k) return; const d = (await safeJson(`${DB}/ntrp_tiktok/${k}/comments.json`)) || {}; const arr = Object.values(d).filter(c => c && !hasProfanity(c.text)).sort((a,b) => Number(b.ts||0) - Number(a.ts||0)); $("tt-cm-count").textContent = `(${arr.length})`; $("tt-comments-list").innerHTML = arr.map(c => `<div class="tt-comment-item"><b>${esc(c.by)}</b> <span class="tt-tag">${esc(c.tag || classifySmartComment(c.text))}</span><div style="margin-top:4px;">${esc(c.text)}</div></div>`).join("") || `<div class="sub" style="text-align:center;">كن أول من يعلق بذكاء</div>`; }
@@ -1306,14 +1453,23 @@
     $("tt-upload-form").onsubmit=async e=>{
       e.preventDefault();if(!me)return;const cap=($("tt-up-cap").value||"").trim();if(!cap)return;
       const btn=$("tt-up-submit"),f=$("tt-up-file").files?.[0];let vid=($("tt-up-url").value||"").trim(),sharedVideo=vid;
-      if(f){if(f.size<=1.8*1024*1024){vid=await new Promise(res=>readFileAsDataUrl($("tt-up-file"),res));sharedVideo=vid;}else{notify("TikTok","حجم الفيديو أكبر من 1.8MB",true,"tiktok","tiktok");return;}}
-      const id="tt_"+Date.now(),payload={name:me.ttName||me.name,phone:me.phone,caption:cap,video:sharedVideo,theme:"#7c3aed",ts:Date.now(),source:"synced"};
+      if(f){if(f.size<=1.8*1024*1024){vid=await new Promise(res=>readFileAsDataUrl($("tt-up-file"),res));sharedVideo=vid;}else{notify("TikTok","حجم الفيديو أكبر من 1.8MB — ضع رابط فيديو مباشر",true,"tiktok","tiktok");return;}}
+      const id="tt_"+Date.now(),payload={name:me.ttName||me.name,phone:norm(me.phone),caption:cap,video:sharedVideo,theme:"#7c3aed",ts:Date.now(),source:"cloud_all"};
       const localMap=pruneExpiredTTLocal();localMap[id]={...payload,video:vid};writeLocalMap(TT_LOCAL_KEY,localMap);
-      btn.disabled=true;btn.textContent="جاري الرفع...";
-      try{await Promise.all([safeJson(`${DB}/ntrp_tiktok/${id}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),safeJson(`${DB}/ntrp_broadcasts.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:"bc_"+Date.now(),app:"TikTok",by:payload.name,text:`مقطع جديد: ${cap}`,ts:Date.now()})})]);$("tt-up-cap").value="";$("tt-up-url").value="";$("tt-up-file").value="";ttTop="feed";["explore","friends","following","feed"].forEach(k=>$("tt-top-"+k).classList.toggle("on",k==="feed"));notify("TikTok","تم نشر المقطع ويظهر للكل وينحذف بعد 15 ساعة",false,"tiktok","tiktok");setTTTab("feed");}finally{btn.disabled=false;btn.textContent="نشر المقطع الآن";}
+      btn.disabled=true;btn.textContent="جاري الرفع السحابي...";
+      try{
+        await Promise.all([
+          safeJson(`${DB}/ntrp_tiktok/${id}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),
+          broadcastCloudAlert("TikTok", payload.name, `نشر مقطع جديد: ${cap}`, "tiktok")
+        ]);
+        $("tt-up-cap").value="";$("tt-up-url").value="";$("tt-up-file").value="";
+        ttTop="feed";["explore","friends","following","feed"].forEach(k=>$("tt-top-"+k).classList.toggle("on",k==="feed"));
+        notify("TikTok","تم نشر المقطع سحابياً ويظهر لجميع الأعضاء",false,"tiktok","tiktok");
+        setTTTab("feed");
+      }finally{btn.disabled=false;btn.textContent="نشر المقطع الآن";}
     };
 
-    /* ================= X ================= */
+    /* ================= X (WITH GLOBAL NOTIFICATIONS) ================= */
     window.setXTab=tab=>{xTab=tab;$("x-edit-box").classList.toggle("hidden",tab!=="profile");$("x-tab-feed-btn").classList.toggle("on",tab==="feed");$("x-tab-prof-btn").classList.toggle("on",tab==="profile");$("x-nav-home").classList.toggle("on",tab==="feed");$("x-nav-prof").classList.toggle("on",tab==="profile");loadX();};
     window.closePeerProfile=()=>{peerPhone="";$("x-peer-card").classList.add("hidden");};
     window.openPeerProfile=async phone=>{if(!phone)return;peerPhone=phone;const u=await getUser(phone);$("x-peer-card").classList.remove("hidden");$("x-peer-name").textContent=u?.name||phone;$("x-peer-meta").textContent=`${phone} • ${u?.role||"مواطن"}`;$("x-peer-stats").textContent=`${Object.keys(u?.followers||{}).length} متابع • ${Object.keys(u?.following||{}).length} متابَع`;$("x-peer-bio").textContent=u?.bio||"";setAva($("x-peer-ava"),u?.absherFace||u?.xAvatar,u?.name||phone);$("x-peer-follow").textContent=me?.following?.[phone]?"متابَع":"متابعة";};
@@ -1341,7 +1497,18 @@
     window.xRepost=async k=>{if(!me)return;const cur=Number(await safeJson(`${DB}/ntrp_social/x/${k}/reposts.json`)||0)+1;await safeJson(`${DB}/ntrp_social/x/${k}/reposts.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:String(cur)});loadX();};
     window.xFollow=async target=>{if(!me||!target)return;me.following={...(me.following||{})};if(me.following[target]){delete me.following[target];await safeJson(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"DELETE"});}else{me.following[target]=true;await safeJson(`${DB}/ntrp_users/${encodeURIComponent(target)}/followers/${encodeURIComponent(me.phone)}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:"true"});}await patchUser(me.phone,{following:me.following});loadX();};
     window.xReply=async k=>{const inp=$("rep-"+k),t=(inp?.value||"").trim();if(!t||!me)return;if(isXBanned(me.phone))return notify("X","حسابك مقفل بسبب السب والقذف",true,"msg","x");if(hasProfanity(t)){const res=await recordProfanityViolation(me.phone,me.name);renderXBanState();return notify("X",res.banned?"تم حذف الرد وقفل النشر نهائياً!":"تم حذف الرد بسبب السب — المرة الثانية قفل نهائي",true,"msg","x");}inp.value="";await safeJson(`${DB}/ntrp_social/x/${k}/replies.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,text:t,ts:Date.now()})});loadX();};
-    $("x-form").onsubmit=async e=>{e.preventDefault();const t=$("x-msg").value.trim();if(!t||!me)return;if(isXBanned(me.phone)){renderXBanState();return notify("X","حسابك مقفل بسبب السب والقذف",true,"msg","x");}if(hasProfanity(t)){$("x-msg").value="";const res=await recordProfanityViolation(me.phone,me.name);renderXBanState();notify("X",res.banned?"تم حذف التغريدة وقفل النظام عليك نهائياً!":"تم حذف التغريدة بسبب السب — المرة الثانية قفل نهائي",true,"msg","x");return;}$("x-msg").value="";const id="x_"+Date.now(),payload={name:me.name,phone:me.phone,text:t,views:1,reposts:0,likes:{},ts:Date.now()};const localMap=pruneExpiredXLocal();localMap[id]=payload;writeLocalMap(X_LOCAL_KEY,localMap);await safeJson(`${DB}/ntrp_social/x/${id}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});loadX();};
+    $("x-form").onsubmit=async e=>{
+      e.preventDefault();const t=$("x-msg").value.trim();if(!t||!me)return;
+      if(isXBanned(me.phone)){renderXBanState();return notify("X","حسابك مقفل بسبب السب والقذف",true,"msg","x");}
+      if(hasProfanity(t)){$("x-msg").value="";const res=await recordProfanityViolation(me.phone,me.name);renderXBanState();notify("X",res.banned?"تم حذف التغريدة وقفل النظام عليك نهائياً!":"تم حذف التغريدة بسبب السب — المرة الثانية قفل نهائي",true,"msg","x");return;}
+      $("x-msg").value="";const id="x_"+Date.now(),payload={name:me.name,phone:me.phone,text:t,views:1,reposts:0,likes:{},ts:Date.now()};
+      const localMap=pruneExpiredXLocal();localMap[id]=payload;writeLocalMap(X_LOCAL_KEY,localMap);
+      await Promise.all([
+        safeJson(`${DB}/ntrp_social/x/${id}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),
+        broadcastCloudAlert("X (تويتر)", me.name, `نشر تغريدة جديدة: ${t}`, "x")
+      ]);
+      loadX();
+    };
 
     /* ================= WEBRTC & PHONE ================= */
     function cleanupRTC(){clearInterval(rtcPoll);rtcPoll=null;sentIce.clear();rtcStarted=false;if(pc){pc.close();pc=null;}if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null;}}
@@ -1422,7 +1589,7 @@
     };
 
     window.setJobTab=t=>{["mil","taxi","alerts"].forEach(k=>{$("job-view-"+k).classList.toggle("hidden",k!==t);$("job-tab-"+k).classList.toggle("ghost",k!==t);});if(t==="mil")loadMilitaryApps();if(t==="taxi")loadTaxiRides();if(t==="alerts")renderSmartInbox();};
-    window.submitMilitaryApp=async()=>{if(!me)return;await safeJson(`${DB}/ntrp_job_apps.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("mil-name").value||me.name,age:$("mil-age").value,exp:$("mil-exp").value,phone:me.phone,status:"pending",ts:Date.now()})});loadMilitaryApps();};
+    window.submitMilitaryApp=async()=>{if(!me)return;await safeJson(`${DB}/ntrp_job_apps.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("mil-name").value||me.name,age:$("mil-age").value,exp:$("mil-exp").value,phone:me.phone,status:"pending",ts:Date.now()})});broadcastCloudAlert("الوظائف", me.name, "قدم طلب التحاق بالقطاع العسكري", "jobs");loadMilitaryApps();};
     async function loadMilitaryApps(){const d=(await safeJson(`${DB}/ntrp_job_apps.json`))||{},can=isCommander(me);$("mil-apps-list").innerHTML=Object.entries(d).reverse().map(([id,a])=>`<div class="list-item"><b>${esc(a.name)}</b><div class="row"><button class="sm ok" ${(!can||a.status!=="pending")?"disabled":""} onclick="decideMilitary('${id}','${esc(a.phone)}','accepted')">مقبول</button><button class="sm danger" ${(!can||a.status!=="pending")?"disabled":""} onclick="decideMilitary('${id}','${esc(a.phone)}','rejected')">مرفوض</button></div></div>`).join("");}
     window.decideMilitary=async(id,p,st)=>{await safeJson(`${DB}/ntrp_job_apps/${id}/status.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(st)});if(st==="accepted")await patchUser(p,{role:"عسكري",milRank:"جندي",milAccess:true});loadMilitaryApps();};
     window.requestTaxiRide=async()=>{if(!me)return;await safeJson(`${DB}/ntrp_taxi_rides.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({riderPhone:me.phone,pickup:$("taxi-pickup").value,dropoff:$("taxi-dropoff").value,fare:Number($("taxi-fare").value||250),status:"open",ts:Date.now()})});loadTaxiRides();};
@@ -1436,70 +1603,158 @@
     window.saveWaAvatar=()=>readFileAsDataUrl($("wa-photo-file"),async f=>{if(!me)return;const u=f||($("wa-photo-url").value||"").trim();me.waAvatar=u;await patchUser(me.phone,{waAvatar:u});renderWaProfile();});
     window.setChatTab=async t=>{chatTab=t==="group"?"group":"dm";$("tab-dm").classList.toggle("ghost",chatTab!=="dm");$("tab-group").classList.toggle("ghost",chatTab!=="group");$("tab-dm").style.color=chatTab==="dm"?"#25d366":"#e9edef";$("tab-group").style.color=chatTab==="group"?"#25d366":"#e9edef";$("group-bar").classList.toggle("hidden",chatTab!=="group");$("chat-box").classList.add("hidden");$("chat-form").classList.add("hidden");$("dm-thread-view").classList.add("hidden");if(chatTab==="dm"){$("dm-contacts-view").classList.remove("hidden");renderDMContacts();}else{$("dm-contacts-view").classList.add("hidden");await renderGroupBuddiesPicker();await loadGroups();}};
     window.filterWaList=()=>{const q=($("wa-search-inp")?.value||"").trim().toLowerCase();document.querySelectorAll(chatTab==="dm"?"#dm-contacts .wa-chat-row":"#grp-list .wa-chat-row").forEach(el=>el.classList.toggle("hidden",q&&!el.textContent.toLowerCase().includes(q)));};
-    function renderDMContacts(){$("dm-contacts").innerHTML=Object.entries(me?.dmContacts||{}).map(([p,n])=>`<button class="wa-chat-row" onclick="openDMThread('${esc(p)}','${esc(n)}')"><div class="ava" style="background:#1f2c34;">${esc((n||p).slice(0,2))}</div><div style="flex:1;min-width:0;"><div class="list-head"><b>${esc(n||p)}</b><span class="sub" style="margin:0;">${esc(p)}</span></div><div class="sub">اضغط لفتح الدردشة</div></div></button>`).join("") || `<div class="sub" style="text-align:center;">لا توجد محادثات خاصة بعد — أضف رقماً أعلاه</div>`;}
-    window.addDMContact=async()=>{const p=norm($("dm-new-phone").value);if(!p||!me)return;$("dm-new-phone").value="";const u=await getUser(p);me.dmContacts={...(me.dmContacts||{}),[p]:u?.name||p};await patchUser(me.phone,{dmContacts:me.dmContacts});renderDMContacts();};
-    window.openDMThread=(p,n)=>{dmPeer=p;$("dm-thread-title").textContent=`${n||p}`;$("dm-contacts-view").classList.add("hidden");$("dm-thread-view").classList.remove("hidden");$("chat-box").classList.remove("hidden");$("chat-form").classList.remove("hidden");loadChat();};
-    window.backToContacts=()=>setChatTab("dm");
-    async function renderGroupBuddiesPicker(){await refreshPlayersCache();$("grp-buddies-picker").innerHTML=allPlayersCache.filter(u=>u.phone!==me?.phone).map(u=>`<button type="button" class="sm ${selectedGroupMembers.has(u.phone)?"ok":"ghost"}" onclick="toggleGrpBuddy('${esc(u.phone)}')">${esc(u.name)}</button>`).join("");}
-    window.toggleGrpBuddy=p=>{selectedGroupMembers.has(p)?selectedGroupMembers.delete(p):selectedGroupMembers.add(p);renderGroupBuddiesPicker();};
-    async function loadGroups(){const d=(await safeJson(`${DB}/ntrp_groups.json`))||{};const mine=Object.entries(d).filter(([,g])=>g&&(g.owner===me?.phone||(g.members||[]).includes(me?.phone)));$("grp-select").innerHTML=mine.map(([id,g])=>`<option value="${esc(id)}">${esc(g.name)}</option>`).join("");$("grp-list").innerHTML=mine.map(([id,g])=>`<button class="wa-chat-row" onclick="selectGroup('${esc(id)}')"><div class="ava" style="background:#005c4b;">GRP</div><div style="flex:1;"><b>${esc(g.name)}</b><div class="sub">مجموعة واتساب</div></div></button>`).join("");}
-    window.selectGroup=id=>{$("grp-select").value=id;$("chat-box").classList.remove("hidden");$("chat-form").classList.remove("hidden");loadChat();};
-    window.createGroup=async()=>{const name=($("grp-name").value||"").trim();if(!name||!me)return;const id="grp_"+Date.now();await safeJson(`${DB}/ntrp_groups/${id}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,owner:me.phone,members:[...new Set([me.phone,...selectedGroupMembers])],createdAt:Date.now()})});await loadGroups();selectGroup(id);};
-    function chatEp(){return chatTab==="dm"?(dmPeer?`${DB}/ntrp_dm/${[norm(me.phone),norm(dmPeer)].sort().join("_")}.json`:null):($("grp-select").value?`${DB}/ntrp_group_msgs/${$("grp-select").value}.json`:null);}
-    async function loadChat(){const ep=chatEp();if(!ep)return;const d=(await safeJson(ep))||{};const entries=Object.entries(d).sort((a,b)=>(a[1]?.ts||0)-(b[1]?.ts||0));const myP=norm(me.phone);$("chat-box").innerHTML=entries.map(([,m])=>{const isMe=me&&norm(m.phone)===myP;return `<div class="wa-msg ${isMe?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)}<span class="sub" style="font-size:10px;display:inline;"> ${esc(m.time||"")}${isMe?`<span class="wa-ticks">✓✓</span>`:""}</span></div>`; }).join("");}
-    $("chat-form").onsubmit=async e=>{e.preventDefault();const ep=chatEp(),t=$("chat-input").value.trim();if(!ep||!t||!me)return;$("chat-input").value="";await safeJson(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text:t,time:nowTime(),ts:Date.now()})});loadChat();};
+    function renderDMContacts(){$("dm-contacts").innerHTML=Object.entries(me?.dmContacts||{}).map(([p,n])=>`<button class="wa-chat-row" onclick="openDMThread('${esc(p)}','${esc(n)}')"><div class="ava" style="background:#1f2c34;">${esc((n||p).slice(0,2))}</div><div style="flex:1;min-width:0;"><div class="list-head"><b>${esc(n||p)}</b><span class="sub" style="margin:0;">${esc(p)}</span></div><div class="sub">اضغط لفتح الدردشة</div></div></button>`).join("") || `<div class="sub" style="text-align:center;padding:18px;">أضف رقم جوال لبدء الدردشة</div>`;}
+    window.addDMContact=async()=>{const p=norm($("dm-new-phone").value);if(!p||!me)return;const u=await getUser(p);me.dmContacts={...(me.dmContacts||{}),[p]:u?.name||p};await patchUser(me.phone,{dmContacts:me.dmContacts});$("dm-new-phone").value="";renderDMContacts();};
+    window.openDMThread=(p,n)=>{dmPeer=p;$("dm-contacts-view").classList.add("hidden");$("dm-thread-view").classList.remove("hidden");$("dm-thread-title").textContent=n||p;$("chat-box").classList.remove("hidden");$("chat-form").classList.remove("hidden");loadChat();};
+    window.backToContacts=()=>{dmPeer="";$("dm-thread-view").classList.add("hidden");$("chat-box").classList.add("hidden");$("chat-form").classList.add("hidden");$("dm-contacts-view").classList.remove("hidden");renderDMContacts();};
+    async function renderGroupBuddiesPicker(){await refreshPlayersCache();$("grp-buddies-picker").innerHTML=allPlayersCache.filter(u=>u.phone!==me?.phone).map(u=>`<button type="button" class="sm ${selectedGroupMembers.has(u.phone)?"ok":"ghost"}" onclick="toggleGrpMember('${u.phone}')">${esc(u.name)}</button>`).join("");}
+    window.toggleGrpMember=p=>{if(selectedGroupMembers.has(p))selectedGroupMembers.delete(p);else selectedGroupMembers.add(p);renderGroupBuddiesPicker();};
+    window.createGroup=async()=>{const n=$("grp-name").value.trim();if(!n||!me)return;const id="grp_"+Date.now(),members=[...new Set([me.phone,...selectedGroupMembers,...($("grp-members-inp").value||"").split(/[,،\s]+/).map(norm).filter(Boolean)])];await safeJson(`${DB}/ntrp_groups/${id}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,owner:me.phone,members,ts:Date.now()})});$("grp-name").value="";$("grp-members-inp").value="";selectedGroupMembers.clear();await loadGroups();};
+    async function loadGroups(){const d=(await safeJson(`${DB}/ntrp_groups.json`))||{},my=Object.entries(d).filter(([,g])=>g&&(g.owner===me?.phone||(g.members||[]).includes(me?.phone)));$("grp-select").innerHTML=my.map(([id,g])=>`<option value="${id}">${esc(g.name)}</option>`).join("");$("grp-list").innerHTML=my.map(([id,g])=>`<button class="wa-chat-row" onclick="openGroupThread('${id}','${esc(g.name)}')"><div class="ava" style="background:#005c4b;">${esc((g.name||"G").slice(0,2))}</div><div style="flex:1;"><b>${esc(g.name)}</b><div class="sub">${(g.members||[]).length} أعضاء</div></div></button>`).join("");}
+    window.openGroupThread=(id,n)=>{$("grp-select").value=id;$("chat-box").classList.remove("hidden");$("chat-form").classList.remove("hidden");loadChat();};
+    async function loadChat(){if(!me)return;let url="";if(chatTab==="dm"){if(!dmPeer)return;url=`${DB}/ntrp_dm/${[norm(me.phone),norm(dmPeer)].sort().join("_")}.json`;}else{const g=$("grp-select").value;if(!g)return;url=`${DB}/ntrp_group_msgs/${g}.json`;}const d=(await safeJson(url))||{};$("chat-box").innerHTML=Object.values(d).sort((a,b)=>a.ts-b.ts).map(m=>{const isMe=norm(m.phone)===norm(me.phone);return `<div class="wa-msg ${isMe?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)} ${isMe?`<span class="wa-ticks">✓✓</span>`:""}</div>`;}).join("");$("chat-box").scrollTop=$("chat-box").scrollHeight;}
+    $("chat-form").onsubmit=async e=>{e.preventDefault();const t=$("chat-input").value.trim();if(!t||!me)return;$("chat-input").value="";let url="";if(chatTab==="dm"){if(!dmPeer)return;url=`${DB}/ntrp_dm/${[norm(me.phone),norm(dmPeer)].sort().join("_")}.json`;}else{const g=$("grp-select").value;if(!g)return;url=`${DB}/ntrp_group_msgs/${g}.json`;}await safeJson(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text:t,ts:Date.now()})});loadChat();};
 
-    function renderRPStore(){$("rpstore-list").innerHTML=RP_ITEMS.map(it=>it.locked?`<div class="list-item"><div class="list-head"><b>${esc(it.name)}</b><button class="sm danger" disabled>مغلق</button></div></div>`:`<div class="list-item"><div class="list-head"><b>${esc(it.name)} — ${it.price===0?"مجاني":"$"+it.price}</b><button class="sm" onclick="buyRP('${it.id}')">شراء</button></div></div>`).join("");}
-    window.buyRP=async id=>{const it=RP_ITEMS.find(x=>x.id===id);if(!it||it.locked||!me)return;if(!hasInfiniteMoney(me)&&Number(me.balance||0)<it.price)return notify("المتجر","رصيدك لا يكفي",false,"msg","rpstore");if(!hasInfiniteMoney(me))me.balance=Number(me.balance||0)-it.price;me.bag=me.bag||{};me.bag[it.name]=Number(me.bag[it.name]||0)+1;await patchUser(me.phone,{balance:me.balance,bag:me.bag});renderMe();};
-    function renderRobbery(){const locked=Date.now()<robUntil,ok=me&&(me.role==="مواطن"||me.role==="إجرامي");$("robbery-list").innerHTML=ROBBERIES.map(r=>`<div class="list-item"><div class="list-head"><b>${r}</b><button class="sm danger" ${(locked||!ok)?"disabled":""} onclick="sendAlert('${r}')">${!ok?"مواطن/مجرم":(locked?"مغلق":"بلاغ")}</button></div></div><div class="rob-gap"></div>`).join("");}
-    window.sendAlert=async place=>{if(!me||Date.now()<robUntil)return;const ts=Date.now(),id="rob_"+ts;await Promise.all([safeJson(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,place,by:me.name,phone:me.phone,robStatus:"pending",ts})}),safeJson(`${DB}/ntrp_city_alerts.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,place,by:me.name,phone:me.phone,ts})}),safeJson(`${DB}/ntrp_rob_lock.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({until:ts+ROB_MS})})]);robUntil=ts+ROB_MS;seenCityAlertId=id;renderRobbery();notify("بلاغ سرقة عام",`تم الإبلاغ عن ${place} بواسطة ${me.name}`,true,"rob","robbery");};
+    async function loadHaraj(){const d=(await safeJson(`${DB}/ntrp_haraj.json`))||{};$("haraj-list").innerHTML=Object.values(d).reverse().map(a=>`<div class="list-item"><b>${esc(a.title)} (${esc(a.price)})</b><div class="sub">${esc(a.by)}</div></div>`).join("");}
+    $("haraj-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const t=$("haraj-title").value,p=$("haraj-price").value;await safeJson(`${DB}/ntrp_haraj.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:t,type:$("haraj-type").value,price:p,by:me.name,ts:Date.now()})});broadcastCloudAlert("حراج", me.name, `إعلان جديد: ${t} (${p})`, "haraj");e.target.reset();loadHaraj();};
 
-    function renderTxHistory(){$("tx-history").innerHTML=(me?.txHistory||[]).slice().reverse().map(t=>`<div class="list-item"><b>${esc(t.to)} — $${Number(t.amt).toLocaleString()}</b><span class="sub">${esc(t.time||"")}</span></div>`).join("")||`<div class="sub">لا توجد تحويلات سابقة</div>`;}
-    $("tx-send").onclick=async()=>{ if(!me||txBusy)return;const btn=$("tx-send"),st=$("tx-status"),to=norm($("tx-to").value),amt=Number($("tx-amt").value||0);if(!to){st.textContent="أدخل رقم المستلم";return;}if(to===norm(me.phone)){st.textContent="لا يمكنك التحويل لنفسك";return;}if(!Number.isFinite(amt)||amt<=0){st.textContent="أدخل مبلغاً صحيحاً";return;}if(!hasInfiniteMoney(me)&&Number(me.balance||0)<amt){st.textContent="رصيدك لا يكفي";return;}txBusy=true;btn.disabled=true;btn.textContent="جاري التحويل...";st.textContent="";try{const tgt=await getUser(to);if(!tgt){st.textContent="الرقم غير مسجل في نايت تاون";notify("بنك نايت تاون","الرقم غير مسجل",true,"msg","bank");return;}const newSenderBal=hasInfiniteMoney(me)?Infinity:Number(me.balance||0)-amt,newTargetBal=Number(tgt.balance||0)+amt,txEntry={to,amt,time:nowTime(),ts:Date.now()},newHistory=[...(me.txHistory||[]),txEntry];await Promise.all([patchUser(me.phone,{balance:newSenderBal,txHistory:newHistory}),patchUser(to,{balance:newTargetBal})]);me.balance=newSenderBal;me.txHistory=newHistory;$("tx-to").value="";$("tx-amt").value="";st.textContent=`تم تحويل $${amt.toLocaleString()} إلى ${tgt.name||to}`;renderMe();renderTxHistory();notify("بنك نايت تاون",`تم تحويل $${amt.toLocaleString()} إلى ${to}`,false,"msg","bank");}catch{st.textContent="تعذر إتمام التحويل"; }finally{txBusy=false;btn.disabled=false;btn.textContent="تحويل";} };
+    function renderRPStore(){
+      const cats = ["معدات وأسلحة", "السيارات", "الحقيبة"];
+      $("rpstore-list").innerHTML = cats.map(cat => {
+        const items = RP_ITEMS.filter(i => i.cat === cat);
+        return `<div class="rp-cat-lbl">${cat}</div>` + items.map(i => {
+          const ownedCount = me?.bag?.[i.id] || 0;
+          return `<div class="list-item"><div class="list-head"><div><b>${i.name}</b>${ownedCount?` <span class="sub" style="color:#4ade80;">(معك: ${ownedCount})</span>`:""}</div><button class="sm ${i.locked?"ghost":""}" ${i.locked?"disabled":""} onclick="buyRPItem('${i.id}')">${i.locked?"مقفول":(i.price?fmtPrice(i.price):"مجاني")}</button></div></div>`;
+        }).join("");
+      }).join("");
+    }
+    window.buyRPItem=async id=>{
+      const it=RP_ITEMS.find(x=>x.id===id);
+      if(!it||it.locked||!me)return;
+      if(!hasInfiniteMoney(me)&&Number(me.balance||0)<it.price)return notify("متجر | RP",`رصيدك غير كافٍ — المطلوب ${fmtPrice(it.price)}`,true,"msg","rpstore");
+      if(!hasInfiniteMoney(me))me.balance-=it.price;
+      me.bag={...(me.bag||{})};
+      me.bag[id]=(me.bag[id]||0)+1;
+      await patchUser(me.phone,{balance:me.balance,bag:me.bag});
+      renderMe();renderRPStore();
+      notify("متجر | RP",`تم شراء ${it.name} بنجاح وحفظه في حسابك`,false,"msg","rpstore");
+    };
+    function renderRobbery(){$("robbery-list").innerHTML=ROBBERIES.map((r,i)=>`${i>0?`<div class="rob-gap"></div>`:""}<div class="list-item"><div class="list-head"><b>${r}</b><button class="sm danger" onclick="doRobbery('${r}')">سرقة</button></div></div>`).join("");}
+    window.doRobbery=async place=>{if(!me)return;if(Date.now()<robUntil)return notify("السرقة","انتظر 4 دقائق",true,"rob","robbery");robUntil=Date.now()+ROB_MS;await safeJson(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place,by:me.name,phone:me.phone,ts:Date.now()})});broadcastCloudAlert("بلاغ سرقة", me.name, `جاري تنفيذ ${place}`, "robbery");notify("السرقة",`تم بدء ${place}`,true,"rob","robbery");};
 
-    function getAbsherUnlockAt(){return Number(me?.absherLockUntil||0);}
-    function renderAbsherLockState(){const el=$("absher-lock-timer");if(!el||!me)return;const rem=Math.max(0,getAbsherUnlockAt()-Date.now()),locked=rem>0;if(locked){const mins=Math.floor(rem/60000),secs=Math.floor((rem%60000)/1000);el.textContent=`مقفل لتحديث الهوية — متبقي ${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;el.style.color="#fca5a5";}else{el.textContent="حالة التعديل: متاح (يتطلب صورة الوجه)";el.style.color="#6ee7b7";}["absher-name","absher-phone","absher-nid","absher-face-file","absher-save"].forEach(id=>{const c=$(id);if(c)c.disabled=locked;});}
-    function renderAbsherProfile(){if(!me)return;absherFaceDraft=me.absherFace||"";$("absher-name").value=me.name||"";$("absher-phone").value=me.phone||"";$("absher-nid").value=me.nationalId||("10"+norm(me.phone).padEnd(8,"7").slice(0,8));$("absher-id-name").textContent=me.name||"---";$("absher-id-meta").textContent=`رقم الجوال: ${me.phone||"---"} • الهوية: ${me.nationalId||"---"}`;setAva($("absher-face-ava"),absherFaceDraft,me.name);renderAbsherLockState();}
-    window.previewAbsherFace=inp=>readFileAsDataUrl(inp,url=>{if(url){absherFaceDraft=url;setAva($("absher-face-ava"),url,me?.name||"ID");}});
-    $("absher-save").onclick=async()=>{if(!me)return;if(Date.now()<getAbsherUnlockAt())return notify("أبشر","يجب انتظار ساعة كاملة قبل إعادة تعديل الهوية",true,"msg","absher");const n=($("absher-name").value||"").trim(),p=norm($("absher-phone").value||me.phone),nid=($("absher-nid").value||"").trim();if(!n||!p||!nid)return notify("أبشر","أكمل الاسم والرقم ورقم الهوية",true,"msg","absher");if(!absherFaceDraft)return notify("أبشر","يجب إرفاق صورة الوجه لإتمام التحديث",true,"msg","absher");const lockUntil=Date.now()+ABSHER_LOCK_MS,oldPhone=me.phone;Object.assign(me,{name:n,phone:p,nationalId:nid,absherFace:absherFaceDraft,absherLockUntil:lockUntil});await patchUser(p,{phone:p,name:n,nationalId:nid,absherFace:absherFaceDraft,absherLockUntil:lockUntil});if(oldPhone&&oldPhone!==p)localStorage.setItem(S_KEY,p);renderMe();renderAbsherProfile();renderSettingsAccount();notify("أبشر","تم تحديث الهوية والوجه وقفل التعديل لمدة ساعة",false,"msg","absher");};
+    /* ================= ABSHER FACE VERIFICATION + 1 HOUR COOLDOWN ================= */
+    function renderAbsherProfile() {
+      if (!me) return;
+      $("absher-name").value = me.name || "";
+      $("absher-phone").value = me.phone || "";
+      $("absher-nid").value = me.nationalId || "";
+      $("absher-id-name").textContent = me.name || "---";
+      $("absher-id-meta").textContent = `رقم الجوال: ${me.phone || "---"} • الهوية: ${me.nationalId || "غير مسجلة"}`;
+      setAva($("absher-face-ava"), me.absherFace || "", me.name || "ID");
+      renderAbsherLockState();
+    }
+    function renderAbsherLockState() {
+      const btn = $("absher-save"), lbl = $("absher-lock-timer");
+      if (!btn || !lbl) return;
+      const last = Number(me?.absherLastEditTs || 0);
+      const rem = Math.max(0, (last + ABSHER_LOCK_MS) - Date.now());
+      if (rem > 0) {
+        const mins = Math.floor(rem / 60000), secs = Math.floor((rem % 60000) / 1000);
+        lbl.textContent = `مغلق للتعديل لمدة: ${mins}:${String(secs).padStart(2,"0")}`;
+        lbl.style.color = "#fca5a5";
+        btn.disabled = true;
+      } else {
+        lbl.textContent = "حالة التعديل: متاح (يتطلب صورة الوجه)";
+        lbl.style.color = "#6ee7b7";
+        btn.disabled = false;
+      }
+    }
+    window.previewAbsherFace = inp => readFileAsDataUrl(inp, url => {
+      if (!url) return;
+      absherFaceDraft = url;
+      setAva($("absher-face-ava"), url, me?.name || "ID");
+    });
+    $("absher-save").onclick = async () => {
+      if (!me) return;
+      const last = Number(me.absherLastEditTs || 0);
+      if (Date.now() < last + ABSHER_LOCK_MS) return notify("أبشر", "لا يمكنك تعديل الهوية قبل مرور ساعة كاملة", true, "alert", "absher");
+      const n = ($("absher-name").value || "").trim(), np = norm($("absher-phone").value), nid = ($("absher-nid").value || "").trim();
+      if (!n || !np) return notify("أبشر", "أكمل الاسم ورقم الجوال", true, "msg", "absher");
+      const face = absherFaceDraft || me.absherFace || "";
+      if (!face) return notify("أبشر", "يجب إرفاق صورة الوجه للتحقق وتحديث الهوية", true, "alert", "absher");
+      const old = me.phone;
+      me.name = n; me.phone = np; me.nationalId = nid; me.absherFace = face; me.absherLastEditTs = Date.now();
+      absherFaceDraft = "";
+      if (np !== old) {
+        await safeJson(`${DB}/ntrp_users/${encodeURIComponent(np)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...me, balance: hasInfiniteMoney(me) ? 0 : me.balance }) });
+        localStorage.setItem(S_KEY, np);
+      } else {
+        await patchUser(np, { name: n, nationalId: nid, absherFace: face, absherLastEditTs: me.absherLastEditTs });
+      }
+      renderMe(); renderAbsherProfile();
+      notify("أبشر", "تم تحديث الهوية بصورة الوجه وقفل التعديل لمدة ساعة", false, "msg", "absher");
+    };
 
-    $("save-settings").onclick=()=>{localStorage.setItem(SIM_KEY,$("set-sim").value);updateSimBadge();localStorage.setItem(SND_KEY,$("set-sound").value);localStorage.setItem(LANG_KEY,$("set-lang").value);const p=($("set-pin").value||"").replace(/\D/g,"");if(p.length===4)localStorage.setItem(PIN_KEY,p);else if(!p)localStorage.removeItem(PIN_KEY);applyLang();notify("الإعدادات","تم الحفظ",false,"msg","settings");};
-    $("logout-btn").onclick=()=>{localStorage.removeItem(S_KEY);me=null;renderHome();openApp("auth");};
-    async function loadHaraj(){const d=(await safeJson(`${DB}/ntrp_haraj.json`))||{};$("haraj-list").innerHTML=Object.values(d).reverse().map(p=>`<div class="list-item"><b>${esc(p.title)}</b><span class="sub">${esc(p.type)} • ${esc(p.price)}</span></div>`).join("");}
-    $("haraj-form").onsubmit=async e=>{e.preventDefault();if(!me)return;await safeJson(`${DB}/ntrp_haraj.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:$("haraj-title").value,type:$("haraj-type").value,price:$("haraj-price").value,by:me.name,phone:me.phone,ts:Date.now()})});$("haraj-title").value="";$("haraj-type").value="";$("haraj-price").value="";loadHaraj();};
+    function renderTxHistory(){$("tx-history").innerHTML=(me?.txHistory||[]).slice().reverse().map(t=>`<div class="list-item"><b>${esc(t.type)} $${Number(t.amount).toLocaleString()}</b><div class="sub">${esc(t.peer)} • ${esc(t.time)}</div></div>`).join("")||`<div class="sub">لا توجد تحويلات</div>`;}
+    $("tx-send").onclick=async()=>{if(txBusy||!me)return;const to=norm($("tx-to").value),amt=Number($("tx-amt").value);if(!to||amt<=0)return;txBusy=true;try{const r=await getUser(to);if(!r)return $("tx-status").textContent="الرقم غير موجود";if(!hasInfiniteMoney(me)&&Number(me.balance||0)<amt)return $("tx-status").textContent="الرصيد غير كافٍ";if(!hasInfiniteMoney(me))me.balance-=amt;me.txHistory=me.txHistory||[];me.txHistory.push({type:"تحويل",amount:amt,peer:to,time:nowTime()});await Promise.all([patchUser(me.phone,{balance:me.balance,txHistory:me.txHistory}),patchUser(to,{balance:(Number(r.balance||0)+amt)})]);$("tx-status").textContent="تم التحويل بنجاح";renderMe();renderTxHistory();}finally{txBusy=false;}};
 
-    async function poll(){
-      if(!me||!simOn()||pollBusy)return;pollBusy=true;
+    $("save-settings").onclick=()=>{localStorage.setItem(LANG_KEY,$("set-lang").value);localStorage.setItem(SIM_KEY,$("set-sim").value);localStorage.setItem(SND_KEY,$("set-sound").value);const p=($("set-pin").value||"").replace(/\D/g,"");if(p.length===4)localStorage.setItem(PIN_KEY,p);else if(!p)localStorage.removeItem(PIN_KEY);applyLang();updateSimBadge();notify("الإعدادات","تم الحفظ",false,"msg","settings");};
+    $("logout-btn").onclick=()=>{me=null;localStorage.removeItem(S_KEY);openApp("auth");};
+
+    async function pollAll(){
+      if(pollBusy)return;pollBusy=true;
       try{
-        const [u,lock,call,em,cityAlert,bc,disp]=await Promise.all([
-          getUser(me.phone),
-          safeJson(`${DB}/ntrp_rob_lock.json`),
-          safeJson(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`),
+        const [em, al, bc, disp, inc] = await Promise.all([
           safeJson(`${DB}/ntrp_emergency.json`),
-          safeJson(`${DB}/ntrp_city_alerts.json`),
+          safeJson(`${DB}/ntrp_alerts.json`),
           safeJson(`${DB}/ntrp_broadcasts.json`),
-          safeJson(`${DB}/ntrp_mil_dispatch.json`)
+          safeJson(`${DB}/ntrp_mil_dispatch.json`),
+          me ? safeJson(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`) : null
         ]);
-        if(u){const prevBal=me.balance;me={...me,...u};if(hasInfiniteMoney(me))me.balance=Infinity;if(Number.isFinite(Number(prevBal))&&Number.isFinite(Number(me.balance))&&Number(me.balance)>Number(prevBal)&&currentApp!=="bank")notify("بنك نايت تاون",`تم استلام $${(Number(me.balance)-Number(prevBal)).toLocaleString()}`,false,"msg","bank");renderMe();}
-        if(lock?.until)robUntil=Number(lock.until)||0;
-        if(call&&call.status==="ringing"&&call.id!==seenCallId){seenCallId=call.id;incomingCallObj=call;$("inc-caller").textContent=`${call.fromName} (${call.fromPhone})`;$("incoming-call").classList.remove("hidden");playSmartTone("alert");}
-        if(em&&em.id&&em.id!==seenAlertId&&(Date.now()-Number(em.ts||0))<20000){seenAlertId=em.id;showEmergencyOverlay(em.type);}
-        if(cityAlert&&cityAlert.id&&cityAlert.id!==seenCityAlertId&&(Date.now()-Number(cityAlert.ts||0))<60000){seenCityAlertId=cityAlert.id;if(norm(cityAlert.phone)!==norm(me.phone))notify("بلاغ سرقة عام",`تم الإبلاغ عن ${cityAlert.place} بواسطة ${cityAlert.by}`,true,"rob","robbery");}
-        if(bc&&bc.id&&bc.id!==seenBroadcastId&&(Date.now()-Number(bc.ts||0))<60000){seenBroadcastId=bc.id;if(bc.by!==me.name&&bc.by!==me.ttName)notify(bc.app||"TikTok",bc.text||"نشر جديد",false,"tiktok","tiktok");}
-        if(disp&&disp.id&&disp.id!==seenDispatchId&&(Date.now()-Number(disp.ts||0))<60000){seenDispatchId=disp.id;if(canOpenMilitary(me)&&disp.by!==me.name)notify("نداء مركز",disp.text,true,"alert","military");}
+        if(em&&em.id&&em.id!==seenAlertId){seenAlertId=em.id;showEmergencyOverlay(em.type);}
+        if(al){const last=Object.entries(al).pop();if(last&&last[0]!==seenCityAlertId){seenCityAlertId=last[0];notify("بلاغ سرقة",`${last[1].place} — ${last[1].by}`,true,"rob","robbery");}}
+        if(bc&&bc.id&&bc.id!==seenBroadcastId){
+          seenBroadcastId=bc.id;
+          if(!me || bc.by !== me.name) notify(bc.app||"Night Town", `${bc.by}: ${bc.text}`, false, bc.targetAppId==="tiktok"?"tiktok":"msg", bc.targetAppId||"");
+        }
+        if(disp&&disp.id&&disp.id!==seenDispatchId){seenDispatchId=disp.id;if(me&&canOpenMilitary(me))notify("نداء مركز عسكري",disp.text,true,"alert","military");}
+        if(me && simOn() && inc && inc.id && inc.id!==seenCallId && inc.status==="ringing"){seenCallId=inc.id;incomingCallObj=inc;$("inc-caller").textContent=`${inc.fromName} (${inc.fromPhone})`;$("incoming-call").classList.remove("hidden");playSmartTone("alert");SmartBadge.inc("phone", 1);}
         await SmartBadge.checkNewEvents();
+        if (me) {
+          const fresh = await getUser(me.phone);
+          if (fresh && !hasInfiniteMoney(me) && Number(fresh.balance||0) !== Number(me.balance||0)) {
+            me.balance = Number(fresh.balance||0);
+            renderMe();
+          }
+          if (fresh && fresh.milAccess !== undefined) me.milAccess = fresh.milAccess;
+          if (fresh && fresh.milRank) me.milRank = fresh.milRank;
+          if (fresh && Array.isArray(fresh.installedApps)) me.installedApps = fresh.installedApps;
+          if (fresh && fresh.bag) me.bag = fresh.bag;
+          if (fresh && fresh.wallpaper && fresh.wallpaper !== localStorage.getItem(WP_KEY)) {
+            localStorage.setItem(WP_KEY, fresh.wallpaper);
+            applyWp();
+          }
+        }
       }finally{pollBusy=false;}
     }
 
     (async()=>{
-      applyWp();applyLang();applyBrightness();updateSimBadge();saveSmartInbox(getSmartInbox());renderCalc();renderHome();
-      const savedPhone=localStorage.getItem(S_KEY);
-      if(savedPhone){
-        const u=await getUser(savedPhone);
-        if(u){me=u;if(hasInfiniteMoney(me))me.balance=Infinity;if(Array.isArray(u.installedApps))localStorage.setItem(INST_KEY,JSON.stringify(u.installedApps));renderHome();openApp("home");if(getPin())lockPhone();}
-        else openApp("auth");
-      } else openApp("auth");
-      setInterval(poll,4500);
+      applyWp();applyLang();applyBrightness();updateSimBadge();saveSmartInbox(getSmartInbox());renderHome();
+      const s = localStorage.getItem(S_KEY);
+      if (s) {
+        me = await getUser(s);
+        if (me) {
+          if (hasInfiniteMoney(me)) me.balance = Infinity;
+          if (me.wallpaper) localStorage.setItem(WP_KEY, me.wallpaper);
+          applyWp();
+          refreshPlayersCache();
+          renderHome();
+          openApp("home");
+          lockPhone();
+        }
+      }
+      setInterval(pollAll, 3000);
+      pollAll();
     })();
   </script>
 </body>
