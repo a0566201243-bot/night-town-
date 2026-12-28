@@ -39,7 +39,7 @@
     .phone.light-theme .full-app { background: rgba(245, 246, 250, 0.94); color: #09090b; }
     .phone.light-theme .app-home-bar span { background: #09090b; }
     .phone.in-app .dock, .phone.in-app > .home-bar {
-      opacity: 0; transform: translateY(28px) scale(0.96); pointer-events: none;
+      display: none !important;
     }
 
     .status-ios { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 6px; font-size: 13px; font-weight: 800; z-index: 95; text-shadow: 0 1px 6px rgba(0,0,0,.45); pointer-events: none; }
@@ -65,7 +65,6 @@
     .banner-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #a1a1aa; font-weight: 700; }
     .incoming-call { position: absolute; top: 52px; left: 12px; right: 12px; z-index: 120; background: rgba(15, 23, 42, 0.98); border: 1px solid rgba(52, 211, 153, .6); border-radius: 24px; padding: 14px; color: #fff; }
 
-    /* ===== iOS LOCK SCREEN WITH MATCHING SVG GRAPHICS ===== */
     .lock-screen {
       position: absolute; inset: 0; z-index: 90;
       background-size: cover; background-position: center;
@@ -74,9 +73,7 @@
       overflow: hidden;
       transition: transform 0.45s var(--ease-ios), opacity 0.35s ease, filter 0.35s ease;
     }
-    #lock-wp-svg {
-      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.92;
-    }
+    #lock-wp-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.92; }
     .lock-screen::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.08); z-index: 1; transition: background 0.3s ease; }
     .lock-screen.unlocking { transform: translateY(-100%) scale(0.96); opacity: 0; filter: blur(8px); pointer-events: none; }
     .lock-screen.pin-mode::before { background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(18px); }
@@ -100,9 +97,10 @@
     .pin-btn { width: 70px; height: 70px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.16); color: #fff; font-size: 24px; font-weight: 600; cursor: pointer; transition: transform .1s ease, background .12s ease; }
     .pin-btn:active { transform: scale(0.92); background: rgba(255,255,255,.32); }
 
-    .screens { position: relative; flex: 1; width: 100%; height: 100%; overflow: hidden; display: flex; flex-direction: column; z-index: 2; }
+    /* تغطية كاملة للشاشة داخل الإطار */
+    .screens { position: relative; flex: 1; width: 100%; height: 100%; min-height: 100%; overflow: hidden; display: flex; flex-direction: column; z-index: 2; }
     #app-home {
-      display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 54px 14px 10px;
+      display: flex; flex-direction: column; gap: 10px; flex: 1; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 54px 14px 10px;
       animation: iosHomeReveal 0.36s var(--ease-ios) both;
     }
     @keyframes iosHomeReveal {
@@ -121,12 +119,12 @@
     .ios-wx-temp { font-size: 38px; font-weight: 300; line-height: 1.05; margin: 2px 0; }
     .ios-wx-sub { font-size: 10.5px; opacity: .92; font-weight: 600; }
 
-    /* ===== SMART iOS APP TRANSITIONS ===== */
+    /* التطبيقات تملأ الشاشة بالكامل من الأعلى للأسفل */
     .full-app {
-      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 40;
+      position: absolute; inset: 0; width: 100%; height: 100%; min-height: 100%; z-index: 40;
       overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
-      padding: 52px 14px 16px;
-      background: rgba(10, 10, 15, 0.78); backdrop-filter: blur(22px);
+      padding: 52px 14px 12px;
+      background: rgba(10, 10, 15, 0.92); backdrop-filter: blur(22px);
       display: flex; flex-direction: column; gap: 10px;
       transform-origin: center center;
       will-change: transform, opacity, border-radius;
@@ -137,12 +135,12 @@
       pointer-events: none;
     }
     @keyframes iosAppEnter {
-      from { opacity: 0; transform: scale(0.84) translateY(24px); border-radius: 42px; }
+      from { opacity: 0; transform: scale(0.92) translateY(18px); border-radius: 36px; }
       to   { opacity: 1; transform: scale(1) translateY(0); border-radius: 0; }
     }
     @keyframes iosAppExit {
       from { opacity: 1; transform: scale(1) translateY(0); border-radius: 0; }
-      to   { opacity: 0; transform: scale(0.84) translateY(28px); border-radius: 42px; }
+      to   { opacity: 0; transform: scale(0.92) translateY(20px); border-radius: 36px; }
     }
 
     #app-settings {
@@ -150,7 +148,7 @@
         radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.28), transparent 42%),
         radial-gradient(circle at 12% 35%, rgba(16, 185, 129, 0.16), transparent 45%),
         linear-gradient(180deg, #0b0b0e 0%, #000000 100%) !important;
-      color: #fff !important; gap: 12px !important; padding-bottom: 36px !important;
+      color: #fff !important; gap: 12px !important; padding-bottom: 24px !important;
     }
     .ios-set-group { background: rgba(28, 28, 30, 0.92); border: 0.5px solid rgba(255, 255, 255, 0.12); border-radius: 14px; overflow: hidden; flex-shrink: 0; }
     .ios-set-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 13px; border-bottom: 0.5px solid rgba(255, 255, 255, 0.1); font-size: 13.5px; }
@@ -160,8 +158,7 @@
     .ios-set-title-hdr { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin: 2px 0 4px; }
     .ios-set-sec-lbl { font-size: 11.5px; color: #8e8e93; font-weight: 700; padding: 0 4px; margin-bottom: 4px; }
 
-    /* ===== CALCULATOR iOS ===== */
-    #app-calc { padding: 50px 14px 14px !important; background: #000 !important; color: #fff !important; justify-content: space-between; overflow: hidden !important; }
+    #app-calc { padding: 50px 14px 10px !important; background: #000 !important; color: #fff !important; justify-content: space-between; overflow: hidden !important; }
     .calc-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .calc-hist-txt { font-size: 11.5px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .calc-expr { font-size: 15px; color: #a1a1aa; text-align: left; direction: ltr; min-height: 20px; padding: 0 8px; }
@@ -177,7 +174,7 @@
     #app-x { padding: 0 !important; background: #000000 !important; color: #e7e9ea !important; gap: 0 !important; overflow: hidden !important; }
     #app-phone { padding: 0 !important; background: #000000 !important; color: #ffffff !important; gap: 0 !important; overflow: hidden !important; }
 
-    .app-home-bar { position: sticky; bottom: 0; margin-top: auto; z-index: 85; width: 100%; padding: 10px 0 6px; display: flex; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .app-home-bar { position: sticky; bottom: 0; margin-top: auto; z-index: 85; width: 100%; padding: 8px 0 6px; display: flex; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .app-home-bar span { display: block; width: 142px; height: 5px; border-radius: 999px; background: #ffffff; opacity: .9; }
 
     .title { font-size: 17px; font-weight: 800; }
@@ -209,20 +206,20 @@
     .dock-app svg { width: 58px; height: 58px; border-radius: 16px; display: block; }
     .home-bar { width: 140px; height: 5px; background: currentColor; opacity: .9; border-radius: 999px; margin: 2px auto 8px; cursor: pointer; z-index: 5; transition: opacity 0.25s ease; }
 
-    /* ===== TIKTOK ===== */
+    /* ===== TIKTOK FULL BLEED ===== */
     #app-tiktok { padding: 0 !important; background: #000 !important; overflow: hidden !important; gap: 0 !important; }
-    .tt-wrap { position: relative; width: 100%; height: 100%; background: #000; color: #fff; overflow: hidden; }
+    .tt-wrap { position: relative; width: 100%; height: 100%; min-height: 100%; background: #000; color: #fff; overflow: hidden; }
     .tt-top-bar { position: absolute; top: 44px; left: 0; right: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; padding: 6px 14px; font-size: 14px; font-weight: 800; }
     .tt-top-tabs { display: flex; gap: 12px; align-items: center; }
     .tt-top-tabs span { opacity: .7; cursor: pointer; padding-bottom: 4px; position: relative; }
     .tt-top-tabs span.on { opacity: 1; }
     .tt-top-tabs span.on::after { content:""; position:absolute; bottom:0; left:15%; right:15%; height:2.5px; background:#fff; border-radius:2px; }
-    .tt-snap-feed { width: 100%; height: 100%; overflow-y: scroll; -webkit-overflow-scrolling: touch; scroll-snap-type: y mandatory; scrollbar-width: none; }
+    .tt-snap-feed { position: absolute; inset: 0; width: 100%; height: 100%; overflow-y: scroll; -webkit-overflow-scrolling: touch; scroll-snap-type: y mandatory; scrollbar-width: none; }
     .tt-snap-feed::-webkit-scrollbar { display: none; }
     .tt-slide { position: relative; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; background: #09090d; overflow: hidden; }
     .tt-slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .tt-slide-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, transparent 25%, transparent 58%, rgba(0,0,0,.88) 100%); pointer-events: none; }
-    .tt-left-rail { position: absolute; left: 12px; bottom: 106px; z-index: 25; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .tt-left-rail { position: absolute; left: 12px; bottom: 104px; z-index: 25; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .tt-rail-ava { position: relative; width: 48px; height: 48px; border-radius: 999px; border: 2px solid #fff; background: #1e1b4b; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; cursor: pointer; }
     .tt-follow-plus { position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 999px; background: #fe2c55; color: #fff; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
     .tt-action { background: none; border: none; color: #fff; padding: 0; width: auto; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11.5px; font-weight: 700; }
@@ -230,9 +227,9 @@
     .tt-action svg { width: 30px; height: 30px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); transition: transform .15s ease; }
     .tt-disc { width: 42px; height: 42px; border-radius: 999px; background: radial-gradient(circle, #fe2c55 14%, #222 36%, #0c0c0e 72%); border: 6px solid #1f1f23; animation: ttSpin 5s linear infinite; }
     @keyframes ttSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .tt-progress-line { position: absolute; left: 0; right: 0; bottom: 82px; height: 2px; background: rgba(255,255,255,.28); z-index: 26; pointer-events: none; }
+    .tt-progress-line { position: absolute; left: 0; right: 0; bottom: 84px; height: 2px; background: rgba(255,255,255,.28); z-index: 26; pointer-events: none; }
     .tt-progress-fill { width: 42%; height: 100%; background: #fff; border-radius: 999px; }
-    .tt-caption-box { position: absolute; right: 14px; left: 76px; bottom: 104px; z-index: 24; text-align: right; }
+    .tt-caption-box { position: absolute; right: 14px; left: 76px; bottom: 102px; z-index: 24; text-align: right; }
     .tt-caption-box b { font-size: 16px; display: block; margin-bottom: 4px; }
     .tt-caption-box p { margin: 0; font-size: 13.5px; line-height: 1.45; }
     .tt-sound-row { display: flex; align-items: center; gap: 6px; font-size: 12.5px; margin-top: 8px; opacity: .95; }
@@ -245,7 +242,7 @@
     .tt-inbox-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 4px; cursor: pointer; }
     .tt-inbox-ava { width: 48px; height: 48px; border-radius: 999px; background: #1f1b2e; border: 1px solid rgba(168,85,247,.5); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #c084fc; flex-shrink: 0; overflow: hidden; }
     .tt-inbox-ava img { width: 100%; height: 100%; object-fit: cover; }
-    .tt-bottom-pill { position: absolute; bottom: 22px; left: 12px; right: 12px; z-index: 60; height: 58px; border-radius: 999px; background: rgba(18, 19, 24, 0.92); border: 1px solid rgba(255,255,255,.14); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; text-align: center; font-size: 10px; color: rgba(255,255,255,.72); }
+    .tt-bottom-pill { position: absolute; bottom: 18px; left: 12px; right: 12px; z-index: 60; height: 58px; border-radius: 999px; background: rgba(18, 19, 24, 0.94); border: 1px solid rgba(255,255,255,.14); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; text-align: center; font-size: 10px; color: rgba(255,255,255,.72); }
     .tt-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; position: relative; }
     .tt-nav-btn.on { color: #fff; font-weight: 800; }
     .tt-plus-btn { width: 44px; height: 30px; border-radius: 10px; background: #fff; color: #000; font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: -3px 0 0 #25f4ee, 3px 0 0 #fe2c55; }
@@ -392,7 +389,6 @@
       </div>
     </div>
 
-    <!-- ===== iOS LOCK SCREEN ===== -->
     <div id="lock-screen" class="lock-screen hidden">
       <svg id="lock-wp-svg" viewBox="0 0 430 920" preserveAspectRatio="xMidYMid slice"></svg>
       <div class="lock-top-meta">
@@ -478,7 +474,6 @@
         <div class="search-pill" onclick="openApp('store', event)">بحث وتحميل من App Store</div>
       </section>
 
-      <!-- ===== CALCULATOR ===== -->
       <section id="app-calc" class="full-app hidden">
         <div>
           <div class="calc-top-bar">
@@ -532,7 +527,6 @@
         <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
       </section>
 
-      <!-- ===== TIKTOK ===== -->
       <section id="app-tiktok" class="full-app hidden">
         <div class="tt-wrap">
           <div class="tt-top-bar" id="tt-top-bar">
@@ -626,11 +620,10 @@
             <div class="tt-nav-btn" id="tt-nav-inbox" onclick="setTTTab('inbox')">INBX<span>الوارد</span><span class="app-badge hidden" data-badge="tiktok" style="top:-4px;left:6px;min-width:16px;height:16px;font-size:9.5px;"></span></div>
             <div class="tt-nav-btn" id="tt-nav-profile" onclick="setTTTab('profile')">PROF<span>الملف</span></div>
           </div>
-          <div class="app-home-bar" style="position:absolute;bottom:0;left:0;right:0;padding:4px 0 6px;background:transparent;" onclick="openApp('home')"><span></span></div>
+          <div class="app-home-bar" style="position:absolute;bottom:0;left:0;right:0;padding:3px 0 4px;background:transparent;" onclick="openApp('home')"><span></span></div>
         </div>
       </section>
 
-      <!-- ===== X ===== -->
       <section id="app-x" class="full-app hidden">
         <div class="x-shell">
           <div class="x-top-header">
@@ -668,7 +661,6 @@
         </div>
       </section>
 
-      <!-- ===== MILITARY ===== -->
       <section id="app-military" class="full-app hidden">
         <div class="row" style="justify-content:space-between;"><div class="title" style="color:#38bdf8;">التطبيق العسكري</div><button class="sm ghost" data-open="home">رجوع</button></div>
         <div class="list-item">
@@ -730,7 +722,6 @@
         <div class="app-home-bar" onclick="openApp('home')"><span></span></div>
       </section>
 
-      <!-- ===== PHONE ===== -->
       <section id="app-phone" class="full-app hidden">
         <div class="ph-shell">
           <div class="ph-top-bar">
@@ -777,7 +768,6 @@
         </div>
       </section>
 
-      <!-- ===== APP STORE ===== -->
       <section id="app-store" class="full-app hidden">
         <div class="row" style="justify-content:space-between;"><div class="title">App Store — تحميل التطبيقات</div><button class="sm ghost" data-open="home">رجوع</button></div>
         <div class="list-item" id="store-acc-box">
@@ -791,7 +781,6 @@
 
       <section id="app-rpstore" class="full-app hidden"><div class="row" style="justify-content:space-between;"><div class="title" style="color:#c084fc;">متجر | RP</div><button class="sm ghost" data-open="home">رجوع</button></div><div class="sub" id="rp-bal">الرصيد: $5,000</div><div id="rpstore-list" style="display:flex;flex-direction:column;gap:8px;"></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
 
-      <!-- ===== WHATSAPP ===== -->
       <section id="app-chat" class="full-app hidden">
         <div class="wa-shell">
           <div class="wa-top-header">
@@ -846,7 +835,6 @@
 
       <section id="app-robbery" class="full-app hidden"><div class="row" style="justify-content:space-between;"><div class="title" style="color:#f87171;">السرقة</div><button class="sm ghost" data-open="home">رجوع</button></div><div class="sub" id="rob-lock-status">متاح</div><div id="robbery-list"></div><div class="app-home-bar" onclick="openApp('home')"><span></span></div></section>
 
-      <!-- ===== iOS SETTINGS ===== -->
       <section id="app-settings" class="full-app hidden">
         <div class="row" style="justify-content:space-between;">
           <button class="sm ghost" data-open="home" style="background:rgba(28,28,30,.8);border-color:rgba(255,255,255,.14);">رجوع</button>
@@ -919,7 +907,6 @@
       </section>
     </div>
 
-    <!-- ===== DOCK ===== -->
     <nav class="dock">
       <button class="dock-app" onclick="openApp('phone', event)"><span class="app-badge hidden" data-badge="phone"></span><svg viewBox="0 0 100 100"><defs><linearGradient id="gPhone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gPhone)"/><path fill="#fff" d="M36 25c2 0 4 1 5 3l4 9c1 2 0 5-2 6l-4 3c3 6 8 11 14 14l3-4c2-2 4-3 6-2l9 4c2 1 3 3 3 5v7c0 3-3 6-6 6-25 0-44-19-44-44 0-3 3-6 6-6h6z"/></svg></button>
       <button class="dock-app" onclick="openApp('chat', event)"><span class="app-badge hidden" data-badge="chat"></span><svg viewBox="0 0 100 100"><defs><linearGradient id="gWa" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5cf67c"/><stop offset="100%" stop-color="#25d366"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#gWa)"/><path fill="#fff" d="M50 20c-16.5 0-30 13-30 29 0 5.3 1.5 10.4 4.2 14.8L20 80l16.7-4.1C40.8 78 45.3 79 50 79c16.5 0 30-13 30-29S66.5 20 50 20z"/><path fill="#25d366" d="M39 36c-1 0-3 1-3 3 0 6 4 13 9 18s12 9 18 9c2 0 3-2 3-3v-5c0-1-1-2-2-2l-6-2c-1 0-2 0-3 1l-2 3c-3-2-6-5-8-8l3-2c1-1 1-2 1-3l-2-6c0-1-1-2-2-2h-5z"/></svg></button>
@@ -961,7 +948,6 @@
       return { banned: false, count };
     }
 
-    /* ===== 12 iOS GRAPHIC WALLPAPERS ===== */
     const WALLPAPERS = [
       { id: "los_sky_wave", name: "موجات لوس", light: false, css: "linear-gradient(180deg, #0b1120 0%, #1d4ed8 46%, #38bdf8 100%)", svg: `<circle cx="340" cy="180" r="160" fill="#93c5fd" opacity=".32"/><path d="M0 640 Q120 530 220 650 T430 620 L430 920 L0 920 Z" fill="#0284c7" opacity=".55"/><path d="M0 730 Q150 640 280 740 T430 710 L430 920 L0 920 Z" fill="#0f172a" opacity=".45"/>` },
       { id: "ios_orb_purple", name: "بنفسجي iOS", light: false, css: "linear-gradient(160deg, #1e1b4b 0%, #090914 100%)", svg: `<ellipse cx="300" cy="240" rx="185" ry="155" fill="#7c3aed" opacity=".68"/><ellipse cx="120" cy="640" rx="210" ry="185" fill="#2563eb" opacity=".62"/><circle cx="290" cy="240" r="70" fill="#c4b5fd" opacity=".22"/>` },
@@ -1003,7 +989,6 @@
     ];
     const DOCK_APPS = ["phone", "chat", "store", "settings"];
 
-    /* ===== متجر RP الكامل مع الأسعار الجديدة ===== */
     const RP_ITEMS = [
       { id:"m11", name:"سلاح M11", price:0, locked:true, type:"weapon", cat:"معدات وأسلحة" },
       { id:"sns", name:"سلاح SNS", price:0, type:"weapon", cat:"معدات وأسلحة" },
@@ -1037,7 +1022,6 @@
     let calcCur="0", calcPrev=null, calcOpVal=null, calcResetNext=false, calcHistory=[];
     const downloadingApps = new Map();
 
-    /* ===== STRONG CLOUD BACKUP (SURVIVES YEARS) ===== */
     function saveLocalUserBackup(userObj) {
       if (!userObj || !userObj.phone) return;
       try {
@@ -1166,11 +1150,7 @@
       if (lockSvg) lockSvg.innerHTML = wp.svg || "";
     }
     function renderWallpaperGallery(){const cur=localStorage.getItem(WP_KEY)||"los_sky_wave";$("wp-gallery").innerHTML=WALLPAPERS.map(w=>`<div class="wp-tile" style="background:${w.css};outline:${cur===w.id?"2.5px solid #0a84ff":"none"};" onclick="setWp('${w.id}')"><svg viewBox="0 0 430 920" preserveAspectRatio="xMidYMid slice">${w.svg||""}</svg><span>${w.name}</span></div>`).join("");}
-    window.setWp = id => {
-      localStorage.setItem(WP_KEY, id);
-      if (me) { me.wallpaper = id; patchUser(me.phone, { wallpaper: id }); }
-      applyWp(); renderWallpaperGallery(); notify("الإعدادات","تم تغيير الخلفية وحفظها سحابياً",false,"msg","settings");
-    };
+    window.setWp = id => { localStorage.setItem(WP_KEY, id); if (me) { me.wallpaper = id; patchUser(me.phone, { wallpaper: id }); } applyWp(); renderWallpaperGallery(); notify("الإعدادات","تم تغيير الخلفية وحفظها سحابياً",false,"msg","settings"); };
     function applyLang(){const l=localStorage.getItem(LANG_KEY)||"ar";document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";$("set-lang").value=l;}
     function applyBrightness(){const b=Number(localStorage.getItem(BR_KEY)||1);document.documentElement.style.setProperty("--dim",String(Math.max(0,Math.min(0.65,1-b))));$("brightness-range").value=b;}
     $("brightness-range").oninput=e=>{localStorage.setItem(BR_KEY,e.target.value);applyBrightness();};
@@ -1182,7 +1162,6 @@
     $("home-bar").onclick=()=>openApp(me?"home":"auth");
     document.querySelectorAll("[data-open]").forEach(b=>b.onclick=ev=>openApp(b.dataset.open,ev));
 
-    /* ===== CALCULATOR ENGINE ===== */
     function renderCalc(){ $("calc-display").textContent = calcCur; $("calc-expr").textContent = calcPrev !== null && calcOpVal ? `${calcPrev} ${calcOpVal}` : ""; $("calc-hist-txt").textContent = calcHistory.length ? `آخر عملية: ${calcHistory[calcHistory.length-1]}` : "السجل الذكي: جاهز"; }
     window.calcNum = d => { if (calcResetNext || calcCur === "0") { calcCur = d; calcResetNext = false; } else if (calcCur.length < 15) calcCur += d; renderCalc(); };
     window.calcDot = () => { if (calcResetNext) { calcCur = "0."; calcResetNext = false; } else if (!calcCur.includes(".")) calcCur += "."; renderCalc(); };
@@ -1193,7 +1172,6 @@
     window.calcOp = op => { if (calcPrev !== null && !calcResetNext) calcEq(); calcPrev = Number(calcCur); calcOpVal = op; calcResetNext = true; renderCalc(); };
     window.calcEq = () => { if (calcPrev === null || !calcOpVal) return; const a = calcPrev, b = Number(calcCur); let res = b; if (calcOpVal === "+") res = a + b; else if (calcOpVal === "-") res = a - b; else if (calcOpVal === "*") res = a * b; else if (calcOpVal === "/") res = b === 0 ? "Error" : a / b; const sym = calcOpVal === "*" ? "×" : (calcOpVal === "/" ? "÷" : calcOpVal); if (res !== "Error") calcHistory.push(`${a} ${sym} ${b} = ${res}`); calcCur = res === "Error" ? "Error" : String(Number(res.toFixed(10))); calcPrev = null; calcOpVal = null; calcResetNext = true; renderCalc(); };
 
-    /* ===== STORE INSTALL PER ACCOUNT ===== */
     function getInst(){ if (me && Array.isArray(me.installedApps)) return new Set([...DOCK_APPS, ...me.installedApps]); try { const raw = JSON.parse(localStorage.getItem(INST_KEY) || "null"); return new Set(raw ? [...DOCK_APPS, ...raw] : DOCK_APPS); } catch { return new Set(DOCK_APPS); } }
     async function saveInst(s){ const arr = [...s].filter(id => !DOCK_APPS.includes(id)); localStorage.setItem(INST_KEY, JSON.stringify(arr)); if (me) { me.installedApps = arr; await patchUser(me.phone, { installedApps: arr }); } renderHome(); renderStore(); }
     function openCtx(id){ctxAppId=id;$("ctx-backdrop").classList.remove("hidden");}
@@ -1374,7 +1352,6 @@
     $("pin-no").onclick=()=>{localStorage.removeItem(PIN_KEY);openApp("home");};
     $("pin-setup-save").onclick=()=>{const p=($("pin-setup-input").value||"").replace(/\D/g,"");if(p.length!==4)return notify("القفل","4 أرقام مطلوبة");localStorage.setItem(PIN_KEY,p);openApp("home");};
 
-    /* ================= TIKTOK (NO DUPLICATES + CLOUD SYNC FOR ALL) ================= */
     window.syncActiveTTVideo=()=>{const feed=$("tt-snap-feed");if(!feed)return;const slides=[...feed.querySelectorAll(".tt-slide")],top=feed.scrollTop,h=feed.clientHeight||1;slides.forEach(sl=>{const v=sl.querySelector("video");if(!v)return;const active=Math.abs(sl.offsetTop-top)<h*0.45;if(active){v.muted=!ttSoundOn;if(v.paused)v.play().catch(()=>{});}else{if(!v.paused)v.pause();v.muted=true;}});};
     window.setTTTop=t=>{ttTop=t;["explore","friends","following","feed"].forEach(k=>$("tt-top-"+k).classList.toggle("on",k===t));loadTTFeed();};
     window.setTTTab=tab=>{ttTab=tab;if(tab!=="feed")muteAllTTVideos();["search","signup","inbox","profile","edit","upload"].forEach(k=>$("tt-page-"+k).classList.toggle("hidden",k!==tab));const isFeed=tab==="feed";$("tt-top-bar").classList.toggle("hidden",!isFeed);$("tt-snap-feed").classList.toggle("hidden",!isFeed);$("tt-progress-line").classList.toggle("hidden",!isFeed);$("tt-bottom-pill").classList.toggle("hidden",tab==="signup"||tab==="edit");["feed","friends","inbox","profile"].forEach(k=>$("tt-nav-"+k)?.classList.toggle("on",k===tab));if(tab==="feed")loadTTFeed();if(tab==="search")renderTTSearch();if(tab==="inbox")renderTTInbox();if(tab==="profile")renderTTProfile();if(tab==="edit")openTTEdit();};
@@ -1469,7 +1446,6 @@
       }finally{btn.disabled=false;btn.textContent="نشر المقطع الآن";}
     };
 
-    /* ================= X (WITH GLOBAL NOTIFICATIONS) ================= */
     window.setXTab=tab=>{xTab=tab;$("x-edit-box").classList.toggle("hidden",tab!=="profile");$("x-tab-feed-btn").classList.toggle("on",tab==="feed");$("x-tab-prof-btn").classList.toggle("on",tab==="profile");$("x-nav-home").classList.toggle("on",tab==="feed");$("x-nav-prof").classList.toggle("on",tab==="profile");loadX();};
     window.closePeerProfile=()=>{peerPhone="";$("x-peer-card").classList.add("hidden");};
     window.openPeerProfile=async phone=>{if(!phone)return;peerPhone=phone;const u=await getUser(phone);$("x-peer-card").classList.remove("hidden");$("x-peer-name").textContent=u?.name||phone;$("x-peer-meta").textContent=`${phone} • ${u?.role||"مواطن"}`;$("x-peer-stats").textContent=`${Object.keys(u?.followers||{}).length} متابع • ${Object.keys(u?.following||{}).length} متابَع`;$("x-peer-bio").textContent=u?.bio||"";setAva($("x-peer-ava"),u?.absherFace||u?.xAvatar,u?.name||phone);$("x-peer-follow").textContent=me?.following?.[phone]?"متابَع":"متابعة";};
@@ -1510,7 +1486,6 @@
       loadX();
     };
 
-    /* ================= WEBRTC & PHONE ================= */
     function cleanupRTC(){clearInterval(rtcPoll);rtcPoll=null;sentIce.clear();rtcStarted=false;if(pc){pc.close();pc=null;}if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null;}}
     async function startRTC(callId, peerPhone, isCaller){ cleanupRTC(); if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof RTCPeerConnection === "undefined") { $("call-voice-state").textContent = "المكالمة متصلة"; return; } try{ localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false }); localStream.getAudioTracks().forEach(t => t.enabled = !muted); pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] }); localStream.getTracks().forEach(t => pc.addTrack(t, localStream)); pc.ontrack = ev => { const aud = $("remote-audio"); if(aud && ev.streams[0]){ aud.srcObject = ev.streams[0]; aud.play().catch(()=>{}); $("call-voice-state").textContent = "متصل صوتياً"; } }; pc.onicecandidate = ev => { if (!ev.candidate) return; const sig = ev.candidate.candidate; if (sentIce.has(sig)) return; sentIce.add(sig); const role = isCaller ? "callerIce" : "calleeIce"; safeJson(`${DB}/ntrp_rtc/${callId}/${role}.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ev.candidate.toJSON()) }); }; if (isCaller) { const offer = await pc.createOffer(); await pc.setLocalDescription(offer); await safeJson(`${DB}/ntrp_rtc/${callId}/offer.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(offer) }); } else { const offer = await safeJson(`${DB}/ntrp_rtc/${callId}/offer.json`); if (offer) { await pc.setRemoteDescription(new RTCSessionDescription(offer)); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans); await safeJson(`${DB}/ntrp_rtc/${callId}/answer.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ans) }); } } const appliedIce = new Set(); rtcPoll = setInterval(async () => { if (!pc) return; if (isCaller && !pc.currentRemoteDescription) { const ans = await safeJson(`${DB}/ntrp_rtc/${callId}/answer.json`); if (ans) await pc.setRemoteDescription(new RTCSessionDescription(ans)).catch(()=>{}); } const icePath = isCaller ? "calleeIce" : "callerIce"; const iceMap = (await safeJson(`${DB}/ntrp_rtc/${callId}/${icePath}.json`)) || {}; for (const [k, c] of Object.entries(iceMap)) { if (!appliedIce.has(k) && c) { appliedIce.add(k); await pc.addIceCandidate(new RTCIceCandidate(c)).catch(()=>{}); } } }, 1200); rtcStarted = true; } catch { $("call-voice-state").textContent = "تعذر الوصول للميكروفون — اضغط تفعيل الصوت"; } }
     window.enableAudioOutput = () => { ensureAudioContext(); const aud=$("remote-audio"); if(aud){aud.muted=false;aud.volume=1;aud.play().catch(()=>{});} notify("الهاتف","تم تفعيل إخراج الصوت",false,"msg","phone"); };
@@ -1526,7 +1501,6 @@
     window.toggleSpeaker=()=>{speaker=!speaker;const aud=$("remote-audio");if(aud)aud.volume=speaker?1:0.7;$("spk-btn").querySelector("span:last-child").textContent=speaker?"شغال":"سبيكر";};
     function renderCallHistory(){$("call-history-list").innerHTML=(me?.callHistory||[]).slice().reverse().map(c=>`<div class="list-item" style="background:#1c1c1e;"><b>${esc(c.name)} (${esc(c.phone)})</b><div class="sub">${esc(c.dir)} • ${esc(c.time)}</div></div>`).join("")||`<div class="sub">لا يوجد سجل</div>`;}
 
-    /* ================= MILITARY & ROBBERY PAYOUT ================= */
     async function loadMilitaryApp(){
       if(!me)return;
       const isB=canAssignRanks(me);
@@ -1550,43 +1524,13 @@
           </div>
         </div>`).join("") || `<div class="sub">لا توجد سرقات قيد المتابعة</div>`;
     }
-    window.addManualMilitaryNumber = async () => {
-      if (!canAssignRanks(me)) return notify("العسكري", "هذه الصلاحية خاصة ببطران الخالد فقط", true, "msg", "military");
-      const p = norm($("mil-manual-phone").value);
-      const rank = $("mil-rank-select").value;
-      if (!p) return notify("العسكري", "أدخل رقم جوال صحيح", true, "msg", "military");
-      await patchUser(p, { phone: p, name: `جوال ${p}`, role: "عسكري", milRank: rank, milAccess: true });
-      $("mil-manual-phone").value = "";
-      notify("العسكري", `تمت إضافة ${p} ومنح رتبة ${rank}`, false, "msg", "military");
-      await loadMilitaryApp();
-      $("mil-target-user").value = p;
-    };
-    window.callCenterDispatch = async () => {
-      if (!me) return;
-      const id = "disp_" + Date.now();
-      const msg = `نداء مركز من ${me.milRank || "عسكري"} ${me.name} — الحالة: ${$("mil-patrol-status").value}`;
-      await safeJson(`${DB}/ntrp_mil_dispatch.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, by: me.name, rank: me.milRank || "عسكري", text: msg, ts: Date.now() }) });
-      seenDispatchId = id;
-      notify("نداء مركز", msg, true, "alert", "military");
-    };
+    window.addManualMilitaryNumber = async () => { if (!canAssignRanks(me)) return notify("العسكري", "هذه الصلاحية خاصة ببطران الخالد فقط", true, "msg", "military"); const p = norm($("mil-manual-phone").value); const rank = $("mil-rank-select").value; if (!p) return notify("العسكري", "أدخل رقم جوال صحيح", true, "msg", "military"); await patchUser(p, { phone: p, name: `جوال ${p}`, role: "عسكري", milRank: rank, milAccess: true }); $("mil-manual-phone").value = ""; notify("العسكري", `تمت إضافة ${p} ومنح رتبة ${rank}`, false, "msg", "military"); await loadMilitaryApp(); $("mil-target-user").value = p; };
+    window.callCenterDispatch = async () => { if (!me) return; const id = "disp_" + Date.now(); const msg = `نداء مركز من ${me.milRank || "عسكري"} ${me.name} — الحالة: ${$("mil-patrol-status").value}`; await safeJson(`${DB}/ntrp_mil_dispatch.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, by: me.name, rank: me.milRank || "عسكري", text: msg, ts: Date.now() }) }); seenDispatchId = id; notify("نداء مركز", msg, true, "alert", "military"); };
     window.setPatrolStatus=async st=>{if(me)await patchUser(me.phone,{milPatrol:st});notify("العسكري",st,false,"msg","military");};
     window.sendEmergencyCall=async()=>{if(me)await safeJson(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place:"نداء طوارئ",by:me.name,phone:me.phone,ts:Date.now()})});notify("العسكري","نداء طوارئ",true,"alert","military");};
     window.assignMilitaryRank=async(grantAccess=true)=>{if(!canAssignRanks(me))return notify("العسكري","هذه الصلاحية خاصة ببطران الخالد فقط",true,"msg","military");const target=$("mil-target-user").value,rank=$("mil-rank-select").value;if(!target)return notify("العسكري","اختر لاعباً أولاً",true,"msg","military");await patchUser(target,{role:"عسكري",milRank:rank,milAccess:!!grantAccess});notify("العسكري",`تم فتح التطبيق ومنح رتبة ${rank}`,false,"msg","military");loadMilitaryApp();};
     window.revokeMilitaryAccess=async()=>{if(!canAssignRanks(me))return notify("العسكري","هذه الصلاحية خاصة ببطران الخالد فقط",true,"msg","military");const target=$("mil-target-user").value;if(!target)return notify("العسكري","اختر لاعباً أولاً",true,"msg","military");if(norm(target)==="0557455780")return notify("العسكري","لا يمكن سحب صلاحية بطران الخالد",true,"msg","military");await patchUser(target,{milAccess:false,role:"مواطن"});notify("العسكري","تم سحب صلاحية التطبيق العسكري",false,"msg","military");loadMilitaryApp();};
-    window.confirmRobberyResult=async(id,rp,ok)=>{
-      const amtInput = $("rob-amt-" + id);
-      const payout = Math.max(0, Number(amtInput?.value || 25000));
-      if(ok && rp){
-        const r=await getUser(rp);
-        if(r && !hasInfiniteMoney(r)){
-          const newBal = Number(r.balance||0) + payout;
-          await patchUser(rp,{balance:newBal,lastRobberyPayout:payout});
-        }
-      }
-      await safeJson(`${DB}/ntrp_alerts/${id}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({robStatus:ok?"success":"failed",payout:ok?payout:0})});
-      notify("السرقات", ok ? `تم اعتماد نجاح السرقة وتحويل $${payout.toLocaleString()} تلقائياً` : "تم تسجيل فشل السرقة", false, "rob", "military");
-      loadMilitaryApp();
-    };
+    window.confirmRobberyResult=async(id,rp,ok)=>{ const amtInput = $("rob-amt-" + id); const payout = Math.max(0, Number(amtInput?.value || 25000)); if(ok && rp){ const r=await getUser(rp); if(r && !hasInfiniteMoney(r)){ const newBal = Number(r.balance||0) + payout; await patchUser(rp,{balance:newBal,lastRobberyPayout:payout}); } } await safeJson(`${DB}/ntrp_alerts/${id}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({robStatus:ok?"success":"failed",payout:ok?payout:0})}); notify("السرقات", ok ? `تم اعتماد نجاح السرقة وتحويل $${payout.toLocaleString()} تلقائياً` : "تم تسجيل فشل السرقة", false, "rob", "military"); loadMilitaryApp(); };
 
     window.setJobTab=t=>{["mil","taxi","alerts"].forEach(k=>{$("job-view-"+k).classList.toggle("hidden",k!==t);$("job-tab-"+k).classList.toggle("ghost",k!==t);});if(t==="mil")loadMilitaryApps();if(t==="taxi")loadTaxiRides();if(t==="alerts")renderSmartInbox();};
     window.submitMilitaryApp=async()=>{if(!me)return;await safeJson(`${DB}/ntrp_job_apps.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("mil-name").value||me.name,age:$("mil-age").value,exp:$("mil-exp").value,phone:me.phone,status:"pending",ts:Date.now()})});broadcastCloudAlert("الوظائف", me.name, "قدم طلب التحاق بالقطاع العسكري", "jobs");loadMilitaryApps();};
@@ -1595,7 +1539,6 @@
     window.requestTaxiRide=async()=>{if(!me)return;await safeJson(`${DB}/ntrp_taxi_rides.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({riderPhone:me.phone,pickup:$("taxi-pickup").value,dropoff:$("taxi-dropoff").value,fare:Number($("taxi-fare").value||250),status:"open",ts:Date.now()})});loadTaxiRides();};
     async function loadTaxiRides(){const d=(await safeJson(`${DB}/ntrp_taxi_rides.json`))||{};$("taxi-rides-list").innerHTML=Object.entries(d).reverse().map(([id,r])=>`<div class="list-item"><b>${esc(r.pickup)} ← ${esc(r.dropoff)} ($${r.fare})</b></div>`).join("");}
 
-    /* ================= WHATSAPP, RPSTORE, ROBBERY, BANK, ABSHER ================= */
     window.toggleWaProfile=()=>{$("wa-profile-card").classList.toggle("hidden");renderWaProfile();};
     window.focusWaAdd=()=>{setChatTab("dm");$("dm-new-phone")?.focus();};
     window.callWaPeer=()=>{if(dmPeer)startCall(dmPeer,$("dm-thread-title").textContent);};
@@ -1610,151 +1553,135 @@
     async function renderGroupBuddiesPicker(){await refreshPlayersCache();$("grp-buddies-picker").innerHTML=allPlayersCache.filter(u=>u.phone!==me?.phone).map(u=>`<button type="button" class="sm ${selectedGroupMembers.has(u.phone)?"ok":"ghost"}" onclick="toggleGrpMember('${u.phone}')">${esc(u.name)}</button>`).join("");}
     window.toggleGrpMember=p=>{if(selectedGroupMembers.has(p))selectedGroupMembers.delete(p);else selectedGroupMembers.add(p);renderGroupBuddiesPicker();};
     window.createGroup=async()=>{const n=$("grp-name").value.trim();if(!n||!me)return;const id="grp_"+Date.now(),members=[...new Set([me.phone,...selectedGroupMembers,...($("grp-members-inp").value||"").split(/[,،\s]+/).map(norm).filter(Boolean)])];await safeJson(`${DB}/ntrp_groups/${id}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,owner:me.phone,members,ts:Date.now()})});$("grp-name").value="";$("grp-members-inp").value="";selectedGroupMembers.clear();await loadGroups();};
-    async function loadGroups(){const d=(await safeJson(`${DB}/ntrp_groups.json`))||{},my=Object.entries(d).filter(([,g])=>g&&(g.owner===me?.phone||(g.members||[]).includes(me?.phone)));$("grp-select").innerHTML=my.map(([id,g])=>`<option value="${id}">${esc(g.name)}</option>`).join("");$("grp-list").innerHTML=my.map(([id,g])=>`<button class="wa-chat-row" onclick="openGroupThread('${id}','${esc(g.name)}')"><div class="ava" style="background:#005c4b;">${esc((g.name||"G").slice(0,2))}</div><div style="flex:1;"><b>${esc(g.name)}</b><div class="sub">${(g.members||[]).length} أعضاء</div></div></button>`).join("");}
-    window.openGroupThread=(id,n)=>{$("grp-select").value=id;$("chat-box").classList.remove("hidden");$("chat-form").classList.remove("hidden");loadChat();};
-    async function loadChat(){if(!me)return;let url="";if(chatTab==="dm"){if(!dmPeer)return;url=`${DB}/ntrp_dm/${[norm(me.phone),norm(dmPeer)].sort().join("_")}.json`;}else{const g=$("grp-select").value;if(!g)return;url=`${DB}/ntrp_group_msgs/${g}.json`;}const d=(await safeJson(url))||{};$("chat-box").innerHTML=Object.values(d).sort((a,b)=>a.ts-b.ts).map(m=>{const isMe=norm(m.phone)===norm(me.phone);return `<div class="wa-msg ${isMe?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)} ${isMe?`<span class="wa-ticks">✓✓</span>`:""}</div>`;}).join("");$("chat-box").scrollTop=$("chat-box").scrollHeight;}
-    $("chat-form").onsubmit=async e=>{e.preventDefault();const t=$("chat-input").value.trim();if(!t||!me)return;$("chat-input").value="";let url="";if(chatTab==="dm"){if(!dmPeer)return;url=`${DB}/ntrp_dm/${[norm(me.phone),norm(dmPeer)].sort().join("_")}.json`;}else{const g=$("grp-select").value;if(!g)return;url=`${DB}/ntrp_group_msgs/${g}.json`;}await safeJson(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:me.name,phone:me.phone,text:t,ts:Date.now()})});loadChat();};
-
-    async function loadHaraj(){const d=(await safeJson(`${DB}/ntrp_haraj.json`))||{};$("haraj-list").innerHTML=Object.values(d).reverse().map(a=>`<div class="list-item"><b>${esc(a.title)} (${esc(a.price)})</b><div class="sub">${esc(a.by)}</div></div>`).join("");}
-    $("haraj-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const t=$("haraj-title").value,p=$("haraj-price").value;await safeJson(`${DB}/ntrp_haraj.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:t,type:$("haraj-type").value,price:p,by:me.name,ts:Date.now()})});broadcastCloudAlert("حراج", me.name, `إعلان جديد: ${t} (${p})`, "haraj");e.target.reset();loadHaraj();};
+    async function loadGroups(){const d=(await safeJson(`${DB}/ntrp_groups.json`))||{},my=Object.entries(d).filter(([,g])=>g&&(g.owner===me?.phone||(g.members||[]).includes(me?.phone)));$("grp-select").innerHTML=my.map(([id,g])=>`<option value="${id}">${esc(g.name)}</option>`).join("");$("grp-list").innerHTML=my.map(([id,g])=>`<button class="wa-chat-row" onclick="openGroupThread('${id}')"><div class="ava" style="background:#1f2c34;">GRP</div><div style="flex:1;min-width:0;"><b>${esc(g.name)}</b><div class="sub">${(g.members||[]).length} أعضاء</div></div></button>`).join("");if(my.length){$("chat-box").classList.remove("hidden");$("chat-form").classList.remove("hidden");loadChat();}}
+    window.openGroupThread=id=>{$("grp-select").value=id;$("chat-box").classList.remove("hidden");$("chat-form").classList.remove("hidden");loadChat();};
+    async function loadChat(){if(!me)return;let url="";if(chatTab==="dm"){if(!dmPeer)return;url=`${DB}/ntrp_dm/${[norm(me.phone),norm(dmPeer)].sort().join("_")}.json`;}else{const gid=$("grp-select").value;if(!gid)return;url=`${DB}/ntrp_group_msgs/${gid}.json`;}const d=(await safeJson(url))||{};$("chat-box").innerHTML=Object.values(d).sort((a,b)=>a.ts-b.ts).map(m=>`<div class="wa-msg ${norm(m.phone)===norm(me.phone)?"me":""}"><b>${esc(m.name)}:</b> ${esc(m.text)}<span class="wa-ticks">✓✓</span></div>`).join("");$("chat-box").scrollTop=$("chat-box").scrollHeight;}
+    $("chat-form").onsubmit=async e=>{e.preventDefault();const t=$("chat-input").value.trim();if(!t||!me)return;$("chat-input").value="";const payload={name:me.name,phone:norm(me.phone),text:t,ts:Date.now()};if(chatTab==="dm"){if(!dmPeer)return;await safeJson(`${DB}/ntrp_dm/${[norm(me.phone),norm(dmPeer)].sort().join("_")}.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});await broadcastCloudAlert("واتساب", me.name, `رسالة جديدة إلى ${dmPeer}: ${t}`, "chat");}else{const gid=$("grp-select").value;if(!gid)return;await safeJson(`${DB}/ntrp_group_msgs/${gid}.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});await broadcastCloudAlert("واتساب", me.name, `رسالة في قروب: ${t}`, "chat");}loadChat();};
 
     function renderRPStore(){
-      const cats = ["معدات وأسلحة", "السيارات", "الحقيبة"];
-      $("rpstore-list").innerHTML = cats.map(cat => {
-        const items = RP_ITEMS.filter(i => i.cat === cat);
-        return `<div class="rp-cat-lbl">${cat}</div>` + items.map(i => {
-          const ownedCount = me?.bag?.[i.id] || 0;
-          return `<div class="list-item"><div class="list-head"><div><b>${i.name}</b>${ownedCount?` <span class="sub" style="color:#4ade80;">(معك: ${ownedCount})</span>`:""}</div><button class="sm ${i.locked?"ghost":""}" ${i.locked?"disabled":""} onclick="buyRPItem('${i.id}')">${i.locked?"مقفول":(i.price?fmtPrice(i.price):"مجاني")}</button></div></div>`;
-        }).join("");
-      }).join("");
+      const cats=["معدات وأسلحة","الحقيبة","السيارات"];
+      $("rpstore-list").innerHTML=cats.map(cat=>`<div class="rp-cat-lbl">${cat}</div>`+RP_ITEMS.filter(it=>it.cat===cat).map(it=>{
+        const locked=it.locked&&!isBatran(me),owned=!!me?.bag?.[it.id],can=hasInfiniteMoney(me)||(Number(me?.balance||0)>=it.price);
+        return `<div class="list-item"><div class="list-head"><b>${esc(it.name)}</b><span class="sub">${it.price===0?"مجاني":fmtPrice({balance:it.price})}</span></div><button class="sm ${owned?"ghost":"ok"}" ${locked||owned||!can?"disabled":""} onclick="buyRPItem('${it.id}')">${locked?"مغلق":(owned?"مملوك":"شراء")}</button></div>`;
+      }).join("")).join("");
     }
-    window.buyRPItem=async id=>{
-      const it=RP_ITEMS.find(x=>x.id===id);
-      if(!it||it.locked||!me)return;
-      if(!hasInfiniteMoney(me)&&Number(me.balance||0)<it.price)return notify("متجر | RP",`رصيدك غير كافٍ — المطلوب ${fmtPrice(it.price)}`,true,"msg","rpstore");
-      if(!hasInfiniteMoney(me))me.balance-=it.price;
-      me.bag={...(me.bag||{})};
-      me.bag[id]=(me.bag[id]||0)+1;
-      await patchUser(me.phone,{balance:me.balance,bag:me.bag});
-      renderMe();renderRPStore();
-      notify("متجر | RP",`تم شراء ${it.name} بنجاح وحفظه في حسابك`,false,"msg","rpstore");
-    };
-    function renderRobbery(){$("robbery-list").innerHTML=ROBBERIES.map((r,i)=>`${i>0?`<div class="rob-gap"></div>`:""}<div class="list-item"><div class="list-head"><b>${r}</b><button class="sm danger" onclick="doRobbery('${r}')">سرقة</button></div></div>`).join("");}
-    window.doRobbery=async place=>{if(!me)return;if(Date.now()<robUntil)return notify("السرقة","انتظر 4 دقائق",true,"rob","robbery");robUntil=Date.now()+ROB_MS;await safeJson(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place,by:me.name,phone:me.phone,ts:Date.now()})});broadcastCloudAlert("بلاغ سرقة", me.name, `جاري تنفيذ ${place}`, "robbery");notify("السرقة",`تم بدء ${place}`,true,"rob","robbery");};
+    window.buyRPItem=async id=>{const it=RP_ITEMS.find(x=>x.id===id);if(!it||!me)return;if(it.locked&&!isBatran(me))return notify("متجر RP","مغلق",true,"msg","rpstore");if(!hasInfiniteMoney(me)){if(Number(me.balance||0)<it.price)return notify("متجر RP","الرصيد غير كافٍ",true,"msg","rpstore");me.balance=Number(me.balance)-it.price;}me.bag={...(me.bag||{}),[id]:true};await patchUser(me.phone,{balance:hasInfiniteMoney(me)?undefined:me.balance,bag:me.bag});renderMe();renderRPStore();notify("متجر RP",`تم شراء ${it.name}`,false,"msg","rpstore");};
 
-    /* ================= ABSHER FACE VERIFICATION + 1 HOUR COOLDOWN ================= */
-    function renderAbsherProfile() {
+    function renderTxHistory(){const h=(me?.txHistory||[]).slice().reverse();$("tx-history").innerHTML=h.length?h.map(x=>`<div class="list-item"><div class="list-head"><b>${esc(x.dir)} ${esc(x.peer)}</b><span>$${Number(x.amt||0).toLocaleString()}</span></div><div class="sub">${esc(x.time||"")}</div></div>`).join(""):`<div class="sub">لا توجد تحويلات بعد</div>`;}
+    $("tx-send").onclick=async()=>{
+      if(txBusy||!me)return;const to=norm($("tx-to").value),amt=Number($("tx-amt").value);
+      if(!to||!Number.isFinite(amt)||amt<=0){$("tx-status").textContent="أدخل رقم مستلم ومبلغ صحيح";return;}
+      if(to===norm(me.phone)){$("tx-status").textContent="لا يمكن التحويل لنفس الرقم";return;}
+      if(!hasInfiniteMoney(me)&&Number(me.balance||0)<amt){$("tx-status").textContent="الرصيد غير كافٍ";return;}
+      txBusy=true;$("tx-send").disabled=true;$("tx-status").textContent="جاري التحويل...";
+      try{
+        const rec=await getUser(to);
+        if(!hasInfiniteMoney(me)){me.balance=Number(me.balance)-amt;await patchUser(me.phone,{balance:me.balance});}
+        if(rec&&!hasInfiniteMoney(rec)){const recHist=[...(rec.txHistory||[]),{dir:"وارد من",peer:me.phone,amt,time:nowTime()}];await patchUser(to,{balance:Number(rec.balance||0)+amt,txHistory:recHist});}
+        me.txHistory=[...(me.txHistory||[]),{dir:"صادر إلى",peer:to,amt,time:nowTime()}];
+        await patchUser(me.phone,{txHistory:me.txHistory});
+        $("tx-to").value="";$("tx-amt").value="";renderMe();renderTxHistory();
+        $("tx-status").textContent=`تم تحويل $${amt.toLocaleString()} إلى ${to}`;
+        await broadcastCloudAlert("بنك نايت تاون", me.name, `حول $${amt.toLocaleString()} إلى ${to}`, "bank");
+      }finally{txBusy=false;$("tx-send").disabled=false;}
+    };
+
+    function renderAbsherLockState(){
+      const until = Number(me?.absherLockUntil || 0);
+      const rem = Math.max(0, until - Date.now());
+      const locked = rem > 0 && !isBatran(me);
+      if ($("absher-lock-timer")) {
+        $("absher-lock-timer").textContent = locked
+          ? `مقفل مؤقتاً — باقي ${Math.floor(rem / 60000)}:${String(Math.floor((rem % 60000) / 1000)).padStart(2, "0")}`
+          : "حالة التعديل: متاح";
+      }
+      if ($("absher-save")) $("absher-save").disabled = locked;
+    }
+    function renderAbsherProfile(){
       if (!me) return;
+      $("absher-id-name").textContent = me.name || "---";
+      $("absher-id-meta").textContent = `رقم الجوال: ${me.phone || "---"} • الهوية: ${me.nationalId || "غير مسجل"}`;
+      setAva($("absher-face-ava"), me.absherFace || me.xAvatar || me.waAvatar, me.name || "ID");
       $("absher-name").value = me.name || "";
       $("absher-phone").value = me.phone || "";
       $("absher-nid").value = me.nationalId || "";
-      $("absher-id-name").textContent = me.name || "---";
-      $("absher-id-meta").textContent = `رقم الجوال: ${me.phone || "---"} • الهوية: ${me.nationalId || "غير مسجلة"}`;
-      setAva($("absher-face-ava"), me.absherFace || "", me.name || "ID");
+      absherFaceDraft = me.absherFace || "";
       renderAbsherLockState();
     }
-    function renderAbsherLockState() {
-      const btn = $("absher-save"), lbl = $("absher-lock-timer");
-      if (!btn || !lbl) return;
-      const last = Number(me?.absherLastEditTs || 0);
-      const rem = Math.max(0, (last + ABSHER_LOCK_MS) - Date.now());
-      if (rem > 0) {
-        const mins = Math.floor(rem / 60000), secs = Math.floor((rem % 60000) / 1000);
-        lbl.textContent = `مغلق للتعديل لمدة: ${mins}:${String(secs).padStart(2,"0")}`;
-        lbl.style.color = "#fca5a5";
-        btn.disabled = true;
-      } else {
-        lbl.textContent = "حالة التعديل: متاح (يتطلب صورة الوجه)";
-        lbl.style.color = "#6ee7b7";
-        btn.disabled = false;
-      }
-    }
-    window.previewAbsherFace = inp => readFileAsDataUrl(inp, url => {
-      if (!url) return;
-      absherFaceDraft = url;
-      setAva($("absher-face-ava"), url, me?.name || "ID");
-    });
-    $("absher-save").onclick = async () => {
-      if (!me) return;
-      const last = Number(me.absherLastEditTs || 0);
-      if (Date.now() < last + ABSHER_LOCK_MS) return notify("أبشر", "لا يمكنك تعديل الهوية قبل مرور ساعة كاملة", true, "alert", "absher");
-      const n = ($("absher-name").value || "").trim(), np = norm($("absher-phone").value), nid = ($("absher-nid").value || "").trim();
-      if (!n || !np) return notify("أبشر", "أكمل الاسم ورقم الجوال", true, "msg", "absher");
-      const face = absherFaceDraft || me.absherFace || "";
-      if (!face) return notify("أبشر", "يجب إرفاق صورة الوجه للتحقق وتحديث الهوية", true, "alert", "absher");
-      const old = me.phone;
-      me.name = n; me.phone = np; me.nationalId = nid; me.absherFace = face; me.absherLastEditTs = Date.now();
-      absherFaceDraft = "";
-      if (np !== old) {
-        await safeJson(`${DB}/ntrp_users/${encodeURIComponent(np)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...me, balance: hasInfiniteMoney(me) ? 0 : me.balance }) });
-        localStorage.setItem(S_KEY, np);
-      } else {
-        await patchUser(np, { name: n, nationalId: nid, absherFace: face, absherLastEditTs: me.absherLastEditTs });
-      }
-      renderMe(); renderAbsherProfile();
-      notify("أبشر", "تم تحديث الهوية بصورة الوجه وقفل التعديل لمدة ساعة", false, "msg", "absher");
+    window.previewAbsherFace = inp => readFileAsDataUrl(inp, url => { if (url) { absherFaceDraft = url; setAva($("absher-face-ava"), url, me?.name || "ID"); } });
+    $("absher-save").onclick=async()=>{
+      if(!me)return;
+      const until = Number(me.absherLockUntil || 0);
+      if (Date.now() < until && !isBatran(me)) return notify("أبشر", "تغيير الهوية مقفل لمدة ساعة بعد آخر تحديث", true, "msg", "absher");
+      const name=($("absher-name").value||"").trim()||me.name, phone=norm($("absher-phone").value)||me.phone, nid=($("absher-nid").value||"").trim();
+      const face = absherFaceDraft || me.absherFace || me.xAvatar || me.waAvatar || "";
+      if (!face) return notify("أبشر", "إرفاق صورة الوجه إلزامي لتأكيد الهوية", true, "msg", "absher");
+      const lockUntil = Date.now() + ABSHER_LOCK_MS;
+      Object.assign(me, { name, phone, nationalId: nid, absherFace: face, absherLockUntil: lockUntil });
+      await patchUser(phone, { name, phone, nationalId: nid, absherFace: face, absherLockUntil: lockUntil });
+      renderMe(); renderAbsherProfile(); renderSettingsAccount();
+      notify("أبشر", "تم تحديث الهوية والتحقق من الوجه (قفل ساعة)", false, "msg", "absher");
     };
 
-    function renderTxHistory(){$("tx-history").innerHTML=(me?.txHistory||[]).slice().reverse().map(t=>`<div class="list-item"><b>${esc(t.type)} $${Number(t.amount).toLocaleString()}</b><div class="sub">${esc(t.peer)} • ${esc(t.time)}</div></div>`).join("")||`<div class="sub">لا توجد تحويلات</div>`;}
-    $("tx-send").onclick=async()=>{if(txBusy||!me)return;const to=norm($("tx-to").value),amt=Number($("tx-amt").value);if(!to||amt<=0)return;txBusy=true;try{const r=await getUser(to);if(!r)return $("tx-status").textContent="الرقم غير موجود";if(!hasInfiniteMoney(me)&&Number(me.balance||0)<amt)return $("tx-status").textContent="الرصيد غير كافٍ";if(!hasInfiniteMoney(me))me.balance-=amt;me.txHistory=me.txHistory||[];me.txHistory.push({type:"تحويل",amount:amt,peer:to,time:nowTime()});await Promise.all([patchUser(me.phone,{balance:me.balance,txHistory:me.txHistory}),patchUser(to,{balance:(Number(r.balance||0)+amt)})]);$("tx-status").textContent="تم التحويل بنجاح";renderMe();renderTxHistory();}finally{txBusy=false;}};
+    function renderRobbery(){const locked=Date.now()<robUntil;$("robbery-list").innerHTML=ROBBERIES.map((p,i)=>`<div class="list-item"><div class="list-head"><b>${esc(p)}</b><button class="sm danger" ${locked?"disabled":""} onclick="doRobbery('${esc(p)}')">بلاغ سرقة</button></div></div>${i===4?`<div class="rob-gap"></div>`:""}`).join("");}
+    window.doRobbery=async place=>{if(!me||Date.now()<robUntil)return;robUntil=Date.now()+ROB_MS;renderRobbery();await safeJson(`${DB}/ntrp_alerts.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place,by:me.name,phone:me.phone,ts:Date.now()})});await broadcastCloudAlert("بلاغ سرقة", me.name, `بلاغ سرقة في ${place}`, "robbery");notify("السرقة",`تم إرسال بلاغ ${place} للعسكريين`,true,"rob","robbery");};
 
-    $("save-settings").onclick=()=>{localStorage.setItem(LANG_KEY,$("set-lang").value);localStorage.setItem(SIM_KEY,$("set-sim").value);localStorage.setItem(SND_KEY,$("set-sound").value);const p=($("set-pin").value||"").replace(/\D/g,"");if(p.length===4)localStorage.setItem(PIN_KEY,p);else if(!p)localStorage.removeItem(PIN_KEY);applyLang();updateSimBadge();notify("الإعدادات","تم الحفظ",false,"msg","settings");};
-    $("logout-btn").onclick=()=>{me=null;localStorage.removeItem(S_KEY);openApp("auth");};
+    async function loadHaraj(){const d=(await safeJson(`${DB}/ntrp_haraj.json`))||{};$("haraj-list").innerHTML=Object.entries(d).reverse().map(([,a])=>`<div class="list-item"><b>${esc(a.title)}</b><div class="sub">${esc(a.type)} • ${esc(a.price)} • ${esc(a.by)}</div></div>`).join("");}
+    $("haraj-form").onsubmit=async e=>{e.preventDefault();if(!me)return;const title=$("haraj-title").value.trim(),type=$("haraj-type").value.trim(),price=$("haraj-price").value.trim();await safeJson(`${DB}/ntrp_haraj.json`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,type,price,by:me.name,ts:Date.now()})});$("haraj-title").value="";$("haraj-type").value="";$("haraj-price").value="";await broadcastCloudAlert("حراج", me.name, `إعلان جديد: ${title} (${price})`, "haraj");loadHaraj();};
 
-    async function pollAll(){
-      if(pollBusy)return;pollBusy=true;
+    $("save-settings").onclick=async()=>{localStorage.setItem(LANG_KEY,$("set-lang").value);localStorage.setItem(SIM_KEY,$("set-sim").value);localStorage.setItem(SND_KEY,$("set-sound").value);const p=($("set-pin").value||"").replace(/\D/g,"");if(p.length===4)localStorage.setItem(PIN_KEY,p);if(me){const patch={lang:$("set-lang").value,sim:$("set-sim").value,sound:$("set-sound").value,wallpaper:localStorage.getItem(WP_KEY)||"los_sky_wave"};Object.assign(me,patch);await patchUser(me.phone,patch);}applyLang();updateSimBadge();notify("الإعدادات","تم حفظ الإعدادات",false,"msg","settings");};
+    $("logout-btn").onclick=()=>{if(me)saveLocalUserBackup(me);localStorage.removeItem(S_KEY);me=null;openApp("auth");};
+
+    async function pollCloud(){
+      if(!me||pollBusy||!simOn())return;pollBusy=true;
       try{
-        const [em, al, bc, disp, inc] = await Promise.all([
-          safeJson(`${DB}/ntrp_emergency.json`),
-          safeJson(`${DB}/ntrp_alerts.json`),
-          safeJson(`${DB}/ntrp_broadcasts.json`),
-          safeJson(`${DB}/ntrp_mil_dispatch.json`),
-          me ? safeJson(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`) : null
-        ]);
-        if(em&&em.id&&em.id!==seenAlertId){seenAlertId=em.id;showEmergencyOverlay(em.type);}
-        if(al){const last=Object.entries(al).pop();if(last&&last[0]!==seenCityAlertId){seenCityAlertId=last[0];notify("بلاغ سرقة",`${last[1].place} — ${last[1].by}`,true,"rob","robbery");}}
-        if(bc&&bc.id&&bc.id!==seenBroadcastId){
+        const fresh=await getUser(me.phone);
+        if(fresh){
+          const prevRole=me.role,prevAccess=me.milAccess,prevRank=me.milRank;
+          me={...me,...fresh,balance:hasInfiniteMoney(me)?Infinity:Number(fresh.balance??me.balance??5000)};
+          if(fresh.wallpaper && fresh.wallpaper !== localStorage.getItem(WP_KEY)) { localStorage.setItem(WP_KEY, fresh.wallpaper); applyWp(); }
+          if(Array.isArray(fresh.installedApps)) localStorage.setItem(INST_KEY, JSON.stringify(fresh.installedApps));
+          if(prevRole!==me.role||prevAccess!==me.milAccess||prevRank!==me.milRank){renderHome();renderMe();}
+        }
+        const calls=(await safeJson(`${DB}/ntrp_calls/${encodeURIComponent(me.phone)}.json`));
+        if(calls&&calls.status==="ringing"&&calls.id!==seenCallId){seenCallId=calls.id;incomingCallObj=calls;$("inc-caller").textContent=`${calls.fromName} (${calls.fromPhone})`;$("incoming-call").classList.remove("hidden");playSmartTone("alert");}
+        const em=await safeJson(`${DB}/ntrp_emergency.json`);
+        if(em&&em.id&&em.id!==seenAlertId&&(Date.now()-Number(em.ts||0))<60000){seenAlertId=em.id;showEmergencyOverlay(em.type||"warn");}
+        const disp=await safeJson(`${DB}/ntrp_mil_dispatch.json`);
+        if(disp&&disp.id&&disp.id!==seenDispatchId&&(Date.now()-Number(disp.ts||0))<60000&&canOpenMilitary(me)){seenDispatchId=disp.id;notify("نداء مركز",disp.text||"نداء عسكري جديد",true,"alert","military");}
+        const bc=await safeJson(`${DB}/ntrp_broadcasts.json`);
+        if(bc&&bc.id&&bc.id!==seenBroadcastId&&(Date.now()-Number(bc.ts||0))<90000){
           seenBroadcastId=bc.id;
-          if(!me || bc.by !== me.name) notify(bc.app||"Night Town", `${bc.by}: ${bc.text}`, false, bc.targetAppId==="tiktok"?"tiktok":"msg", bc.targetAppId||"");
+          if(norm(bc.by)!==norm(me.name)){
+            const tApp = bc.targetAppId || resolveAppIdFromLabel(bc.app || "");
+            if(tApp && currentApp !== tApp) SmartBadge.inc(tApp, 1);
+            notify(bc.app || "Night Town", `${bc.by}: ${bc.text}`, false, tApp==="tiktok"?"tiktok":"msg", tApp);
+          }
         }
-        if(disp&&disp.id&&disp.id!==seenDispatchId){seenDispatchId=disp.id;if(me&&canOpenMilitary(me))notify("نداء مركز عسكري",disp.text,true,"alert","military");}
-        if(me && simOn() && inc && inc.id && inc.id!==seenCallId && inc.status==="ringing"){seenCallId=inc.id;incomingCallObj=inc;$("inc-caller").textContent=`${inc.fromName} (${inc.fromPhone})`;$("incoming-call").classList.remove("hidden");playSmartTone("alert");SmartBadge.inc("phone", 1);}
+        const alerts=(await safeJson(`${DB}/ntrp_alerts.json`))||{};
+        const latest=Object.entries(alerts).sort((a,b)=>(b[1]?.ts||0)-(a[1]?.ts||0))[0];
+        if(latest&&latest[0]!==seenCityAlertId&&(Date.now()-(latest[1]?.ts||0))<60000){seenCityAlertId=latest[0];if(canOpenMilitary(me)&&latest[1]?.phone!==me.phone)notify("بلاغ سرقة",`${latest[1].place} — ${latest[1].by}`,true,"rob","robbery");}
+        if(currentApp==="chat")loadChat();
         await SmartBadge.checkNewEvents();
-        if (me) {
-          const fresh = await getUser(me.phone);
-          if (fresh && !hasInfiniteMoney(me) && Number(fresh.balance||0) !== Number(me.balance||0)) {
-            me.balance = Number(fresh.balance||0);
-            renderMe();
-          }
-          if (fresh && fresh.milAccess !== undefined) me.milAccess = fresh.milAccess;
-          if (fresh && fresh.milRank) me.milRank = fresh.milRank;
-          if (fresh && Array.isArray(fresh.installedApps)) me.installedApps = fresh.installedApps;
-          if (fresh && fresh.bag) me.bag = fresh.bag;
-          if (fresh && fresh.wallpaper && fresh.wallpaper !== localStorage.getItem(WP_KEY)) {
-            localStorage.setItem(WP_KEY, fresh.wallpaper);
-            applyWp();
-          }
-        }
       }finally{pollBusy=false;}
     }
 
-    (async()=>{
-      applyWp();applyLang();applyBrightness();updateSimBadge();saveSmartInbox(getSmartInbox());renderHome();
-      const s = localStorage.getItem(S_KEY);
-      if (s) {
-        me = await getUser(s);
-        if (me) {
-          if (hasInfiniteMoney(me)) me.balance = Infinity;
-          if (me.wallpaper) localStorage.setItem(WP_KEY, me.wallpaper);
+    (async function init(){
+      applyWp();applyLang();applyBrightness();updateSimBadge();renderCalc();SmartBadge.renderAll();
+      const saved=localStorage.getItem(S_KEY);
+      if(saved){
+        const u=await getUser(saved);
+        if(u){
+          me={...u,balance:hasInfiniteMoney(u)?Infinity:Number(u.balance??5000)};
+          if(u.wallpaper) localStorage.setItem(WP_KEY, u.wallpaper);
+          if(Array.isArray(u.installedApps)) localStorage.setItem(INST_KEY, JSON.stringify(u.installedApps));
           applyWp();
-          refreshPlayersCache();
-          renderHome();
-          openApp("home");
-          lockPhone();
-        }
-      }
-      setInterval(pollAll, 3000);
-      pollAll();
+          renderHome();renderMe();openApp("home");lockPhone();
+        }else openApp("auth");
+      }else openApp("auth");
+      refreshPlayersCache();
+      setInterval(pollCloud,3000);
+      setInterval(refreshPlayersCache,12000);
     })();
   </script>
 </body>
