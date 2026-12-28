@@ -1631,3 +1631,183 @@
   </script>
 </body>
 </html>
+<style>
+  /* مكدس الإشعارات الذكي على شاشة القفل */
+  .lock-notif-stack {
+    width: 100%;
+    max-width: 370px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    margin: auto 0 10px;
+    padding: 0 2px;
+  }
+  .lock-notif-card {
+    background: rgba(24, 24, 30, 0.78);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+    padding: 10px 13px;
+    text-align: right;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .lock-notif-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #a1a1aa;
+    font-weight: 700;
+  }
+  .lock-notif-body {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+  .tt-vid-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 35%, #312e81, #05050a 72%);
+  }
+</style>
+
+<script>
+(function () {
+  const IDLE_LOCK_MS = 15000;
+  const LOCK_STACK_KEY = "ntrp_lock_stack_v1";
+  let idleTimer = null;
+
+  function getLockStack() {
+    try { return JSON.parse(localStorage.getItem(LOCK_STACK_KEY) || "[]"); } catch { return []; }
+  }
+  function saveLockStack(arr) {
+    try { localStorage.setItem(LOCK_STACK_KEY, JSON.stringify(arr.slice(-12))); } catch {}
+  }
+
+  function renderLockStack() {
+    const lockEl = document.getElementById("lock-screen");
+    if (!lockEl) return;
+    let stackEl = document.getElementById("lock-notif-stack");
+    if (!stackEl) {
+      stackEl = document.createElement("div");
+      stackEl.id = "lock-notif-stack";
+      stackEl.className = "lock-notif-stack";
+      const bottom = document.getElementById("lock-bottom-ios");
+      if (bottom) lockEl.insertBefore(stackEl, bottom);
+      else lockEl.appendChild(stackEl);
+    }
+    const items = getLockStack().slice().reverse();
+    if (!items.length) {
+      stackEl.classList.add("hidden");
+      stackEl.innerHTML = "";
+      return;
+    }
+    stackEl.classList.remove("hidden");
+    stackEl.innerHTML = items.map((it, idx) => `
+      <div class="lock-notif-card" data-idx="${idx}" data-app="${esc(it.appId || "chat")}">
+        <div class="lock-notif-head"><span>${esc(it.app || "رسالة")}</span><span>${esc(it.time || "")}</span></div>
+        <div class="lock-notif-body">${esc(it.text || "")}</div>
+      </div>
+    `).join("");
+
+    stackEl.querySelectorAll(".lock-notif-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const appId = card.getAttribute("data-app") || "chat";
+        const idxFromEnd = Number(card.getAttribute("data-idx") || 0);
+        const cur = getLockStack();
+        const realIdx = cur.length - 1 - idxFromEnd;
+        if (realIdx >= 0) { cur.splice(realIdx, 1); saveLockStack(cur); }
+        renderLockStack();
+        if (!getPin()) {
+          lockEl.classList.add("hidden");
+          openApp(appId);
+        } else {
+          document.getElementById("lock-bottom-ios")?.classList.add("hidden");
+          lockEl.classList.add("pin-mode");
+          document.getElementById("pin-box")?.classList.remove("hidden");
+          window.__pendingAppAfterPin = appId;
+        }
+      });
+    });
+  }
+
+  function resetIdleLockTimer() {
+    clearTimeout(idleTimer);
+    if (!window.me) return;
+    const lockEl = document.getElementById("lock-screen");
+    if (!lockEl || !lockEl.classList.contains("hidden")) return;
+    if (window.activeCallId) return;
+    idleTimer = setTimeout(() => {
+      if (typeof lockPhone === "function") {
+        lockPhone();
+        renderLockStack();
+      }
+    }, IDLE_LOCK_MS);
+  }
+
+  ["pointerdown", "touchstart", "keydown", "scroll", "mousemove"].forEach((ev) => {
+    window.addEventListener(ev, resetIdleLockTimer, { passive: true });
+  });
+
+  // تغليف notify لإيقاظ القفل وتجميع الرسائل الذكي
+  if (typeof window.notify === "function" && !window.__notifyWrappedV2) {
+    const origNotify = window.notify;
+    window.notify = function (app, text, isAlert = false, toneKind = "msg", targetAppId = "") {
+      const appId = targetAppId || (typeof resolveAppIdFromLabel === "function" ? resolveAppIdFromLabel(app) : "chat");
+      const isMsgLike = /واتساب|whatsapp|رسالة|dm|chat|نداء|بلاغ/i.test(String(app)) || appId === "chat";
+      if (window.me && isMsgLike) {
+        const stack = getLockStack();
+        stack.push({ app, text, appId: appId || "chat", time: nowTime(), ts: Date.now() });
+        saveLockStack(stack);
+        renderLockStack();
+        if (typeof lockPhone === "function") {
+          lockPhone();
+        }
+      }
+      return origNotify.apply(this, arguments);
+    };
+    window.__notifyWrappedV2 = true;
+  }
+
+  // إصلاح تشغيل الفيديو في TikTok وإظهار رسالة واضحة إذا كان الفيديو لا يظهر على السوني
+  if (typeof window.loadTTFeed === "function" && !window.__ttFixWrapped) {
+    const origLoadTTFeed = window.loadTTFeed;
+    window.loadTTFeed = async function (manual) {
+      await origLoadTTFeed.apply(this, arguments);
+      const feed = document.getElementById("tt-snap-feed");
+      if (!feed) return;
+      feed.querySelectorAll("video").forEach((v) => {
+        v.preload = "auto";
+        v.playsInline = true;
+        v.setAttribute("webkit-playsinline", "true");
+        v.addEventListener("error", () => {
+          const slide = v.closest(".tt-slide");
+          if (!slide || slide.querySelector(".tt-vid-fallback")) return;
+          const fb = document.createElement("div");
+          fb.className = "tt-vid-fallback";
+          fb.innerHTML = `<b>تعذر تشغيل الفيديو على هذا الجهاز</b><span class="sub">ارفع المقطع برابط MP4 مباشر أو حجم أصغر ليظهر في الجوال والسوني</span>`;
+          slide.appendChild(fb);
+          v.remove();
+        }, { once: true });
+      });
+      if (typeof syncActiveTTVideo === "function") syncActiveTTVideo();
+    };
+    window.__ttFixWrapped = true;
+  }
+
+  renderLockStack();
+  resetIdleLockTimer();
+})();
+</script>
